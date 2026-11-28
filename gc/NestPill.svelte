@@ -93,8 +93,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
     <div class="np-content" id="{id}-c">
         <span class="np-face">
-            {#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}
-            {@render glyph?.()}
+            <span class="np-lead">{#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}{@render glyph?.()}</span>
             <span class="np-label" class:np-label--alone={glyph && !values && !stack && !corner}>{@render children()}</span>
         </span>
         {#if values || chevron || corner || foot}
@@ -325,10 +324,39 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-/* A glyph and a plain word, nothing else: the word sits centred, as on boards D, J and N. */
+.np-lead {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.np-lead:empty {
+    display: none;
+}
+/* A glyph and a plain word, nothing else: the word sits centred across the whole pill, as on boards D, J and N.
+   Both sides keep their content and share what is left evenly; when it is tight the word gives way. A host that
+   sets the word at the left (board V's block drawer) sets --np-lone-cols to `max-content minmax(0, 1fr) max-content`. */
+.np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
+    display: grid;
+    grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr));
+    align-items: center;
+    padding: 0 12px;
+}
+.np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) .np-lead {
+    margin-right: 9px;
+}
+.np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) > :is(.np-face, .np-tail) {
+    display: contents;
+}
 .np-label--alone:not(:has(*)) {
+    grid-column: 2;
     text-align: center;
-    justify-content: center;
+}
+.np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) .np-end {
+    grid-column: 3;
+    justify-self: end;
+    margin-left: 9px;
+    padding-right: 0;
 }
 .np--detail .np-label {
     display: flex;
