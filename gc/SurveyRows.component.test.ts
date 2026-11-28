@@ -42,6 +42,8 @@ it("a plot's right half opens it; a survey's left half folds it and its right ha
 	expect(ontoggle).toHaveBeenCalledTimes(1);
 	expect(s.querySelector("[data-pct=density]")).not.toBeNull();
 	expect(s.querySelector("[data-pct=quality]")).toBeNull();
+	const chip = s.querySelector("[data-pct=density]")!;
+	expect([chip.closest("button"), chip.getAttribute("role"), chip.getAttribute("tabindex")], "D and Q are readouts: a tap on them is the pill's").toEqual([null, null, null]);
 
 	const still = render(SurveyRows, { row: survey, words, ontoggle }).container;
 	expect(still.querySelector<HTMLButtonElement>(".np-side")!.disabled, "nothing to open: the right half is disabled").toBe(true);
