@@ -80,9 +80,9 @@ function read(e: MouseEvent, label: string) {
         /* Dashed ink alone washes out on the steel buttons it sits on. */
         background: #111;
         color: var(--id-ink);
-        font-family: var(--rt-font-body);
-        font-size: 0.68rem;
-        font-weight: 600;
+        font-family: var(--rt-font-meta);
+        font-size: 11px;
+        font-weight: 700;
         line-height: calc(1rem - 3px);
         white-space: nowrap;
     }
@@ -103,7 +103,6 @@ function read(e: MouseEvent, label: string) {
     }
     .id-pill--self {
         border-style: solid;
-        font-weight: 700;
     }
     .id-mark {
         display: inline-flex;
