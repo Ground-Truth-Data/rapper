@@ -19,13 +19,13 @@
 <span
 	class="rt-shared"
 	class:rt-shared--own={"n" in shared}
-	class:rt-shared--still={still}
-	role={still ? undefined : "button"}
-	tabindex={still ? undefined : 0}
+	class:rt-shared--still={still()}
+	role={still() ? undefined : "button"}
+	tabindex={still() ? undefined : 0}
 	aria-label={label}
 	title={label}
-	onclick={still ? undefined : tap}
-	onkeydown={still ? undefined : (e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), tap(e))}
+	onclick={still() ? undefined : tap}
+	onkeydown={still() ? undefined : (e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), tap(e))}
 >
 	<Icon name="cloud" size={"n" in shared ? 12 : 14} fill={"n" in shared ? "currentColor" : "none"} stroke={"n" in shared ? 0 : 2.4} />
 </span>

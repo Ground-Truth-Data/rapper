@@ -3,6 +3,7 @@ import { cleanup, render } from "@testing-library/svelte";
 import { createRawSnippet } from "svelte";
 import { afterEach, expect, it } from "vitest";
 import NestPill, { depthColor } from "./NestPill.svelte";
+import Still from "./NestPill.still.fixture.svelte";
 
 afterEach(cleanup);
 
@@ -60,4 +61,14 @@ it("a fold with no chevron still says whether it is open", () => {
 it("each nesting depth has its own colour, down to the fifth: white, gold, rust, sage, bronze", () => {
 	const five = [1, 2, 3, 4, 5].map(depthColor);
 	expect(new Set(five).size).toBe(5);
+});
+
+it("a chip inside follows the pill when its right half gains or loses a job", async () => {
+	const { container: c, rerender } = render(Still, { ongo: undefined });
+	const chip = () => c.querySelector(".rt-shared")!;
+	expect(chip().getAttribute("role")).toBe("button");
+	await rerender({ ongo: go });
+	expect(chip().getAttribute("role")).toBeNull();
+	await rerender({ ongo: undefined });
+	expect(chip().getAttribute("role")).toBe("button");
 });
