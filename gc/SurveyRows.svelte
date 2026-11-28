@@ -199,7 +199,6 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
 .who :global(.id-pill) {
     height: auto;
     padding: 1px 8px;
-    font-size: 10px;
     line-height: 14px;
 }
 .plot {
