@@ -20,10 +20,25 @@ it("a bare right half opens its drawer with no chevron; its mark is the pill's o
 	expect(d.querySelector(".np-go svg, .np-go *")).not.toBeNull();
 });
 
-it("a pill with nothing to open acts on either half, so a tap on its centred word is never lost", () => {
+const nums = createRawSnippet(() => ({ render: () => `<span class="nums">480</span>` }));
+const glyphOnly = createRawSnippet(() => ({ render: () => `<svg class="g"></svg>` }));
+
+it("every button holds what it acts on: the label folds, the values open", () => {
+	const taps: string[] = [];
+	const { container: c } = render(NestPill, { children, values: nums, open: false, ontoggle: () => taps.push("fold"), ongo: () => taps.push("go") });
+	const buttons = [...c.querySelectorAll("button")];
+	expect(buttons.every((b) => b.childElementCount > 0)).toBe(true);
+	c.querySelector<HTMLElement>(".np-label")!.click();
+	c.querySelector<HTMLElement>(".nums")!.click();
+	expect(taps).toEqual(["fold", "go"]);
+});
+
+it("a pill that only folds is one button over all it draws, so a tap on any of it folds", () => {
 	let taps = 0;
-	const { container: c } = render(NestPill, { children, glyph: star, ontoggle: () => taps++, ongo: null });
-	for (const half of c.querySelectorAll<HTMLButtonElement>(".np-half")) half.click();
+	const { container: c } = render(NestPill, { children, glyph: glyphOnly, values: nums, ontoggle: () => taps++, ongo: null });
+	expect(c.querySelectorAll("button")).toHaveLength(1);
+	c.querySelector<HTMLElement>(".np-label")!.click();
+	c.querySelector<HTMLElement>(".nums")!.click();
 	expect(taps).toBe(2);
 });
 
