@@ -23,30 +23,28 @@ it("a bare right half opens its drawer with no chevron; its mark is the pill's o
 const nums = createRawSnippet(() => ({ render: () => `<span class="nums">480</span>` }));
 const glyphOnly = createRawSnippet(() => ({ render: () => `<svg class="g"></svg>` }));
 
-it("every button holds what it acts on: the label folds, the values open", () => {
+it("every pill is two empty, named buttons, left folds and right opens; a side with nothing to do is disabled", () => {
 	const taps: string[] = [];
 	const { container: c } = render(NestPill, { children, values: nums, open: false, ontoggle: () => taps.push("fold"), ongo: () => taps.push("go") });
-	const buttons = [...c.querySelectorAll("button")];
-	expect(buttons.every((b) => b.childElementCount > 0)).toBe(true);
-	c.querySelector<HTMLElement>(".np-label")!.click();
-	c.querySelector<HTMLElement>(".nums")!.click();
+	const [fold, open] = [...c.querySelectorAll("button")];
+	fold!.click();
+	open!.click();
 	expect(taps).toEqual(["fold", "go"]);
+	for (const props of [{ children, values: nums, ontoggle: go, ongo: go }, { children, glyph: glyphOnly, ontoggle: go, ongo: null }, { children, ongo: go }, { children, detail: true }]) {
+		cleanup();
+		const { container: p } = render(NestPill, props);
+		const buttons = [...p.querySelectorAll("button")];
+		expect(buttons).toHaveLength(2);
+		expect(buttons.every((b) => b.childNodes.length === 0 && (b.getAttribute("aria-label") || b.getAttribute("aria-labelledby")))).toBe(true);
+		expect(buttons.map((b) => b.disabled)).toEqual([!props.ontoggle, !props.ongo]);
+	}
 });
 
-it("a control the pill holds sits beside its buttons, never in one", () => {
+it("a control the pill holds sits in the content layer and alone takes taps there", () => {
 	const field = createRawSnippet(() => ({ render: () => `<input class="count" />` }));
 	const { container: c } = render(NestPill, { children, steel: true, ontoggle: go, ongo: go, control: field });
-	expect(c.querySelector("input.count")).not.toBeNull();
-	expect(c.querySelector("button :is(input, select, textarea, a, button)")).toBeNull();
-});
-
-it("a pill that only folds is one button over all it draws, so a tap on any of it folds", () => {
-	let taps = 0;
-	const { container: c } = render(NestPill, { children, glyph: glyphOnly, values: nums, ontoggle: () => taps++, ongo: null });
-	expect(c.querySelectorAll("button")).toHaveLength(1);
-	c.querySelector<HTMLElement>(".np-label")!.click();
-	c.querySelector<HTMLElement>(".nums")!.click();
-	expect(taps).toBe(2);
+	expect(c.querySelector(".np-content input.count")).not.toBeNull();
+	expect(c.querySelector("button *")).toBeNull();
 });
 
 it("a fold with no chevron still says whether it is open", () => {
