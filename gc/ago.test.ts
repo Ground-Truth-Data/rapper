@@ -3,9 +3,9 @@ import { ago } from "./ago";
 
 afterEach(() => vi.useRealTimers());
 
-test("minutes, hours, days, then weeks, each switching at the next unit; a time ahead of the clock is 0m", () => {
+test("under a minute is now; then whole minutes, hours, days, weeks and years; a time ahead of the clock is now", () => {
 	vi.useFakeTimers({ now: Date.parse("2026-11-09T12:00:00Z") });
 	const before = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
-	expect([0, 59, 60, 90, 1439, 1440, 20159, 20160, 30240].map((m) => ago(before(m)))).toEqual(["0m", "59m", "1h", "2h", "24h", "1d", "14d", "2w", "3w"]);
-	expect(ago("2026-11-09T13:00:00Z")).toBe("0m");
+	expect([0, 59, 60, 90, 1439, 1440, 10079, 10080, 30240, 525600].map((m) => ago(before(m)))).toEqual(["now", "59m", "1h", "1h", "23h", "1d", "6d", "1w", "3w", "1y"]);
+	expect(ago("2026-11-09T13:00:00Z")).toBe("now");
 });

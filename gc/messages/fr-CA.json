@@ -60,5 +60,11 @@
 			"selectors": ["countPlural"],
 			"match": { "countPlural=one": "{shown} réponse", "countPlural=*": "{shown} réponses" }
 		}
-	]
+	],
+	"gc_when_now": "maint.",
+	"gc_when_unit_year": "a",
+	"gc_when_unit_week": "sem",
+	"gc_when_unit_day": "j",
+	"gc_when_unit_hour": "h",
+	"gc_when_unit_minute": "min"
 }

@@ -60,5 +60,11 @@
 			"selectors": ["countPlural"],
 			"match": { "countPlural=one": "{shown} submission", "countPlural=*": "{shown} submissions" }
 		}
-	]
+	],
+	"gc_when_now": "now",
+	"gc_when_unit_year": "y",
+	"gc_when_unit_week": "w",
+	"gc_when_unit_day": "d",
+	"gc_when_unit_hour": "h",
+	"gc_when_unit_minute": "m"
 }
