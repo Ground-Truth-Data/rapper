@@ -33,6 +33,13 @@ it("every button holds what it acts on: the label folds, the values open", () =>
 	expect(taps).toEqual(["fold", "go"]);
 });
 
+it("a control the pill holds sits beside its buttons, never in one", () => {
+	const field = createRawSnippet(() => ({ render: () => `<input class="count" />` }));
+	const { container: c } = render(NestPill, { children, steel: true, ontoggle: go, ongo: go, control: field });
+	expect(c.querySelector("input.count")).not.toBeNull();
+	expect(c.querySelector("button :is(input, select, textarea, a, button)")).toBeNull();
+});
+
 it("a pill that only folds is one button over all it draws, so a tap on any of it folds", () => {
 	let taps = 0;
 	const { container: c } = render(NestPill, { children, glyph: glyphOnly, values: nums, ontoggle: () => taps++, ongo: null });
