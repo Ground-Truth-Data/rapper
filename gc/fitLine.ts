@@ -35,6 +35,20 @@ export function fitLine(line: HTMLElement) {
 	});
 }
 
+/** The count (`[data-title]`) shrinks, down to 70%, before any `[data-whole]` beside it is cut with "…". */
+export function fitCount(line: HTMLElement) {
+	const count = line.querySelector<HTMLElement>("[data-title]");
+	if (!count) return;
+	return refit(line, () => {
+		const whole = [...line.querySelectorAll<HTMLElement>("[data-whole]")];
+		const cut = () => whole.some((e) => e.scrollWidth > e.clientWidth);
+		count.style.fontSize = "";
+		let px = Math.floor(parseFloat(getComputedStyle(count).fontSize));
+		const floor = px * 0.7;
+		while (px > floor && cut()) count.style.fontSize = `${--px}px`;
+	});
+}
+
 /** The `[data-title]` inside shrinks to fit beside its count, down to 70%. Past that it is cut: the drawer and the
  *  row's label still say the whole name. */
 export function fitTitle(line: HTMLElement) {
