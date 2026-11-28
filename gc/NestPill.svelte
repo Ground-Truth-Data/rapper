@@ -245,9 +245,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     right: 0;
     border-radius: 0 12.5px 12.5px 0;
 }
-.np-half:enabled:hover {
-    background: color-mix(in srgb, var(--rt-yellow) 22%, transparent);
-}
 .np-half:enabled:active {
     background: color-mix(in srgb, var(--rust) 28%, transparent);
 }
