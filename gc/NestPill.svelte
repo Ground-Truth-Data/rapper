@@ -12,8 +12,9 @@ export const setNestDepth = (d: number) => setContext(DEPTH, d);
 export const depthColor = (d: number) => COLORS[Math.min(Math.max(d, 1), COLORS.length) - 1]!;
 
 const STILL = Symbol("pill-still");
-/** Inside a pill a chip is a plain span: its tap belongs to the button around it. */
-export const inPill = () => getContext<boolean>(STILL) ?? false;
+/** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
+ *  loses a job after mount moves its chips with it. */
+export const inPill = (): (() => boolean) => getContext<() => boolean>(STILL) ?? (() => false);
 </script>
 
 <script lang="ts">
@@ -84,7 +85,7 @@ const color = depthColor(depth);
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
 const chevron = $derived(!!ongo && !steel && !bare);
 const id = $props.id();
-setContext(STILL, !!(ontoggle || ongo !== undefined));
+setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </script>
 
 <div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color} style:--h={height}>

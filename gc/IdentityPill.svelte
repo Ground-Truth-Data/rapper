@@ -51,7 +51,7 @@ function read(e: MouseEvent, label: string) {
 {#snippet own(p: Identity, label = p.label)}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions --><span
     class="id-pill"
     class:id-pill--full={full.has(label)}
-    onclick={still ? undefined : (e) => read(e, label)}
+    onclick={still() ? undefined : (e) => read(e, label)}
     class:id-pill--picked={p.picked && !p.self}
     class:id-pill--self={p.self}
     style:--id-c={p.self ? SELF_GOLD : p.color || null}
