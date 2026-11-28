@@ -35,6 +35,7 @@ it("every pill is two empty, named buttons, left folds and right opens; a side w
 		const { container: p } = render(NestPill, props);
 		const buttons = [...p.querySelectorAll("button")];
 		expect(buttons).toHaveLength(2);
+		expect(buttons.every((b) => b.parentElement === p.querySelector(".np-content")!.parentElement)).toBe(true);
 		expect(buttons.every((b) => b.childNodes.length === 0 && (b.getAttribute("aria-label") || b.getAttribute("aria-labelledby")))).toBe(true);
 		expect(buttons.map((b) => b.disabled)).toEqual([!props.ontoggle, !props.ongo]);
 	}
