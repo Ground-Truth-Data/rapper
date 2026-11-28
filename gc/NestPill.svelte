@@ -141,12 +141,12 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
-    --r: 14px;
+    --r: 16px;
     --bw: 1.5px;
     min-height: 46px;
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
-    background: color-mix(in srgb, var(--c) 9%, #000);
+    background: #151515;
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: 20px;
@@ -234,9 +234,10 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(50% - 0.5px);
-    width: 1px;
-    background: linear-gradient(var(--c), var(--c)) top / 1px 6px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 6px no-repeat;
+    left: calc(50% - 0.75px);
+    width: 1.5px;
+    background: linear-gradient(var(--c), var(--c)) top / 1.5px 5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1.5px 5px no-repeat;
+    opacity: 0.4;
     pointer-events: none;
 }
 .np-content {

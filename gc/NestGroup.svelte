@@ -16,10 +16,10 @@ setNestDepth(parent + 1);
 .ng {
     display: flex;
     flex-direction: column;
-    gap: var(--nest-gap, 6px);
+    gap: var(--nest-gap, 8px);
     margin-left: 5px;
     padding-left: 5px;
-    border-left: 2px dashed color-mix(in srgb, var(--c) 75%, transparent);
+    border-left: 1.5px dashed var(--c);
 }
 .ng--top {
     margin: 0;
