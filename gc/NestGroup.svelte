@@ -17,8 +17,8 @@ setNestDepth(parent + 1);
     display: flex;
     flex-direction: column;
     gap: var(--nest-gap, 8px);
-    margin-left: 5px;
-    padding-left: 5px;
+    margin-left: 9px;
+    padding-left: 8px;
     border-left: 1.5px dashed var(--c);
 }
 .ng--top {

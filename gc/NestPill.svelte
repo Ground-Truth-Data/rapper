@@ -78,13 +78,16 @@ let {
     ontick?: () => void;
 } = $props();
 
-const color = depthColor(listDepth());
+const depth = listDepth();
+const color = depthColor(depth);
+// Shorter a level down, ending on 42.
+const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
 const chevron = $derived(!!ongo && !steel && !bare);
 const id = $props.id();
 setContext(STILL, !!(ontoggle || ongo !== undefined));
 </script>
 
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color}>
+<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color} style:--h={height}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
@@ -143,7 +146,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     width: 100%;
     --r: 16px;
     --bw: 1.5px;
-    min-height: 46px;
+    min-height: var(--h);
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
     background: #151515;
@@ -152,11 +155,9 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     font-size: 20px;
 }
 .np--small {
-    min-height: 38px;
     font-size: 17px;
 }
 .np--detail {
-    min-height: 42px;
     font-size: 18px;
 }
 .np--dotted {
@@ -237,7 +238,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     left: calc(50% - 0.75px);
     width: 1.5px;
     background: linear-gradient(var(--c), var(--c)) top / 1.5px 5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1.5px 5px no-repeat;
-    opacity: 0.4;
     pointer-events: none;
 }
 .np-content {
