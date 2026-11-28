@@ -141,10 +141,11 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
+    --r: 14px;
+    --bw: 1.5px;
     min-height: 46px;
-    border: 1.5px solid var(--c);
-    border-radius: 14px;
-    isolation: isolate;
+    border: var(--bw) solid var(--c);
+    border-radius: var(--r);
     background: color-mix(in srgb, var(--c) 9%, #000);
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
@@ -159,8 +160,9 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     font-size: 18px;
 }
 .np--dotted {
+    --bw: 2px;
     min-height: 36px;
-    border: 2px dotted var(--c);
+    border-style: dotted;
     background: none;
 }
 .np--dashed {
@@ -171,8 +173,8 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     min-height: 62px;
 }
 .np--steel {
+    --r: 18px;
     min-height: 52px;
-    border-radius: 18px;
     background: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     font-size: 21px;
@@ -209,11 +211,22 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
+/* Each half glows on its own: round on the pill's outer side, straight at the middle. */
 .np-main {
     grid-column: 1;
+    border-radius: calc(var(--r) - var(--bw)) 0 0 calc(var(--r) - var(--bw));
 }
 .np-side {
     grid-column: 2;
+    border-radius: 0 calc(var(--r) - var(--bw)) calc(var(--r) - var(--bw)) 0;
+}
+.np-btn:enabled:is(:active, :focus-visible) {
+    background: color-mix(in srgb, var(--rust) 28%, transparent);
+}
+@media (hover: hover) {
+    .np-btn:enabled:hover {
+        background: color-mix(in srgb, var(--rust) 28%, transparent);
+    }
 }
 /* The ticks at halfway, top and bottom edge, where one button ends and the other begins. */
 .np::before {
@@ -235,15 +248,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
 }
 .np-ctl {
     pointer-events: auto;
-}
-/* Either button pressed lights the whole pill, under its content. */
-.np:has(> .np-btn:active)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: color-mix(in srgb, var(--rust) 28%, transparent);
 }
 .np-face {
     flex: 1 1 auto;
