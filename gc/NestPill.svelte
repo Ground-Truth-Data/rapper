@@ -36,6 +36,7 @@ let {
     glyph,
     children,
     values,
+    control,
     corner,
     foot,
     tickBox,
@@ -66,6 +67,8 @@ let {
     glyph?: Snippet;
     children: Snippet;
     values?: Snippet;
+    /** A field you change right here (an input): it sits beside the pill's buttons, never inside one. */
+    control?: Snippet;
     /** Sits in the pill's top right corner, clear of the centred ">". */
     corner?: Snippet;
     /** Sits in the pill's bottom right corner, the corner's mirror under the ">". */
@@ -115,6 +118,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     {:else}
         <div class="np-one">{@render face()} {@render tail()}</div>
     {/if}
+    {#if control}<span class="np-ctl">{@render control()}</span>{/if}
 </div>
 
 <style>
@@ -155,8 +159,8 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     font-size: 20px;
 }
 /* The nib where one button ends and the other begins. */
-.np-main + .np-side::before,
-.np-main + .np-side::after {
+.np-btn + :is(.np-side, .np-ctl)::before,
+.np-btn + :is(.np-side, .np-ctl)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -166,10 +170,10 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     opacity: 0.6;
     pointer-events: none;
 }
-.np-side::before {
+:is(.np-side, .np-ctl)::before {
     top: 0;
 }
-.np-side::after {
+:is(.np-side, .np-ctl)::after {
     bottom: 0;
 }
 .np--small {
@@ -245,7 +249,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     position: relative;
     border-radius: 0 12.5px 12.5px 0;
 }
-.np-main:has(+ .np-side) {
+.np-btn:has(+ :is(.np-side, .np-ctl)) {
     border-radius: 12.5px 0 0 12.5px;
 }
 .np-btn:active {
@@ -273,6 +277,16 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
 }
 .np-tail:not(:has(> .np-end)) {
     padding-right: 12px;
+}
+.np-ctl {
+    flex: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 12px 0 9px;
+}
+:is(.np-btn, .np-one):has(~ .np-ctl) > :is(.np-face, .np-tail):last-child {
+    padding-right: 0;
 }
 /* Corner above, chevron dead centre, foot below: the corner has no width of its own, so a long one hangs left
    over the pill instead of narrowing its lines. */
