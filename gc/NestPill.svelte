@@ -161,10 +161,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     font-size: 18px;
 }
 .np--dotted {
-    --bw: 2px;
-    min-height: 36px;
     border-style: dotted;
     background: none;
+}
+.np--dotted.np--detail {
+    min-height: 36px;
 }
 .np--dashed {
     min-height: 36px;
