@@ -153,28 +153,11 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     min-height: 46px;
     border: 1.5px solid var(--c);
     border-radius: 14px;
+    isolation: isolate;
     background: color-mix(in srgb, var(--c) 9%, #000);
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: 20px;
-}
-/* The nib where one button ends and the other begins. */
-.np-btn + :is(.np-side, .np-ctl)::before,
-.np-btn + :is(.np-side, .np-ctl)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 4px;
-    background: var(--c);
-    opacity: 0.6;
-    pointer-events: none;
-}
-:is(.np-side, .np-ctl)::before {
-    top: 0;
-}
-:is(.np-side, .np-ctl)::after {
-    bottom: 0;
 }
 .np--small {
     min-height: 38px;
@@ -234,7 +217,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 12.5px;
     background: none;
     color: inherit;
     font: inherit;
@@ -246,13 +228,14 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
 }
 .np-main + .np-side {
     flex: none;
-    position: relative;
-    border-radius: 0 12.5px 12.5px 0;
 }
-.np-btn:has(+ :is(.np-side, .np-ctl)) {
-    border-radius: 12.5px 0 0 12.5px;
-}
-.np-btn:active {
+/* Either button pressed lights the whole pill, under its content. */
+.np:has(> .np-btn:active)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     background: color-mix(in srgb, var(--rust) 28%, transparent);
 }
 .np-face {
@@ -280,7 +263,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
 }
 .np-ctl {
     flex: none;
-    position: relative;
     display: flex;
     align-items: center;
     padding: 0 12px 0 9px;
