@@ -214,27 +214,17 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
 }
 .np-side {
     grid-column: 2;
-    position: relative;
 }
-/* The ticks at halfway, where one button ends and the other begins. */
-.np-side::before,
-.np-side::after {
+/* The ticks at halfway, top and bottom edge, where one button ends and the other begins. */
+.np::before {
     content: "";
     position: absolute;
-    left: 0;
-    width: 1px;
-    height: 4px;
-    background: var(--c);
-    opacity: 0.6;
-}
-.np-side::before {
     top: 0;
-}
-.np-side::after {
     bottom: 0;
-}
-/* A disabled side lets the tap through to whatever holds the pill. */
-.np-btn:disabled {
+    left: calc(50% - 0.5px);
+    width: 1px;
+    background: linear-gradient(var(--c), var(--c)) top / 1px 4px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 4px no-repeat;
+    opacity: 0.6;
     pointer-events: none;
 }
 .np-content {
