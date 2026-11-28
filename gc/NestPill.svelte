@@ -1,6 +1,6 @@
-<!-- One pill of a nested list. A pill that folds and opens is two buttons, each holding what it acts on: the
-     label folds, the values open its drawer. One that only folds or only opens is one button over all it draws;
-     one that does neither is a plain row. Its colour is its depth, counted from the NestGroups around it. -->
+<!-- One pill of a nested list: two empty buttons, half each (left folds, right opens its drawer; a side with
+     nothing to do is disabled), under one content layer drawn across the whole pill that takes no taps. Its
+     colour is its depth, counted from the NestGroups around it. -->
 <script lang="ts" module>
 import { getContext, setContext } from "svelte";
 
@@ -67,7 +67,7 @@ let {
     glyph?: Snippet;
     children: Snippet;
     values?: Snippet;
-    /** A field you change right here (an input): it sits beside the pill's buttons, never inside one. */
+    /** A field you change right here (an input): the one part of the content layer that takes a tap. */
     control?: Snippet;
     /** Sits in the pill's top right corner, clear of the centred ">". */
     corner?: Snippet;
@@ -80,19 +80,21 @@ let {
 
 const color = depthColor(listDepth());
 const chevron = $derived(!!ongo && !steel && !bare);
+const id = $props.id();
 setContext(STILL, !!(ontoggle || ongo !== undefined));
 </script>
 
-{#snippet face()}
-    <span class="np-face">
-        {#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}
-        {@render glyph?.()}
-        <span class="np-label" class:np-label--alone={glyph && !values && !stack && !corner}>{@render children()}</span>
-    </span>
-{/snippet}
-
-{#snippet tail()}
-    {#if values || chevron || corner || foot}
+<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color}>
+    {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
+    <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
+    <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
+    <div class="np-content" id="{id}-c">
+        <span class="np-face">
+            {#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}
+            {@render glyph?.()}
+            <span class="np-label" class:np-label--alone={glyph && !values && !stack && !corner}>{@render children()}</span>
+        </span>
+        {#if values || chevron || corner || foot}
         <span class="np-tail">
             {@render values?.()}
             {#if chevron || corner || foot}
@@ -103,22 +105,9 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
                 </span>
             {/if}
         </span>
-    {/if}
-{/snippet}
-
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color}>
-    {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
-    {#if ontoggle && ongo}
-        <button type="button" class="np-btn np-main" aria-expanded={open ?? expanded} onclick={ontoggle}>{@render face()}</button>
-        <button type="button" class="np-btn np-side" aria-label={goLabel} onclick={ongo}>{@render tail()}</button>
-    {:else if ontoggle}
-        <button type="button" class="np-btn np-one np-main" aria-expanded={open ?? expanded} onclick={ontoggle}>{@render face()} {@render tail()}</button>
-    {:else if ongo}
-        <button type="button" class="np-btn np-one np-side" aria-label={goLabel} onclick={ongo}>{@render face()} {@render tail()}</button>
-    {:else}
-        <div class="np-one">{@render face()} {@render tail()}</div>
-    {/if}
-    {#if control}<span class="np-ctl">{@render control()}</span>{/if}
+        {/if}
+        {#if control}<span class="np-ctl">{@render control()}</span>{/if}
+    </div>
 </div>
 
 <style>
@@ -145,9 +134,11 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     color: inherit;
     cursor: pointer;
 }
+/* Both layers share the one grid cell pair, so the content sets the pill's height and the buttons fill it. */
 .np {
     position: relative;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
     min-height: 46px;
@@ -209,25 +200,52 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
     white-space: nowrap;
 }
-.np-btn,
-.np-one {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
+.np-btn {
+    grid-row: 1;
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-}
-.np-btn {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
-.np-main + .np-side {
-    flex: none;
+.np-main {
+    grid-column: 1;
+}
+.np-side {
+    grid-column: 2;
+    position: relative;
+}
+/* The ticks at halfway, where one button ends and the other begins. */
+.np-side::before,
+.np-side::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 4px;
+    background: var(--c);
+    opacity: 0.6;
+}
+.np-side::before {
+    top: 0;
+}
+.np-side::after {
+    bottom: 0;
+}
+/* A disabled side lets the tap through to whatever holds the pill. */
+.np-btn:disabled {
+    pointer-events: none;
+}
+.np-content {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    min-width: 0;
+    display: flex;
+    pointer-events: none;
+}
+.np-ctl {
+    pointer-events: auto;
 }
 /* Either button pressed lights the whole pill, under its content. */
 .np:has(> .np-btn:active)::after {
@@ -246,8 +264,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     gap: 9px;
     padding: 0 12px;
 }
-.np-face:has(+ .np-tail),
-.np-main:has(+ .np-side) > .np-face {
+.np-face:has(+ :is(.np-tail, .np-ctl)) {
     padding-right: 0;
 }
 /* Values, then the corner, ">" and foot: 9px from the label and from each other. */
@@ -258,7 +275,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     gap: 9px;
     padding-left: 9px;
 }
-.np-tail:not(:has(> .np-end)) {
+.np-tail:not(:has(> .np-end), :has(+ .np-ctl)) {
     padding-right: 12px;
 }
 .np-ctl {
@@ -266,9 +283,6 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     display: flex;
     align-items: center;
     padding: 0 12px 0 9px;
-}
-:is(.np-btn, .np-one):has(~ .np-ctl) > :is(.np-face, .np-tail):last-child {
-    padding-right: 0;
 }
 /* Corner above, chevron dead centre, foot below: the corner has no width of its own, so a long one hangs left
    over the pill instead of narrowing its lines. */
