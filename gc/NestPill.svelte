@@ -223,8 +223,7 @@ setContext(STILL, !!(ontoggle || ongo !== undefined));
     bottom: 0;
     left: calc(50% - 0.5px);
     width: 1px;
-    background: linear-gradient(var(--c), var(--c)) top / 1px 4px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 4px no-repeat;
-    opacity: 0.6;
+    background: linear-gradient(var(--c), var(--c)) top / 1px 6px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 6px no-repeat;
     pointer-events: none;
 }
 .np-content {
