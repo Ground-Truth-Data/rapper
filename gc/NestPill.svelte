@@ -32,6 +32,7 @@ let {
     dotted = false,
     dashed = false,
     steel = false,
+    sunken = false,
     bare = false,
     stack,
     glyph,
@@ -60,6 +61,8 @@ let {
     /** A value you can change right here: a steel track with no halves, no ticks and no ">". Its only tap targets are
      *  the steel buttons the caller puts in it (`button.np-plac`); a display-only value is a span. */
     steel?: boolean;
+    /** The past, pressed into the drawer below the live pills: History's header and rows. */
+    sunken?: boolean;
     /** A right half with no ">": its mark sits in `values` (a star). */
     bare?: boolean;
     /** The label is several rows, centred on the pill. */
@@ -87,7 +90,7 @@ const id = $props.id();
 setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </script>
 
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
+<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     {#if !steel}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
@@ -169,6 +172,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np--stack {
     min-height: 62px;
+}
+/* Board "B · sunken": the live pills stand up from the drawer, the past is pressed into it. */
+.np--sunken {
+    --bw: 1px;
+    border-color: color-mix(in srgb, var(--c) 20%, transparent);
+    background: #121212;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 .np--steel {
     --r: 18px;
@@ -376,7 +386,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     padding: 0 12px;
 }
 /* One action: the word sits centred over the half that does it, the idle half an empty track that gives way first
-   when the word needs the room. Placed from the end on the right, so a host's three columns still fit. */
+   when the word needs the room. Placed from the end on the right, so a host's three columns still fit. The glyph
+   stays at the pill's left, as on every pill. */
 .np--live-main > .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
     grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) max-content minmax(max-content, 1fr) minmax(0, calc(50% + 12px)));
 }
@@ -385,7 +396,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     justify-content: end;
 }
 .np--live-side .np-lead {
-    grid-column: -4 / -3;
+    grid-column: 1;
+    justify-self: start;
 }
 .np--live-side .np-label--alone:not(:has(*)) {
     grid-column: -3 / -2;
