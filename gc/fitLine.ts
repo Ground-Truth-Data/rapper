@@ -35,7 +35,14 @@ export function fitLine(line: HTMLElement) {
 	});
 }
 
-const cut = (e: HTMLElement) => e.scrollWidth > e.clientWidth;
+// scrollWidth rounds, so a word half a pixel too wide still reads as fitting while it shows "…". An ellipsis does
+// not change layout, so the text's own box still has its whole width.
+const textWidth = (e: HTMLElement) => {
+	const r = document.createRange();
+	r.selectNodeContents(e);
+	return r.getBoundingClientRect().width;
+};
+const cut = (e: HTMLElement) => e.scrollWidth > e.clientWidth || textWidth(e) > e.getBoundingClientRect().width;
 
 /** The `[data-title]` inside shrinks, down to 70%, while `over` holds. */
 const shrink = (line: HTMLElement, over: (title: HTMLElement) => boolean) => {

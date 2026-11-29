@@ -70,6 +70,7 @@ let {
     min-width: 0;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-items: unsafe end;
     pointer-events: none;
@@ -112,7 +113,13 @@ button.pc {
     height: 74px;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
 }
+/* A name stays under its own pin: a long one is cut, never wrapped into its neighbour's. */
 .pl {
+    justify-self: stretch;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     margin-top: 4px;
     color: #fff;
     font: 500 15px var(--rt-font-meta);
