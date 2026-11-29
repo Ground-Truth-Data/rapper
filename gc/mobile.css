@@ -162,6 +162,8 @@
 
 	/* A steel plaque's border is its outermost edge: its rise is drawn inside it, never below. */
 	--rt-shadow-btn: inset 0 -3px 0 #363636, inset 0 2px 0 rgba(255, 255, 255, 0.04);
+	--rt-shadow-btn-lift: inset 0 -4px 0 #303030, inset 0 2px 0 rgba(255, 255, 255, 0.14);
+	--rt-shadow-btn-press: inset 0 3px 5px rgba(0, 0, 0, 0.6);
 
 	--rt-btn-radius: 0.75rem;
 	--rt-btn-neutral-bg: linear-gradient(180deg, #555 0%, #424242 100%);
@@ -656,6 +658,26 @@ u {
 		outline: 3px solid color-mix(in srgb, currentColor 9%, transparent);
 		outline-offset: 0;
 	}
+}
+
+/* A steel button that acts rises under the mouse and sinks under the finger, inside its own edge; a display-only
+   placard is no button and stays still. */
+@media (hover: hover) {
+	.np--steel button.np-plac:enabled:hover,
+	.plaque-trigger:enabled:hover > .plaque {
+		filter: brightness(1.15);
+		box-shadow: var(--rt-shadow-btn-lift);
+	}
+}
+.np--steel button.np-plac:enabled:active,
+.plaque-trigger:enabled:active > .plaque {
+	filter: none;
+	box-shadow: var(--rt-shadow-btn-press);
+}
+.np--steel button.np-plac:active,
+.plaque-trigger:active {
+	transform: none;
+	filter: none;
 }
 
 /* ONE cursor only: a two-variant version flickered on GPU texture swaps during screen recording. */

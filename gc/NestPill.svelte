@@ -211,7 +211,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     padding: 0 14px;
     border-radius: 13px;
     background: var(--rt-btn-neutral-bg);
-    box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: var(--rt-shadow-btn);
     color: #fff;
     font-size: 24px;
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
@@ -247,15 +247,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     .np-btn:enabled:hover {
         background: color-mix(in srgb, var(--rust) 28%, transparent);
     }
-    .np--steel :global(button:enabled:hover) {
-        filter: brightness(1.2);
-    }
-}
-/* A steel button brightens and lifts under the finger; a display-only placard is a span and stays. */
-.np--steel :global(button:enabled:active) {
-    filter: brightness(1.2);
-    transform: translateY(-1px);
-    box-shadow: 0 3px 0 #111, 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 /* The ticks at halfway, top and bottom edge, where one button ends and the other begins. */
 .np::before {
