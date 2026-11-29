@@ -220,6 +220,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np-btn:enabled:is(:active, :focus-visible) {
     background: color-mix(in srgb, var(--rust) 28%, transparent);
 }
+/* The theme squeezes every pressed button; a half that shrank slid its edge off a finger beside the seam, and the
+   release fell on the pill, so the tap did nothing. */
+.np-btn:active {
+    transform: none;
+}
 @media (hover: hover) {
     .np-btn:enabled:hover {
         background: color-mix(in srgb, var(--rust) 28%, transparent);
