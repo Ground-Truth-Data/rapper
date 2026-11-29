@@ -3,6 +3,9 @@ import { cleanup, fireEvent, render } from "@testing-library/svelte";
 import { afterEach, expect, it, vi } from "vitest";
 import SurveyRows from "./SurveyRows.svelte";
 
+// fitLine re-fits once fonts load; rapper's own run has no document.fonts.
+Object.defineProperty(document, "fonts", { configurable: true, value: { ready: Promise.resolve() } });
+
 afterEach(cleanup);
 
 const words = { missed: "m", excess: "e", density: "density", quality: "quality" };

@@ -1,6 +1,6 @@
 // A list row is two lines. These fit each line to its width by measuring it, as attachments.
 
-// Fits again when the line is resized and when what it holds changes: a name or a place lands late.
+// Fits again when the line is resized, when what it holds changes (a name or a place lands late) and when fonts load.
 const refit = (el: HTMLElement, fit: () => void) => {
 	// On the next frame: fitting inside the observer's own callback resizes what it watches, which the
 	// browser reports as a "ResizeObserver loop" error.
@@ -8,6 +8,8 @@ const refit = (el: HTMLElement, fit: () => void) => {
 	const filled = new MutationObserver(fit);
 	sized.observe(el);
 	filled.observe(el, { childList: true, subtree: true, characterData: true });
+	// A webfont landing widens the text without resizing the line.
+	void document.fonts.ready.then(() => requestAnimationFrame(fit));
 	return () => (sized.disconnect(), filled.disconnect());
 };
 
