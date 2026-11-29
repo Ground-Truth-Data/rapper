@@ -53,18 +53,14 @@ it("a one-action pill is one button to a screen reader or a role query: the dead
 
 it("a control the pill holds sits in the content layer and alone takes taps there", () => {
 	const field = createRawSnippet(() => ({ render: () => `<input class="count" />` }));
-	const { container: c } = render(NestPill, { children, steel: true, ontoggle: go, ongo: go, control: field });
+	const { container: c } = render(NestPill, { children, ontoggle: go, ongo: go, control: field });
 	expect(c.querySelector(".np-content input.count")).not.toBeNull();
 	expect(c.querySelector("button *")).toBeNull();
 });
 
-it("a fold with no chevron still says whether it is open", () => {
-	for (const expanded of [true, false]) {
-		const { container: c } = render(NestPill, { children, steel: true, expanded, ontoggle: go, ongo: go });
-		expect(c.querySelector(".np-main")!.getAttribute("aria-expanded")).toBe(String(expanded));
-		expect(c.querySelector(".np-fold")).toBeNull();
-		cleanup();
-	}
+it("a steel pill is not split: no half buttons, so its own steel buttons are its only taps", () => {
+	const { container: c } = render(NestPill, { children, steel: true });
+	expect(c.querySelector(".np-btn")).toBeNull();
 });
 
 it("each nesting depth has its own colour, down to the fifth: white, gold, rust, sage, dusk plum", () => {

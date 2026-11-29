@@ -1,5 +1,6 @@
 <!-- One pill of a nested list: two empty buttons, half each (left folds, right opens its drawer; a side with
-     nothing to do is disabled), under one content layer drawn across the whole pill that takes no taps. Its
+     nothing to do is disabled), under one content layer drawn across the whole pill that takes no taps. A steel pill
+     is not split: it is a plain track whose own steel buttons are its only taps. Its
      colour is its depth, counted from the NestGroups around it. -->
 <script lang="ts" module>
 import { getContext, setContext } from "svelte";
@@ -32,7 +33,6 @@ let {
     dashed = false,
     steel = false,
     bare = false,
-    expanded,
     stack,
     glyph,
     children,
@@ -57,12 +57,11 @@ let {
     dotted?: boolean;
     /** An action that holds no value: dashed. */
     dashed?: boolean;
-    /** A value you can change right here: a steel track, no ">". Its value sits on a raised `.np-plac`. */
+    /** A value you can change right here: a steel track with no halves, no ticks and no ">". Its only tap targets are
+     *  the steel buttons the caller puts in it (`button.np-plac`); a display-only value is a span. */
     steel?: boolean;
     /** A right half with no ">": its mark sits in `values` (a star). */
     bare?: boolean;
-    /** The fold state of a pill that folds with no chevron: it says aria-expanded and draws nothing. */
-    expanded?: boolean;
     /** The label is several rows, centred on the pill. */
     stack?: "middle";
     glyph?: Snippet;
@@ -90,8 +89,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 
 <div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
-    <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
+    {#if !steel}
+    <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-hidden={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
+    {/if}
     <div class="np-content" id="{id}-c">
         <span class="np-face">
             <span class="np-lead">{#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}{@render glyph?.()}</span>
@@ -179,6 +180,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--steel .np-label {
     color: var(--c);
 }
+.np--steel :global(:where(button)) {
+    margin: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
 /* The raised steel button a steel pill's value sits on. */
 .np :global(.np-plac) {
     flex: none;
@@ -229,12 +237,12 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     .np-btn:enabled:hover {
         background: color-mix(in srgb, var(--rust) 28%, transparent);
     }
-    .np-side:enabled:hover ~ .np-content :global(.np-plac) {
+    .np--steel :global(button:enabled:hover) {
         filter: brightness(1.2);
     }
 }
-/* A steel value button that acts brightens and lifts under the finger; a display-only placard (dead half) stays. */
-.np-side:enabled:active ~ .np-content :global(.np-plac) {
+/* A steel button brightens and lifts under the finger; a display-only placard is a span and stays. */
+.np--steel :global(button:enabled:active) {
     filter: brightness(1.2);
     transform: translateY(-1px);
     box-shadow: 0 3px 0 #111, 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -257,9 +265,12 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
         transform: scaleX(0.5);
     }
 }
-/* A pill carrying a steel value button shows no split: the button is the affordance. Its two halves stay. */
-.np:has(> .np-content :global(.np-plac))::before {
+/* A steel pill is a plain track, not split: its steel buttons are its only taps. */
+.np--steel::before {
     content: none;
+}
+.np--steel > .np-content {
+    pointer-events: auto;
 }
 .np-content {
     grid-row: 1;
