@@ -90,8 +90,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 
 <div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
-    <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
-    <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
+    <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
+    <button type="button" class="np-btn np-side" disabled={!ongo} aria-hidden={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
     <div class="np-content" id="{id}-c">
         <span class="np-face">
             <span class="np-lead">{#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}{@render glyph?.()}</span>

@@ -42,6 +42,15 @@ it("every pill is two empty, named buttons, left folds and right opens; a side w
 	}
 });
 
+it("a one-action pill is one button to a screen reader or a role query: the dead half is hidden", () => {
+	for (const props of [{ children, ontoggle: go, ongo: null }, { children, ongo: go }]) {
+		const { getAllByRole } = render(NestPill, props);
+		expect(getAllByRole("button")).toHaveLength(1);
+		expect(getAllByRole("button")[0]!.disabled).toBe(false);
+		cleanup();
+	}
+});
+
 it("a control the pill holds sits in the content layer and alone takes taps there", () => {
 	const field = createRawSnippet(() => ({ render: () => `<input class="count" />` }));
 	const { container: c } = render(NestPill, { children, steel: true, ontoggle: go, ongo: go, control: field });
