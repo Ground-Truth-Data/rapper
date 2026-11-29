@@ -1,5 +1,6 @@
-/** A tap that leaves the page never goes on its own: the first arms "go to <place>?" inside the control, a second
- *  tap on it goes, a tap anywhere else or Escape cancels (Chris, 28 Nov 2026). No popup: it draws over the control. */
+/** A pill list's side chevron normally opens a drawer, so one that leaves the page asks first: the first tap arms
+ *  "go to <place>?" inside the pill, a second goes, a tap anywhere else or Escape cancels. A button pressed to go
+ *  somewhere (a header's see-on-map eye) never asks (Chris, 29 Nov 2026). No popup: it draws over the control. */
 
 import { m } from "$parent/src/lib/paraglide/messages";
 
