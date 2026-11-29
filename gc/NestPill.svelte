@@ -376,7 +376,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     padding: 0 12px;
 }
 /* One action: the word sits centred over the half that does it, the idle half an empty track that gives way first
-   when the word needs the room. Placed from the end on the right, so a host's three columns still fit. */
+   when the word needs the room. Placed from the end on the right, so a host's three columns still fit. The glyph
+   stays at the pill's left, as on every pill. */
 .np--live-main > .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
     grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) max-content minmax(max-content, 1fr) minmax(0, calc(50% + 12px)));
 }
@@ -385,7 +386,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     justify-content: end;
 }
 .np--live-side .np-lead {
-    grid-column: -4 / -3;
+    grid-column: 1;
+    justify-self: start;
 }
 .np--live-side .np-label--alone:not(:has(*)) {
     grid-column: -3 / -2;
