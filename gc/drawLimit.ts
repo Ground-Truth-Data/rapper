@@ -2,7 +2,7 @@
 // them — so an imported shape, however detailed, is never held to it.
 
 import area from "@turf/area";
-import type { Geometry, Position } from "geojson";
+import type { Position } from "geojson";
 
 export const DRAWN_SHAPE_MAX_POINTS = 50;
 
@@ -17,12 +17,6 @@ export const PIECE_MAX_HA = 100;
 export const WIDE_MAX_HA = 100_000;
 
 const outerHa = (outer: Position[]): number => area({ type: "Polygon", coordinates: [outer] }) / 10_000;
-
-/** True when any one part's outer ring (holes ignored, as the photo cover reads it) is over PIECE_MAX_HA. */
-export function overPhotoCap(geom: Geometry | null | undefined): boolean {
-	const parts = geom?.type === "Polygon" ? [geom.coordinates] : geom?.type === "MultiPolygon" ? geom.coordinates : [];
-	return parts.some(([outer]) => outer && outerHa(outer) > PIECE_MAX_HA);
-}
 
 /** The outer rings one photo holds, all from one source: close-ups when any ring is small enough, else the Sentinel-sized ones. */
 export function photoRings<R extends Position[]>(rings: R[]): { rings: R[]; wide: boolean } {
