@@ -26,7 +26,14 @@ export function leaveConfirm(node: HTMLElement, opts: Leave | null) {
 		const icon = face.appendChild(document.createElement("img"));
 		icon.src = opts.icon;
 		icon.alt = "";
-		face.append(m.gc_leave_go({ place: opts.place }));
+		const words = face.appendChild(document.createElement("span"));
+		words.className = "gc-leave__words";
+		words.textContent = m.gc_leave_go({ place: opts.place });
+		// An icon button is too narrow for the words: it keeps the destination's icon and a "?".
+		const ask = face.appendChild(document.createElement("span"));
+		ask.className = "gc-leave__ask";
+		ask.setAttribute("aria-hidden", "true");
+		ask.textContent = "?";
 		if (getComputedStyle(host).position === "static") host.style.position = "relative";
 		host.append(face);
 	};

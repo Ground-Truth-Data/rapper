@@ -1678,10 +1678,28 @@ body.map-only .mobile-map-fill .maplibregl-ctrl-bottom-right {
     color: var(--rt-yellow);
     font: 600 15px / 1 Inter, system-ui, sans-serif;
     white-space: nowrap;
+    overflow: hidden;
+    container-type: size;
     pointer-events: none;
+}
+.gc-leave__ask {
+    display: none;
 }
 .gc-leave img {
     width: 22px;
     height: 22px;
     object-fit: contain;
+}
+@container (max-width: 110px) {
+    .gc-leave__words {
+        display: none;
+    }
+    .gc-leave__ask {
+        display: inline;
+        margin-left: -6px;
+    }
+    .gc-leave img {
+        width: 18px;
+        height: 18px;
+    }
 }
