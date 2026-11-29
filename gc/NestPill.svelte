@@ -229,6 +229,15 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     .np-btn:enabled:hover {
         background: color-mix(in srgb, var(--rust) 28%, transparent);
     }
+    .np-side:enabled:hover ~ .np-content :global(.np-plac) {
+        filter: brightness(1.2);
+    }
+}
+/* A steel value button that acts brightens and lifts under the finger; a display-only placard (dead half) stays. */
+.np-side:enabled:active ~ .np-content :global(.np-plac) {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #111, 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 /* The ticks at halfway, top and bottom edge, where one button ends and the other begins. */
 .np::before {
