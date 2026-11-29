@@ -280,6 +280,16 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: flex;
     pointer-events: none;
 }
+/* fitCount: the word and its count past both floors. The count takes a second line, ending on the right edge. */
+.np:global([data-stacked]) > .np-content {
+    flex-wrap: wrap;
+}
+.np:global([data-stacked]) > .np-content > .np-face {
+    flex-basis: 100%;
+}
+.np:global([data-stacked]) > .np-content > .np-tail {
+    margin-left: auto;
+}
 .np-ctl {
     pointer-events: auto;
 }
