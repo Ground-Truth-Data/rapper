@@ -173,10 +173,10 @@ function fit(el: HTMLElement, _label: string) {
 		flex: 1;
 		min-width: 0;
 	}
+	/* The ring is the plaque's own edge: no gap, its radius the plaque's 16px plus the border. */
 	.name-tag-ring {
-		padding: 4px;
 		border: 1.5px solid var(--rt-fg);
-		border-radius: 20px;
+		border-radius: 17.5px;
 	}
 	.name-tag-nest {
 		display: flex;
