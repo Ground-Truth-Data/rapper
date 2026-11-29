@@ -88,7 +88,7 @@ const id = $props.id();
 setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </script>
 
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
+<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
@@ -335,7 +335,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np-lead:empty {
     display: none;
 }
-/* A glyph and a plain word, nothing else: the word sits centred across the whole pill, as on boards D, J and N.
+/* A glyph and a plain word, nothing else: the word sits centred across the pill, as on boards D, J and N.
    Both sides keep their content and share what is left evenly; when it is tight the word gives way. A host that
    sets the word at the left (board V's block drawer) sets --np-lone-cols to `max-content minmax(0, 1fr) max-content`. */
 .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
@@ -343,6 +343,24 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr));
     align-items: center;
     padding: 0 12px;
+}
+/* One action: the word sits centred over the half that does it, the idle half an empty track that gives way first
+   when the word needs the room. Placed from the end on the right, so a host's three columns still fit. */
+.np--live-main > .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
+    grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) max-content minmax(max-content, 1fr) minmax(0, calc(50% + 12px)));
+}
+.np--live-side > .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) {
+    grid-template-columns: var(--np-lone-cols, minmax(0, calc(50% + 12px)) minmax(max-content, 1fr) max-content minmax(max-content, 1fr));
+    justify-content: end;
+}
+.np--live-side .np-lead {
+    grid-column: -4 / -3;
+}
+.np--live-side .np-label--alone:not(:has(*)) {
+    grid-column: -3 / -2;
+}
+.np--live-side > .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) .np-end {
+    grid-column: -2 / -1;
 }
 .np-content:global(:has(> .np-face > .np-label--alone):not(:has(> .np-face > .np-label--alone > *))) .np-lead {
     margin-right: 9px;
