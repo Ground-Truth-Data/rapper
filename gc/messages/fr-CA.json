@@ -66,5 +66,6 @@
 	"gc_when_unit_week": "sem",
 	"gc_when_unit_day": "j",
 	"gc_when_unit_hour": "h",
-	"gc_when_unit_minute": "min"
+	"gc_when_unit_minute": "min",
+	"gc_leave_go": "aller à {place} ?"
 }

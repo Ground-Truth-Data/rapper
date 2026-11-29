@@ -1663,3 +1663,26 @@ body.map-only .mobile-map-fill .maplibregl-ctrl-bottom-right {
     height: 1px;
     background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--rt-yellow) 45%, transparent), transparent);
 }
+
+/* gc/leaveConfirm.ts: a tap that leaves the page asks first, inside the control it was made on. */
+.gc-leave {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1.5px solid var(--rt-yellow);
+    border-radius: inherit;
+    background: var(--rt-panel);
+    color: var(--rt-yellow);
+    font: 600 15px / 1 Inter, system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.gc-leave img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
