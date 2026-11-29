@@ -280,15 +280,14 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: flex;
     pointer-events: none;
 }
-/* fitCount: the word and its count past both floors. The count takes a second line, ending on the right edge. */
+/* fitCount: the word and its count past both floors. The count takes a second line, ending on the right edge; both
+   lines are the count's height, so the glyph sits on line 1 as it does on a one-line pill. */
 .np:global([data-stacked]) > .np-content {
-    flex-wrap: wrap;
-}
-.np:global([data-stacked]) > .np-content > .np-face {
-    flex-basis: 100%;
+    display: grid;
+    grid-auto-rows: 1fr;
 }
 .np:global([data-stacked]) > .np-content > .np-tail {
-    margin-left: auto;
+    justify-self: end;
 }
 .np-ctl {
     pointer-events: auto;
