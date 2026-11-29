@@ -37,15 +37,25 @@ export function fitLine(line: HTMLElement) {
 
 const cut = (e: HTMLElement) => e.scrollWidth > e.clientWidth;
 
-/** The `[data-title]` inside shrinks, down to 70%, while `over` holds. */
+/** The `[data-title]` inside shrinks, down to 70%, while `over` holds. Still over at 70%, its own `[data-rest]`
+ *  goes and it shrinks again from full size. */
 const shrink = (line: HTMLElement, over: (title: HTMLElement) => boolean) => {
 	const title = line.querySelector<HTMLElement>("[data-title]");
 	if (!title) return;
-	return refit(line, () => {
+	const rest = [...title.querySelectorAll<HTMLElement>("[data-rest]")];
+	const fit = () => {
 		title.style.fontSize = "";
 		let px = Math.floor(parseFloat(getComputedStyle(title).fontSize));
 		const floor = px * 0.7;
 		while (px > floor && over(title)) title.style.fontSize = `${--px}px`;
+	};
+	return refit(line, () => {
+		for (const e of rest) e.hidden = false;
+		fit();
+		if (rest.length && over(title)) {
+			for (const e of rest) e.hidden = true;
+			fit();
+		}
 	});
 };
 
