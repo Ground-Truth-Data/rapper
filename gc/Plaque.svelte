@@ -83,13 +83,9 @@ const {
 		border: var(--rt-btn-neutral-border);
 		color: var(--rt-btn-neutral-text);
 		cursor: pointer;
-		transition: background 100ms;
+		transition: box-shadow 100ms, filter 100ms;
 		-webkit-tap-highlight-color: transparent;
 		overflow: visible;
-	}
-
-	.plaque:hover {
-		background: var(--rt-btn-neutral-bg-hover);
 	}
 
 	.plaque--buzz {
