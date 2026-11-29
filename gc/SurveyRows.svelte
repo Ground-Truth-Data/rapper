@@ -37,6 +37,7 @@ function chips(faults: string[]) {
 <script lang="ts">
 import type { Snippet } from "svelte";
 import contactGold from "./assets/contact_gold.webp";
+import { fitTitle } from "./fitLine";
 import treeWhite from "./assets/tree_white.webp";
 import IdentityPill, { onePerPerson } from "./IdentityPill.svelte";
 import NestGroup from "./NestGroup.svelte";
@@ -99,9 +100,9 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
             goLabel="#{row.plotNo}"
         >
             {#snippet glyph()}<span class="map-pin-plot map-pin-plot--drawn" data-no><span class="map-pin-plot__num">{row.plotNo}</span></span>{/snippet}
-            <span class="plot">
-                <span class="num" data-counts>
-                    <img src={treeWhite} alt="" />
+            <span class="plot" {@attach fitTitle}>
+                <span class="num" data-counts data-title>
+                    <img src={treeWhite} alt="" data-rest />
                     <span data-planted>{row.planted}</span>
                     <span class="j">/</span>
                     <span data-spots>{row.spots}</span>
@@ -211,6 +212,8 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
     display: flex;
     align-items: flex-end;
     gap: 4px;
+    min-width: 0;
+    overflow: hidden;
     font-size: 24px;
     line-height: 1;
 }
