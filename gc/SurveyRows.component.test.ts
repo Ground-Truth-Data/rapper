@@ -71,3 +71,10 @@ it("a plot with a split folds its species under it; one without has nothing to f
 		[undefined, "Hybrid spruce", "13"],
 	]);
 });
+
+it("a plot's icon is its map plate carrying its number, with no '#' in the row", () => {
+	const { container } = render(SurveyRows, { row: plot({ plotNo: 3 }), words });
+	const glyph = container.querySelector(".np-lead .map-pin-plot");
+	expect(glyph?.querySelector(".map-pin-plot__num")?.textContent).toBe("3");
+	expect(container.textContent).not.toContain("#");
+});

@@ -32,3 +32,24 @@
 	pointer-events: none;
 	text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9);
 }
+
+/* The same plate drawn off the map, as a row's or a drawer's icon: the number in Retreever, scaled by --plate,
+   its font size. `.map-pin-marker` stays off it: the map's draw controls restyle that class page-wide. */
+.map-pin-plot--drawn {
+	--plate: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	box-sizing: border-box;
+	min-width: calc(var(--plate) * 1.85);
+	min-height: calc(var(--plate) * 1.5);
+	padding: 0 calc(var(--plate) * 0.42);
+	background: #141414;
+	border: calc(var(--plate) * 0.13) solid #ffd700;
+	border-radius: calc(var(--plate) * 0.42);
+}
+.map-pin-plot--drawn .map-pin-plot__num {
+	font: 400 var(--plate) / 1 var(--rt-font-display);
+	text-shadow: none;
+}
