@@ -120,6 +120,7 @@ button.pc {
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding: 0 2px;
     margin-top: 4px;
     color: #fff;
     font: 500 15px var(--rt-font-meta);
