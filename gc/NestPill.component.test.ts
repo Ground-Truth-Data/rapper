@@ -58,7 +58,7 @@ it("a fold with no chevron still says whether it is open", () => {
 	}
 });
 
-it("each nesting depth has its own colour, down to the fifth: white, gold, rust, sage, bronze", () => {
+it("each nesting depth has its own colour, down to the fifth: white, gold, rust, sage, dusk plum", () => {
 	const five = [1, 2, 3, 4, 5].map(depthColor);
 	expect(new Set(five).size).toBe(5);
 });
