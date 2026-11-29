@@ -1,5 +1,5 @@
 <!-- One pill of a nested list: two empty buttons, half each (left folds, right opens its drawer; a side with
-     nothing to do is disabled), under one content layer drawn across the whole pill that takes no taps. A steel pill
+     nothing to do is disabled), under one content layer drawn across the whole pill that takes no taps but its own buttons. A steel pill
      is not split: it is a plain track whose own steel buttons are its only taps. Its
      colour is its depth, counted from the NestGroups around it. -->
 <script lang="ts" module>
@@ -289,7 +289,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np:global([data-stacked]) > .np-content > .np-tail {
     justify-self: end;
 }
-.np-ctl {
+/* The content's `none` is inherited: without this a button drawn in it is skipped, and the half under it, live or
+   dead, takes the tap. */
+.np-ctl,
+.np-content :global(:is(button, a[href], [role="button"])) {
     pointer-events: auto;
 }
 .np-face {
