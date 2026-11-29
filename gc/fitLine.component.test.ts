@@ -3,18 +3,18 @@ import { afterEach, expect, it, vi } from "vitest";
 import { fitCount } from "./fitLine";
 
 // happy-dom lays nothing out, so this line is a model: a 100px line, the count 2.5px wide per px of font, the name
-// 3.5px per px, its box whatever the count leaves.
+// `font.wide`px per px, its box whatever the count leaves.
 const px = (e: HTMLElement, base: number) => parseFloat(e.style.fontSize) || base;
+const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 afterEach(() => vi.unstubAllGlobals());
 
-// devReds on A1 West, a scrollbar showing: the count at its floor and "Interior spruce" still cut by a pixel.
-it("once the count is at its floor, a whole name shrinks too rather than show '…'", async () => {
-	const line = document.createElement("div");
-	line.innerHTML = `<b data-whole>Interior spruce</b><span data-title>2,740</span>`;
-	document.body.append(line);
-	const name = line.querySelector<HTMLElement>("b")!, count = line.querySelector<HTMLElement>("[data-title]")!;
-	const nameText = () => px(name, 18) * 3.5;
+function line(font: { wide: number }, ready: Promise<unknown>) {
+	const el = document.createElement("div");
+	el.innerHTML = `<b data-whole>Interior spruce</b><span data-title>2,740</span>`;
+	document.body.append(el);
+	const name = el.querySelector<HTMLElement>("b")!, count = el.querySelector<HTMLElement>("[data-title]")!;
+	const nameText = () => px(name, 18) * font.wide;
 	const nameBox = () => 100 - px(count, 24) * 2.5;
 	Object.defineProperties(name, {
 		scrollWidth: { get: () => Math.ceil(nameText()) },
@@ -22,15 +22,33 @@ it("once the count is at its floor, a whole name shrinks too rather than show '�
 	});
 	name.getBoundingClientRect = () => ({ width: nameBox() }) as DOMRect;
 	vi.spyOn(document, "createRange").mockImplementation(() => ({ selectNodeContents() {}, getBoundingClientRect: () => ({ width: nameText() }) }) as unknown as Range);
-	const sized = vi.fn();
-	vi.stubGlobal("ResizeObserver", class { constructor(f: () => void) { sized.mockImplementation(f); } observe() { sized(); } disconnect() {} });
+	vi.stubGlobal("ResizeObserver", class { constructor(private f: () => void) {} observe() { this.f(); } disconnect() {} });
 	vi.stubGlobal("getComputedStyle", (e: HTMLElement) => ({ fontSize: `${px(e, e === name ? 18 : 24)}px` }));
-	Object.defineProperty(document, "fonts", { configurable: true, value: { ready: Promise.resolve() } });
+	Object.defineProperty(document, "fonts", { configurable: true, value: { ready } });
+	fitCount(el);
+	return { name, count, fits: () => nameText() <= nameBox() };
+}
 
-	fitCount(line);
-	await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+// devReds on A1 West, a scrollbar showing: the count at its floor and "Interior spruce" still cut by a pixel.
+it("once the count is at its floor, a whole name shrinks too rather than show '…'", async () => {
+	const { name, count, fits } = line({ wide: 3.5 }, Promise.resolve());
+	await frames();
 
 	expect(count.style.fontSize).toBe("16px");
-	expect(nameText()).toBeLessThanOrEqual(nameBox());
+	expect(fits()).toBe(true);
 	expect(px(name, 18)).toBeGreaterThanOrEqual(18 * 0.7);
+});
+
+// A webfont landing widens the text but not the line, so no observer fires; at 378px with a scrollbar this cut
+// "calculated" on the block drawer.
+it("fits again when a late webfont widens the name", async () => {
+	const font = { wide: 3 };
+	let landed!: () => void;
+	const { fits } = line(font, new Promise<void>((r) => (landed = r)));
+	await frames();
+	font.wide = 3.5;
+	landed();
+	await frames();
+
+	expect(fits()).toBe(true);
 });
