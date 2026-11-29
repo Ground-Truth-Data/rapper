@@ -208,6 +208,10 @@
 	--gc-map-floor: calc(var(--gc-navbar-h) + var(--gc-pullbar-h) - var(--gc-pullbar-pad) + 6px);
 	/* The shovel art's width (ShovelHandle); the credits find its blade by it. */
 	--gc-shovel-w: min(88cqw, 23.75rem);
+	/* How far the credits' foot hangs below the shovel's top: the blade's top near its tip. */
+	--gc-credits-drop: calc(var(--gc-shovel-w) * 0.041);
+	/* The corner chips' foot: 6px above the 23px credits, the gap the scale bar keeps above the chips. */
+	--gc-map-chips: calc(var(--gc-map-floor) - var(--gc-credits-drop) + 23px + 6px);
 
 	/* ── Top nav bar ────────────────────────────────────────── */
 	/* Twin of --gc-navbar-h; TopBarMobile overwrites this on :root once measured — this is the pre-mount fallback. */
@@ -800,7 +804,7 @@ body.mobile-app [contenteditable] * {
 	display: flex;
 	flex-direction: column-reverse;
 	align-items: flex-end;
-	bottom: calc(var(--gc-map-floor) + 74px);
+	bottom: calc(var(--gc-map-chips) + 42px);
 	right: 0.75rem;
 	left: auto;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
