@@ -1,6 +1,6 @@
 <!-- A row of pins on a steel track, the current one bigger on a placard poking out of the top, like an odometer.
-     Two halves and nothing else to tap: the host says what each does (the cache's next colour and its library,
-     a block's previous and next cache). -->
+     Two halves and nothing else to tap: the host says what each does (the cache's next colour and its library).
+     With `onpick` each pin is its own button instead, and there are no halves (a block's caches). -->
 <script lang="ts">
 import { depthColor, listDepth } from "./NestPill.svelte";
 
@@ -9,18 +9,22 @@ let {
     current = 0,
     onleft,
     onright,
+    onpick,
     leftLabel,
     rightLabel,
     more,
     color = depthColor(listDepth()),
 }: {
-    items: readonly { src: string; label?: string }[];
+    /** `name` is what a pin you can pick reads aloud. */
+    items: readonly { src: string; label?: string; name?: string }[];
     /** Index of the pin on the placard. */
     current?: number;
     onleft?: () => void;
     onright?: () => void;
-    leftLabel: string;
-    rightLabel: string;
+    /** Each pin picks itself. */
+    onpick?: (i: number) => void;
+    leftLabel?: string;
+    rightLabel?: string;
     /** The word at the far end, when the row is not all there is. */
     more?: string;
     /** The border; the depth colour unless the board says otherwise. */
@@ -30,14 +34,21 @@ let {
 
 <div class="pr" style:--c={color} data-pinrow>
     {#each items as p, i (i)}
-        <span class="pc" class:on={i === current}>
+        {#snippet pinArt()}
             <span class="plw"><img src={p.src} alt="" /></span>
             {#if p.label}<span class="pl">{p.label}</span>{/if}
-        </span>
+        {/snippet}
+        {#if onpick}
+            <button type="button" class="pc" class:on={i === current} aria-label={p.name} aria-pressed={i === current} onclick={() => onpick(i)}>{@render pinArt()}</button>
+        {:else}
+            <span class="pc" class:on={i === current}>{@render pinArt()}</span>
+        {/if}
     {/each}
     {#if more}<span class="pc pm">{more}</span>{/if}
+    {#if !onpick}
     <button type="button" class="half l" aria-label={leftLabel} disabled={!onleft} onclick={onleft}></button>
     <button type="button" class="half r" aria-label={rightLabel} disabled={!onright} onclick={onright}></button>
+    {/if}
 </div>
 
 <style>
@@ -62,6 +73,16 @@ let {
     justify-items: center;
     align-items: unsafe end;
     pointer-events: none;
+}
+button.pc {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
 }
 .pc img {
     display: block;
