@@ -17,7 +17,7 @@ it("a first tap arms the confirm in place; a second tap goes", () => {
 	const { go, node, btn } = control();
 	btn.click();
 	expect(go).not.toHaveBeenCalled();
-	expect(node.querySelector(".gc-leave")?.textContent).toContain("Stats");
+	expect(node.querySelector(".gc-leave")?.textContent).toContain("go to stats?");
 	expect(node.querySelector<HTMLImageElement>(".gc-leave img")?.getAttribute("src")).toBe("/stats.webp");
 	btn.click();
 	expect(go).toHaveBeenCalledTimes(1);

@@ -28,7 +28,7 @@ export function leaveConfirm(node: HTMLElement, opts: Leave | null) {
 		icon.alt = "";
 		const words = face.appendChild(document.createElement("span"));
 		words.className = "gc-leave__words";
-		words.textContent = m.gc_leave_go({ place: opts.place });
+		words.textContent = m.gc_leave_go({ place: opts.place.toLocaleLowerCase() });
 		// An icon button is too narrow for the words: it keeps the destination's icon and a "?".
 		const ask = face.appendChild(document.createElement("span"));
 		ask.className = "gc-leave__ask";
