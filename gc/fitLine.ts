@@ -46,21 +46,31 @@ const textWidth = (e: HTMLElement) => {
 };
 const cut = (e: HTMLElement) => e.scrollWidth > e.clientWidth || textWidth(e) > e.getBoundingClientRect().width;
 
-/** The `[data-title]` inside shrinks, down to 70%, while `over` holds. */
-const shrink = (line: HTMLElement, over: (title: HTMLElement) => boolean) => {
+/** `e` shrinks a pixel at a time, down to 70% of its own size, while `over` holds. */
+const shrinkTo = (e: HTMLElement, over: () => boolean) => {
+	e.style.fontSize = "";
+	let px = Math.floor(parseFloat(getComputedStyle(e).fontSize));
+	const floor = px * 0.7;
+	while (px > floor && over()) e.style.fontSize = `${--px}px`;
+};
+
+/** The count (`[data-title]`) shrinks first; once it is at its floor each `[data-whole]` beside it shrinks too, and
+ *  only past both floors is a word cut with "…". */
+export const fitCount = (line: HTMLElement) => {
 	const title = line.querySelector<HTMLElement>("[data-title]");
 	if (!title) return;
 	return refit(line, () => {
-		title.style.fontSize = "";
-		let px = Math.floor(parseFloat(getComputedStyle(title).fontSize));
-		const floor = px * 0.7;
-		while (px > floor && over(title)) title.style.fontSize = `${--px}px`;
+		const wholes = [...line.querySelectorAll<HTMLElement>("[data-whole]")];
+		for (const w of wholes) w.style.fontSize = "";
+		shrinkTo(title, () => wholes.some(cut));
+		for (const w of wholes) shrinkTo(w, () => cut(w));
 	});
 };
 
-/** The count (`[data-title]`) shrinks before any `[data-whole]` beside it is cut with "…". */
-export const fitCount = (line: HTMLElement) => shrink(line, () => [...line.querySelectorAll<HTMLElement>("[data-whole]")].some(cut));
-
 /** The `[data-title]` shrinks to fit beside its count. Past 70% it is cut: the drawer and the row's label still say
  *  the whole name. */
-export const fitTitle = (line: HTMLElement) => shrink(line, cut);
+export const fitTitle = (line: HTMLElement) => {
+	const title = line.querySelector<HTMLElement>("[data-title]");
+	if (!title) return;
+	return refit(line, () => shrinkTo(title, () => cut(title)));
+};
