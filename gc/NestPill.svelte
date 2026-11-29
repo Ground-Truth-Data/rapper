@@ -88,7 +88,7 @@ const id = $props.id();
 setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </script>
 
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color} style:--h={height}>
+<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-expanded={open ?? expanded} aria-labelledby="{id}-c" onclick={ontoggle}></button>
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
@@ -114,19 +114,14 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </div>
 
 <style>
-/* Export mode: the pill slides right by the tick's column, and its list clips what goes past the edge. */
-.np {
-    transition: transform 0.25s ease;
-}
-.np--tick {
-    transform: translateX(44px);
-}
+/* Export mode: the list makes room for the tick column (NestGroup), and each tick reaches back past its pill's
+   indent to that column, centred on its own row. */
 .np-tick {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -44px;
-    width: 44px;
+    left: calc(-1 * (var(--tick-w) + var(--np-in) * var(--ng-step)));
+    width: var(--tick-w);
     display: flex;
     align-items: center;
     justify-content: center;

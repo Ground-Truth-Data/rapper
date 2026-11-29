@@ -17,15 +17,33 @@ setNestDepth(parent + 1);
     display: flex;
     flex-direction: column;
     gap: var(--nest-gap, 8px);
-    margin-left: 9px;
-    padding-left: 8px;
+    position: relative;
+    --ng-m: 9px;
+    --ng-p: 9.5px;
+    margin-left: var(--ng-m);
+    padding-left: var(--ng-p);
+    /* How far one depth sits right of its parent; a pill's export tick reaches back by it. */
+    --ng-step: calc(var(--ng-m) + var(--ng-p));
+}
+/* The line is drawn outside the layout: a border's width snaps to device pixels and would make the step drift. */
+.ng::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
     border-left: 1.5px dashed var(--c);
+    pointer-events: none;
 }
 .ng--top {
     margin: 0;
     padding: 0;
-    border: 0;
-    /* A pill slid right for its export tick goes off the edge, never off the page. */
-    overflow-x: clip;
+    --tick-w: 44px;
+    transition: padding-left 0.25s ease;
+}
+.ng--top::before {
+    content: none;
+}
+/* Export mode: the whole tree moves right by the tick column as one piece, and narrows from the right. */
+.ng--top:has(:global(.np--tick)) {
+    padding-left: var(--tick-w);
 }
 </style>
