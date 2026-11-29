@@ -236,10 +236,17 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(50% - 0.75px);
-    width: 1.5px;
-    background: linear-gradient(var(--c), var(--c)) top / 1.5px 5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1.5px 5px no-repeat;
+    left: calc(50% - 0.5px);
+    width: 1px;
+    background: linear-gradient(var(--c), var(--c)) top / 1px 3.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 3.5px no-repeat;
+    opacity: 0.6;
     pointer-events: none;
+}
+/* Ticks only hint at the split: half a CSS pixel where the screen has one. */
+@media (min-resolution: 2dppx) {
+    .np::before {
+        transform: scaleX(0.5);
+    }
 }
 /* A pill carrying a steel value button shows no split: the button is the affordance. Its two halves stay. */
 .np:has(> .np-content :global(.np-plac))::before {
