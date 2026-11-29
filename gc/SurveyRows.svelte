@@ -98,8 +98,8 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
             {ongo}
             goLabel="#{row.plotNo}"
         >
+            {#snippet glyph()}<span class="map-pin-plot map-pin-plot--drawn" data-no><span class="map-pin-plot__num">{row.plotNo}</span></span>{/snippet}
             <span class="plot">
-                <span class="no" data-no>#{row.plotNo}</span>
                 <span class="num" data-counts>
                     <img src={treeWhite} alt="" />
                     <span data-planted>{row.planted}</span>
@@ -224,10 +224,8 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
     font: 500 13px var(--rt-font-meta);
     color: #838963;
 }
-.no {
-    flex: none;
-    width: 44px;
-    font-size: 22px;
+.map-pin-plot--drawn {
+    --plate: 18px;
 }
 .code {
     flex: none;
