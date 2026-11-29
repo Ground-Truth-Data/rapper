@@ -241,6 +241,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     background: linear-gradient(var(--c), var(--c)) top / 1.5px 5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1.5px 5px no-repeat;
     pointer-events: none;
 }
+/* A pill carrying a steel value button shows no split: the button is the affordance. Its two halves stay. */
+.np:has(> .np-content :global(.np-plac))::before {
+    content: none;
+}
 .np-content {
     grid-row: 1;
     grid-column: 1 / -1;
