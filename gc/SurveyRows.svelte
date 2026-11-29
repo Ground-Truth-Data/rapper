@@ -102,7 +102,7 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
             {#snippet glyph()}<span class="map-pin-plot map-pin-plot--drawn" data-no><span class="map-pin-plot__num">{row.plotNo}</span></span>{/snippet}
             <span class="plot" {@attach fitTitle}>
                 <span class="num" data-counts data-title>
-                    <img src={treeWhite} alt="" data-rest />
+                    <img src={treeWhite} alt="" data-tree />
                     <span data-planted>{row.planted}</span>
                     <span class="j">/</span>
                     <span data-spots>{row.spots}</span>
@@ -288,6 +288,15 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
     color: #f0463a;
     font-size: 13px;
     line-height: 1;
+}
+/* Under a narrow pill a fault chip hugs its letters, so the counts beside it stay whole with their tree. */
+.sr[data-row="plot"] {
+    container-type: inline-size;
+}
+@container (max-width: 290px) {
+    .ct {
+        min-width: 0;
+    }
 }
 .solo {
     height: 40px;
