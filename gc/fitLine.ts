@@ -55,15 +55,20 @@ const shrinkTo = (e: HTMLElement, over: () => boolean) => {
 };
 
 /** The count (`[data-title]`) shrinks first; once it is at its floor each `[data-whole]` beside it shrinks too, and
- *  only past both floors is a word cut with "…". */
+ *  past both floors the line takes a second line (`data-stacked`) rather than cut a word. */
 export const fitCount = (line: HTMLElement) => {
 	const title = line.querySelector<HTMLElement>("[data-title]");
 	if (!title) return;
 	return refit(line, () => {
 		const wholes = [...line.querySelectorAll<HTMLElement>("[data-whole]")];
-		for (const w of wholes) w.style.fontSize = "";
-		shrinkTo(title, () => wholes.some(cut));
-		for (const w of wholes) shrinkTo(w, () => cut(w));
+		const fit = () => {
+			for (const w of wholes) w.style.fontSize = "";
+			shrinkTo(title, () => wholes.some(cut));
+			for (const w of wholes) shrinkTo(w, () => cut(w));
+		};
+		delete line.dataset.stacked;
+		fit();
+		if (wholes.some(cut)) (line.dataset.stacked = ""), fit();
 	});
 };
 
