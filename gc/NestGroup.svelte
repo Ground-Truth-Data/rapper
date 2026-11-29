@@ -36,14 +36,15 @@ setNestDepth(parent + 1);
 .ng--top {
     margin: 0;
     padding: 0;
-    --tick-w: 44px;
-    transition: padding-left 0.25s ease;
+    --tick-w: 30px;
+    transition: translate 0.25s ease;
 }
 .ng--top::before {
     content: none;
 }
-/* Export mode: the whole tree moves right by the tick column as one piece, and narrows from the right. */
+/* Export mode: the tree keeps its exact layout and slides right by the tick column, its right ends past the edge;
+   the host clips them. */
 .ng--top:has(:global(.np--tick)) {
-    padding-left: var(--tick-w);
+    translate: var(--tick-w) 0;
 }
 </style>

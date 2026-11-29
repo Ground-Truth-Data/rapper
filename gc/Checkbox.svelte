@@ -52,6 +52,11 @@ let {
         background: var(--rust);
         border-color: var(--rust);
     }
+    .rt-cb--yellow {
+        border: 2px solid var(--rt-yellow);
+        border-radius: 7px;
+        background: none;
+    }
     .rt-cb--yellow.rt-cb--on {
         background: var(--rt-yellow);
         border-color: var(--rt-yellow);
