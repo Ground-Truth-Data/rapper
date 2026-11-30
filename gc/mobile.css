@@ -90,7 +90,7 @@
 	--rt-sage: #838963;
 	/* The fifth nesting depth, after sage. */
 	--rt-dusk-plum: #6b5670;
-	/* Inputs only (search bar), never a nesting depth. */
+	/* Inputs (search bar) and section edges (the bags drawer's tally list), never a nesting depth. */
 	--rt-bronze: #cd7f32;
 
 	/* Orange = admin / consequential, between gold and danger; tan is its quieter sibling. */
