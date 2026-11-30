@@ -180,12 +180,15 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     background: #121212;
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
+/* Every board's steel pill: a stage 20px round, a nested one 18. */
 .np--steel {
-    --r: 18px;
+    --r: 20px;
     min-height: 52px;
-    background: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%);
     font-size: 21px;
+}
+.np--steel.np--small {
+    --r: 18px;
 }
 .np--steel .np-label {
     color: var(--c);
@@ -203,15 +206,15 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 4px;
+    gap: 3px;
     box-sizing: border-box;
     min-width: 120px;
     height: 42px;
     margin: 5px 0;
     padding: 0 14px;
-    border-radius: 13px;
+    border-radius: 14px;
     background: var(--rt-btn-neutral-bg);
-    box-shadow: var(--rt-shadow-btn);
+    box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     color: #fff;
     font-size: 24px;
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
