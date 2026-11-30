@@ -49,7 +49,7 @@ $effect(() => {
 
 <style>
 .pr {
-    --lift: 34px;
+    --lift: 52px;
     display: flex;
     align-items: flex-end;
     box-sizing: border-box;
@@ -80,7 +80,7 @@ $effect(() => {
 }
 .pc {
     flex: none;
-    width: 46px;
+    width: 64px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -94,7 +94,7 @@ $effect(() => {
     -webkit-tap-highlight-color: transparent;
 }
 .pc.on {
-    width: 70px;
+    width: 100px;
 }
 /* Sized by width, never squeezed or scaled: each pin keeps its own shape. */
 .pc img {
@@ -105,13 +105,13 @@ $effect(() => {
 .plw {
     position: relative;
     display: block;
-    width: 40px;
+    width: 60px;
 }
 /* The negative margin takes back the extra height, so the row never grows and the pin pokes over the pill above. */
 .on .plw {
     z-index: 1;
-    width: 64px;
-    margin-top: -54px;
+    width: 96px;
+    margin-top: -82px;
 }
 .on .plw::before {
     content: "";
