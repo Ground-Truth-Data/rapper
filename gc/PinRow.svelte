@@ -72,15 +72,17 @@ $effect(() => {
     padding-top: var(--lift);
     overflow-x: auto;
     overflow-y: hidden;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     pointer-events: none;
 }
 .pt::-webkit-scrollbar {
     display: none;
 }
-/* Board Y: the pins share the row's width; one never grows narrower than its pin, so too many scroll. */
+/* Fixed slots, so a row of many ends on a pin cut by the edge: there is more to scroll to. */
 .pc {
-    flex: 1 0 auto;
+    flex: 0 0 54px;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -105,6 +107,15 @@ $effect(() => {
     display: block;
 }
 /* The negative margin takes back the extra height, so the row never grows and the pin pokes over the pill above. */
+/* The chosen slot grows to its whole name. */
+.pc.on {
+    flex: 0 0 auto;
+    min-width: 80px;
+}
+.on .pl {
+    width: auto;
+    padding: 0 4px;
+}
 .on .plw {
     z-index: 1;
     margin-top: -28px;
