@@ -113,7 +113,6 @@ function read(e: MouseEvent, label: string) {
         display: inline-flex;
         align-items: center;
         flex: none;
-        height: 1rem;
         padding: 0 3px 0 5px;
         box-sizing: border-box;
         border: 1.5px solid #eee;
