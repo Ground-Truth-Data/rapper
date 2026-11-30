@@ -522,10 +522,10 @@ u {
 .rt-icon-btn--share[aria-expanded="true"] {
 	background: var(--rt-yellow-soft);
 }
-/* The bin sits in the gold row a shade quieter: red, faint. */
+/* The bin sits in the gold row a shade quieter: a deep red edge, the icon brighter. */
 .rt-icon-btn--delete {
-	color: var(--rt-red, #e0533d);
-	border-color: color-mix(in srgb, var(--rt-red, #e0533d) 70%, transparent);
+	color: var(--rt-danger);
+	border-color: #b3362b;
 }
 .rt-icon-btn--delete:active {
 	background: color-mix(in srgb, var(--rt-red, #e0533d) 18%, transparent);
