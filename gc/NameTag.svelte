@@ -91,7 +91,7 @@ function fit(el: HTMLElement, _label: string) {
 		el.style.fontSize = "";
 		const over = el.scrollWidth > el.clientWidth;
 		el.style.whiteSpace = "";
-		el.style.fontSize = over ? "1.05rem" : "";
+		el.style.fontSize = over ? "20px" : "";
 	};
 	run();
 	void document.fonts.ready.then(run);
@@ -109,7 +109,7 @@ function fit(el: HTMLElement, _label: string) {
 		{:else if placeholder}
 			<span class="name-tag-label">{placeholder}</span>
 		{/if}
-		{#if onclick && !caret}<span class="name-tag-pen"><Icon name="pen" size={14} /></span>{/if}
+		{#if onclick && !caret}<span class="name-tag-pen"><Icon name="pen" size={20} /></span>{/if}
 	</Plaque>
 	</div>
 	{#if children}
@@ -142,14 +142,12 @@ function fit(el: HTMLElement, _label: string) {
 	.name-tag-label {
 		max-width: 100%;
 		font-family: var(--rt-font-display), sans-serif;
-		font-size: 20px;
-		font-weight: 600;
+		font-size: 26px;
 		line-height: 1;
-		letter-spacing: 0.03em;
-		color: var(--rt-fg);
+		color: #fff;
 		text-align: left;
 		overflow-wrap: anywhere;
-		text-shadow: 0 1px 0 #000;
+		text-shadow: 0 1px 0 #000, 0 2px 2px #000;
 	}
 
 	.name-tag-pen {
@@ -157,7 +155,7 @@ function fit(el: HTMLElement, _label: string) {
 		display: flex;
 		margin-left: auto;
 		padding-left: 8px;
-		color: #d6d3c4;
+		color: #cfcfcf;
 	}
 
 	.name-tag-marks {

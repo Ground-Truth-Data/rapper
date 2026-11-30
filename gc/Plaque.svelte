@@ -136,12 +136,14 @@ const {
 		font-family: var(--rt-font-display), sans-serif;
 	}
 
-	/* NameTag's card hugs its text; only this modifier leaves the shared 2.5rem. */
+	/* NameTag's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */
 	.plaque--name-tag {
 		height: auto;
-		padding: 8px 14px;
+		min-height: 50px;
+		padding: 0 16px;
 		border-radius: 16px;
 		justify-content: flex-start;
+		box-shadow: 0 2px 0 #111, 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 	}
 
 	.plaque-caret {
