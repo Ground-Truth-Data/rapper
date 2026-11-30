@@ -9,20 +9,36 @@ const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnima
 
 afterEach(() => vi.unstubAllGlobals());
 
-function line(font: { wide: number }, ready: Promise<unknown>) {
+// Each observer reports a box once when it starts watching it, then whenever `resize` says the box changed.
+let watched: [Element, () => void][] = [];
+const resize = (e: Element) => watched.filter(([t]) => t === e).forEach(([, f]) => f());
+
+function line(font: { wide: number }, ready: Promise<unknown>, icon = { wide: 0 }) {
+	watched = [];
 	const el = document.createElement("div");
 	el.innerHTML = `<b data-whole>Interior spruce</b><span data-title>2,740</span>`;
 	document.body.append(el);
 	const name = el.querySelector<HTMLElement>("b")!, count = el.querySelector<HTMLElement>("[data-title]")!;
 	const nameText = () => px(name, 18) * font.wide;
-	const nameBox = () => 100 - px(count, 24) * 2.5;
+	const nameBox = () => 100 - px(count, 24) * 2.5 - icon.wide;
 	Object.defineProperties(name, {
 		scrollWidth: { get: () => Math.ceil(nameText()) },
 		clientWidth: { get: () => Math.floor(nameBox()) },
 	});
 	name.getBoundingClientRect = () => ({ width: nameBox() }) as DOMRect;
 	vi.spyOn(document, "createRange").mockImplementation(() => ({ selectNodeContents() {}, getBoundingClientRect: () => ({ width: nameText() }) }) as unknown as Range);
-	vi.stubGlobal("ResizeObserver", class { constructor(private f: () => void) {} observe() { this.f(); } disconnect() {} });
+	vi.stubGlobal(
+		"ResizeObserver",
+		class {
+			constructor(private f: () => void) {}
+			observe(t: Element) {
+				if (watched.some(([e, f]) => e === t && f === this.f)) return;
+				watched.push([t, this.f]);
+				this.f();
+			}
+			disconnect() {}
+		},
+	);
 	vi.stubGlobal("getComputedStyle", (e: HTMLElement) => ({ fontSize: `${px(e, e === name ? 18 : 24)}px` }));
 	Object.defineProperty(document, "fonts", { configurable: true, value: { ready } });
 	fitCount(el);
@@ -48,6 +64,19 @@ it("fits again when a late webfont widens the name", async () => {
 	await frames();
 	font.wide = 3.5;
 	landed();
+	await frames();
+
+	expect(fits()).toBe(true);
+});
+
+// The stage icons are `width: auto`: none until the image decodes, then 20px out of the name's room while the line
+// keeps its width. At 378 that cut "prescribed" and "calculated" in the block drawer, 4 runs in 10.
+it("fits again when an icon lands beside the name and the line keeps its width", async () => {
+	const icon = { wide: 0 };
+	const { name, fits } = line({ wide: 3 }, Promise.resolve(), icon);
+	await frames();
+	icon.wide = 20;
+	resize(name);
 	await frames();
 
 	expect(fits()).toBe(true);
