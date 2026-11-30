@@ -229,7 +229,6 @@ function fit(el: HTMLElement, _label: string) {
 	}
 	.name-tag-date {
 		color: var(--rust);
-		font-size: 14px;
 	}
 	/* On the page's black, not on steel: no fill. The ink stays the person's own colour. */
 	.name-tag-foot :global(.id-pill) {
