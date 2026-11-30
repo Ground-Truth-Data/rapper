@@ -186,9 +186,23 @@ function fit(el: HTMLElement, _label: string) {
 		padding: 8px 0 4px 10px;
 		border-left: 1.5px dashed color-mix(in srgb, var(--rt-fg) 70%, transparent);
 	}
+	/* A drawer's nests step 18px, the line, then 10px: wider than the inbox tree's. */
+	.name-tag-nest :global(.ng) {
+		--ng-m: 18px;
+		--ng-p: 11.5px;
+	}
 	.name-tag-nest > .name-tag-foot {
 		margin-top: 0;
 		min-height: 22px;
+	}
+	/* Under a drawer's name the owner wears the display face, a size up from a list row's. */
+	.name-tag-nest > .name-tag-foot :global(.id-pill) {
+		height: 19px;
+		padding: 0 8px;
+		font-family: var(--rt-font-display);
+		font-size: 13px;
+		font-weight: 400;
+		line-height: 16px;
 	}
 	.name-tag-art {
 		flex: none;
@@ -206,10 +220,10 @@ function fit(el: HTMLElement, _label: string) {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 7px;
+		gap: 8px;
 		margin-top: 7px;
 		font-family: var(--rt-font-meta);
-		font-size: 12px;
+		font-size: 14px;
 		font-weight: 500;
 		line-height: 1;
 		color: var(--rt-fg);
