@@ -220,6 +220,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
     white-space: nowrap;
 }
+/* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
+.np :global(.np-plac .tg) {
+    width: 0.55em;
+    height: 0.78em;
+}
 .np-btn {
     grid-row: 1;
     margin: 0;
