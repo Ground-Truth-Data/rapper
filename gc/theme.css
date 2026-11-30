@@ -136,6 +136,12 @@
 		user-select: none;
 	}
 
+	/* Preflight's height: auto beats any height attribute. A lone height="N" is the icon's size, so it holds;
+	   with width too it is only the art's ratio, and auto keeps a scaled image in shape. */
+	img[height]:not([width]) {
+		height: revert-layer;
+	}
+
 	/* `clip`, not `hidden`: pages here deliberately overflow sideways, and hidden's scroll container rubber-banded a trackpad's horizontal delta. */
 	html {
 		overflow-x: clip;
