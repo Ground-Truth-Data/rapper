@@ -1,6 +1,7 @@
 <!-- A row of pins on a steel track, the current one bigger on a placard poking out of the top, like an odometer.
      Two halves and nothing else to tap: the host says what each does (the cache's next colour and its library).
-     With `onpick` each pin is its own button instead, and there are no halves (a block's caches). -->
+     With `onpick` each pin is its own button instead, and there are no halves (a block's caches); `more` is then a
+     button of its own when `onmore` is given. -->
 <script lang="ts">
 import { depthColor, listDepth } from "./NestPill.svelte";
 
@@ -10,8 +11,10 @@ let {
     onleft,
     onright,
     onpick,
+    onmore,
     leftLabel,
     rightLabel,
+    moreLabel,
     more,
     color = depthColor(listDepth()),
 }: {
@@ -23,8 +26,10 @@ let {
     onright?: () => void;
     /** Each pin picks itself. */
     onpick?: (i: number) => void;
+    onmore?: () => void;
     leftLabel?: string;
     rightLabel?: string;
+    moreLabel?: string;
     /** The word at the far end, when the row is not all there is. */
     more?: string;
     /** The border; the depth colour unless the board says otherwise. */
@@ -44,7 +49,8 @@ let {
             <span class="pc" class:on={i === current}>{@render pinArt()}</span>
         {/if}
     {/each}
-    {#if more}<span class="pc pm">{more}</span>{/if}
+    {#if more && onpick && onmore}<button type="button" class="pc pm" aria-label={moreLabel} onclick={onmore}>{more}</button>
+    {:else if more}<span class="pc pm">{more}</span>{/if}
     {#if !onpick}
     <button type="button" class="half l" aria-label={leftLabel} disabled={!onleft} onclick={onleft}></button>
     <button type="button" class="half r" aria-label={rightLabel} disabled={!onright} onclick={onright}></button>
@@ -57,22 +63,24 @@ let {
     display: flex;
     align-items: stretch;
     box-sizing: border-box;
-    height: 64px;
-    padding: 0 6px 7px;
+    padding: 7px 6px;
     border: 1.5px solid var(--c);
     border-radius: 20px;
     background: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .pc {
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    align-items: unsafe end;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
     pointer-events: none;
+}
+/* The chosen pin takes real room and pushes the others aside. */
+.pc.on {
+    flex-grow: 1.6;
 }
 button.pc {
     margin: 0;
@@ -84,20 +92,22 @@ button.pc {
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
 }
+/* Sized by width, never squeezed or scaled: each pin keeps its own shape. */
 .pc img {
     display: block;
+    width: 100%;
     height: auto;
-    max-height: 46px;
 }
 .plw {
     position: relative;
     display: block;
+    width: min(100%, 40px);
 }
-/* Scaled, never resized: the row keeps its height and its slots, and the pin pokes up over the pill above. */
+/* The negative margin takes back the extra height, so the row never grows and the pin pokes over the pill above. */
 .on .plw {
     z-index: 1;
-    transform: scale(1.6);
-    transform-origin: bottom center;
+    width: min(100%, 64px);
+    margin-top: -48px;
 }
 .on .plw::before {
     content: "";
@@ -116,7 +126,7 @@ button.pc {
 }
 /* A name stays under its own pin: a long one is cut, never wrapped into its neighbour's. */
 .pl {
-    justify-self: stretch;
+    align-self: stretch;
     overflow: hidden;
     text-align: center;
     text-overflow: ellipsis;
@@ -128,6 +138,8 @@ button.pc {
     text-shadow: 0 1px 0 #000;
 }
 .pm {
+    flex: none;
+    padding: 0 4px;
     align-self: center;
     display: flex;
     justify-content: center;
