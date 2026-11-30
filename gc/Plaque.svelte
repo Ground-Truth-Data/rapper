@@ -24,6 +24,7 @@ const {
 	dataTour,
 	ariaLabel,
 	caret = false,
+	pressed,
 	class: className = "",
 	children,
 }: {
@@ -35,6 +36,8 @@ const {
 	ariaLabel?: string;
 	/** The yellow chevron of a plaque that opens a picker. */
 	caret?: boolean;
+	/** The one picked of a set: held down. */
+	pressed?: boolean;
 	class?: string;
 	children: Snippet;
 } = $props();
@@ -46,6 +49,7 @@ const {
 	data-plaque={dataPlaque}
 	data-tour={dataTour}
 	aria-label={ariaLabel}
+	aria-pressed={pressed}
 	{onclick}
 >
 	<div
