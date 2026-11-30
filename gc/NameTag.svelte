@@ -220,7 +220,8 @@ function fit(el: HTMLElement, _label: string) {
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
-		margin-top: 7px;
+		min-height: 22px;
+		margin-top: 10px;
 		font-family: var(--rt-font-meta);
 		font-size: 14px;
 		font-weight: 500;
