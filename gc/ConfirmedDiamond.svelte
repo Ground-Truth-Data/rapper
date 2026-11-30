@@ -36,7 +36,6 @@ const paint = $derived(far ? "var(--rt-q704-fault)" : fill);
 		class="gc-dia"
 		class:muted
 		src={ART[tone][art]}
-		style:width={size ? `${size}px` : null}
 		style:height={size ? `${size}px` : null}
 		alt={muted ? m.gc_delivery_done() : m.gc_location_confirmed()}
 	/>
@@ -51,6 +50,9 @@ const paint = $derived(far ? "var(--rt-q704-fault)" : fill);
 	margin-left: 3px;
 	vertical-align: middle;
 	align-self: center;
+}
+img.gc-dia {
+	width: auto;
 }
 .muted {
 	filter: grayscale(1);

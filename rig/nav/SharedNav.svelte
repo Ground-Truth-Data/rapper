@@ -239,7 +239,7 @@ const viewRepoUrl = $derived(
 	}
 	.btn.gh img {
 		height: 15px;
-		width: 15px;
+		width: auto;
 		display: block;
 		/* The mark is solid black; invert it to read on a dark bar. */
 		filter: invert(1);
