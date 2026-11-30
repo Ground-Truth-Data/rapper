@@ -171,9 +171,9 @@ function fit(el: HTMLElement, _label: string) {
 		flex: 1;
 		min-width: 0;
 	}
-	/* The block boards' capsule: 5px of black between it and the plaque. */
+	/* The block boards' capsule round the plaque. */
 	.name-tag-ring {
-		padding: 5px;
+		padding: 5px 5px 5px 8px;
 		border: 1.5px solid var(--rt-fg);
 		border-radius: 24px;
 	}
