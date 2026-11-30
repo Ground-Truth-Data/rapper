@@ -1,15 +1,20 @@
 // A list row is two lines. These fit each line to its width by measuring it, as attachments.
 
-// Fits again when the line is resized, when what it holds changes (a name or a place lands late) and when fonts load.
-const refit = (el: HTMLElement, fit: () => void) => {
+// Fits again when the line or a box it measures (`measured`) is resized, when what it holds changes (a name or a
+// place lands late) and when fonts load. An icon decoding late narrows a word's box but not the line.
+const refit = (el: HTMLElement, fit: () => void, measured = "") => {
+	const run = () => {
+		fit();
+		if (measured) for (const e of el.querySelectorAll(measured)) sized.observe(e);
+	};
 	// On the next frame: fitting inside the observer's own callback resizes what it watches, which the
 	// browser reports as a "ResizeObserver loop" error.
-	const sized = new ResizeObserver(() => requestAnimationFrame(fit));
-	const filled = new MutationObserver(fit);
+	const sized = new ResizeObserver(() => requestAnimationFrame(run));
+	const filled = new MutationObserver(run);
 	sized.observe(el);
 	filled.observe(el, { childList: true, subtree: true, characterData: true });
 	// A webfont landing widens the text without resizing the line.
-	void document.fonts.ready.then(() => requestAnimationFrame(fit));
+	void document.fonts.ready.then(() => requestAnimationFrame(run));
 	return () => (sized.disconnect(), filled.disconnect());
 };
 
@@ -69,7 +74,7 @@ export const fitCount = (line: HTMLElement) => {
 		delete line.dataset.stacked;
 		fit();
 		if (wholes.some(cut)) (line.dataset.stacked = ""), fit();
-	});
+	}, "[data-whole]");
 };
 
 /** The `[data-title]` shrinks to fit beside its count. Past 70% it is cut: the drawer and the row's label still say
@@ -77,5 +82,5 @@ export const fitCount = (line: HTMLElement) => {
 export const fitTitle = (line: HTMLElement) => {
 	const title = line.querySelector<HTMLElement>("[data-title]");
 	if (!title) return;
-	return refit(line, () => shrinkTo(title, () => cut(title)));
+	return refit(line, () => shrinkTo(title, () => cut(title)), "[data-title]");
 };
