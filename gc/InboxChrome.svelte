@@ -111,7 +111,7 @@ $effect(() => {
     display: flex;
     flex-direction: column;
     gap: var(--rt-space-2);
-    padding: var(--rt-space-3) 0 var(--rt-space-2);
+    padding: var(--rt-space-1) 0 var(--rt-space-2);
 }
 
 /* Edge to edge: the row cancels the page's gutter so pills slide off the screen, not off the margin. */
