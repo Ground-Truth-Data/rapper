@@ -53,7 +53,8 @@ $effect(() => {
     display: flex;
     align-items: flex-end;
     box-sizing: border-box;
-    padding: 7px 6px;
+    height: 91px;
+    padding: 0 6px 7px;
     border: 1.5px solid var(--c);
     border-radius: 20px;
     background: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
