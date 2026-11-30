@@ -58,7 +58,6 @@ let {
     align-items: stretch;
     box-sizing: border-box;
     height: 64px;
-    margin-top: 12px;
     padding: 0 6px 7px;
     border: 1.5px solid var(--c);
     border-radius: 20px;
@@ -87,15 +86,18 @@ button.pc {
 }
 .pc img {
     display: block;
-    height: 46px;
-    width: auto;
+    height: auto;
+    max-height: 46px;
 }
 .plw {
     position: relative;
     display: block;
 }
-.on {
-    flex: 1.3;
+/* Scaled, never resized: the row keeps its height and its slots, and the pin pokes up over the pill above. */
+.on .plw {
+    z-index: 1;
+    transform: scale(1.6);
+    transform-origin: bottom center;
 }
 .on .plw::before {
     content: "";
@@ -110,7 +112,6 @@ button.pc {
 }
 .on img {
     position: relative;
-    height: 74px;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
 }
 /* A name stays under its own pin: a long one is cut, never wrapped into its neighbour's. */
