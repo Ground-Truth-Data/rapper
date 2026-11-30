@@ -1,11 +1,8 @@
 <!--
   NameTag — a title as every sheet and popover draws it: the item's icon, then
   the name alone in the steel plaque, then the meta line beneath both, OUTSIDE
-  the plaque: the YYMMDD date, the owner's pill, and the figure at the far right. The plaque is the tap target for renaming; the date and
-  the owner are facts about the row, not part of its name.
-
-  It FORMATS NOTHING. `date` arrives as six digits, minted from the row's
-  `createdAt` by `naming.ts` `dateTag`.
+  the plaque: the owner's pill on the left, how long ago on the right, then the figure. The plaque is the tap target for renaming; the
+  age and the owner are facts about the row, not part of its name.
 
   It WRITES NOTHING. `onclick` opens the caller's drawer; the caller owns the
   store write.
@@ -23,12 +20,13 @@ import IdentityPill, { type Identity } from "$gc/IdentityPill.svelte";
 import SharedPill from "$gc/SharedPill.svelte";
 import Icon from "$gc/Icon.svelte";
 import Plaque from "./Plaque.svelte";
+import { ago } from "./ago";
 import { setNestDepth } from "./NestPill.svelte";
 
 const {
 	art,
 	name = "",
-	date = "",
+	at = null,
 	placeholder = "—",
 	who,
 	editors = [],
@@ -53,11 +51,11 @@ const {
 	/** The item's icon, outside the plaque on its left, about the plaque's height. */
 	art?: Snippet;
 	name?: string;
-	/** Six digits, YYMMDD. Already formatted — this component never formats. */
-	date?: string;
+	/** When the row was made, ISO: the foot reads how long ago. */
+	at?: string | null;
 	/** Stands in for an absent label — a dash, so the slot asks to be filled. */
 	placeholder?: string;
-	/** The owner: who made or sent it. Read-only, right of the date. */
+	/** The owner: who made or sent it. Read-only, first on the meta line. */
 	who?: Identity | null;
 	/** Everyone who saved it again: one joined pen pill each. */
 	editors?: readonly Identity[];
@@ -65,7 +63,7 @@ const {
 	clobberBy?: Identity | null;
 	/** A tap on the pills: the sheet scrolls to its History. */
 	onMarks?: () => void;
-	/** Sits after the date: the survey's shovel and planters. */
+	/** Sits after the owner: the survey's shovel and planters. */
 	chip?: Snippet;
 	/** Shared by link, as the inbox row shows it: right of the owner. */
 	shared?: { n: number } | { via: string } | null;
@@ -118,15 +116,15 @@ function fit(el: HTMLElement, _label: string) {
 </div>
 
 {#snippet foot()}
-	{#if date || who || chip || shared || trail}
+	{#if at || who || chip || shared || trail}
 		<div class="name-tag-foot">
-			{#if date}<span class="name-tag-date">{date}</span>{/if}
-			{#if chip}{@render chip()}{/if}
 			{#if who}
 				{#if onMarks && (editors.length || clobberBy)}<button type="button" class="name-tag-marks" onclick={(e) => (e.stopPropagation(), onMarks())}><IdentityPill {who} {editors} {clobberBy} /></button>
 				{:else}<IdentityPill {who} {editors} {clobberBy} />{/if}
 			{/if}
+			{#if chip}{@render chip()}{/if}
 			{#if shared}<SharedPill {shared} onclick={onShared} />{/if}
+			{#if at}<span class="name-tag-age">{ago(at)}</span>{/if}
 			{#if trail}<span class="name-tag-figure">{@render trail()}</span>{/if}
 		</div>
 	{/if}
@@ -229,7 +227,8 @@ function fit(el: HTMLElement, _label: string) {
 		color: var(--rt-fg);
 		white-space: nowrap;
 	}
-	.name-tag-date {
+	.name-tag-age {
+		margin-left: auto;
 		color: var(--rust);
 	}
 	.name-tag-foot :global(.id-pill) {
@@ -239,6 +238,9 @@ function fit(el: HTMLElement, _label: string) {
 	}
 	.name-tag-figure {
 		margin-left: auto;
+	}
+	.name-tag-age + .name-tag-figure {
+		margin-left: 0;
 	}
 	.name-tag-foot :global(.unit) {
 		color: var(--rt-sage);

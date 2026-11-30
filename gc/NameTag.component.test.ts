@@ -10,7 +10,7 @@ Object.defineProperty(document, "fonts", { configurable: true, value: { ready: P
 
 it("puts the icon outside the plaque, on its left", () => {
 	const art = createRawSnippet(() => ({ render: () => `<img src="x.webp" alt="" />` }));
-	const { container } = render(NameTag, { name: "Pickerel point", date: "261122", art });
+	const { container } = render(NameTag, { name: "Pickerel point", at: "2026-11-22T12:00:00Z", art });
 	const plaque = container.querySelector(".plaque--name-tag")!;
 	const icon = container.querySelector(".name-tag-art")!;
 	expect(plaque.contains(icon), "not inside the grey plaque").toBe(false);
