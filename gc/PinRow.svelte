@@ -49,7 +49,7 @@ $effect(() => {
 
 <style>
 .pr {
-    --lift: 24px;
+    --lift: 28px;
     display: flex;
     align-items: flex-end;
     box-sizing: border-box;
@@ -68,7 +68,6 @@ $effect(() => {
     position: relative;
     display: flex;
     align-items: flex-end;
-    gap: 4px;
     margin-top: calc(-1 * var(--lift));
     padding-top: var(--lift);
     overflow-x: auto;
@@ -79,9 +78,9 @@ $effect(() => {
 .pt::-webkit-scrollbar {
     display: none;
 }
+/* Board Y: the pins share the row's width; one never grows narrower than its pin, so too many scroll. */
 .pc {
-    flex: none;
-    width: 46px;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -94,25 +93,21 @@ $effect(() => {
     pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
 }
-.pc.on {
-    width: 70px;
-}
-/* Sized by width, never squeezed or scaled: each pin keeps its own shape. */
+/* Sized by height with its own width; max-width: none, or preflight squeezes it in a narrow slot. */
 .pc img {
     display: block;
-    width: 100%;
-    height: auto;
+    height: 46px;
+    width: auto;
+    max-width: none;
 }
 .plw {
     position: relative;
     display: block;
-    width: 40px;
 }
 /* The negative margin takes back the extra height, so the row never grows and the pin pokes over the pill above. */
 .on .plw {
     z-index: 1;
-    width: 64px;
-    margin-top: -24px;
+    margin-top: -28px;
 }
 .on .plw::before {
     content: "";
@@ -126,12 +121,16 @@ $effect(() => {
     box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 .on img {
+    height: 74px;
     position: relative;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
 }
 /* A name stays under its own pin: a long one is cut, never wrapped into its neighbour's. */
 .pl {
     align-self: stretch;
+    /* Adds nothing to the slot's width: the pin sets it, the name is cut to it. */
+    width: 0;
+    min-width: 100%;
     overflow: hidden;
     text-align: center;
     text-overflow: ellipsis;
