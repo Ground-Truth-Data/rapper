@@ -671,7 +671,7 @@ u {
 	}
 }
 .np--steel button:is(.np-plac, .bs-slot):enabled:active,
-.plaque-trigger:enabled:active > .plaque {
+.plaque-trigger:enabled:is(:active, [aria-pressed="true"]) > .plaque {
 	filter: none;
 	box-shadow: var(--rt-shadow-btn-press);
 }
