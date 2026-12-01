@@ -451,12 +451,12 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     color: var(--rt-fg-muted);
 }
 .np--stack .np-face {
-    padding-block: 6px;
+    padding-block: 10px;
 }
 .np--stack .np-label {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     overflow: visible;
     white-space: normal;
     line-height: 1.15;
