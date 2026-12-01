@@ -42,10 +42,13 @@ const {
 	dataPlaque,
 	ariaLabel,
 	ring = false,
+	plain = false,
 	children,
 }: {
 	/** A white ring around the plaque: the name heads everything nested under it. */
 	ring?: boolean;
+	/** The ring alone, no steel inside: a read-only drawer's title. */
+	plain?: boolean;
 	/** Hung under the name on a dashed line, after the meta line: the sheet's pills. */
 	children?: Snippet;
 	/** The item's icon, outside the plaque on its left, about the plaque's height. */
@@ -99,7 +102,7 @@ function fit(el: HTMLElement, _label: string) {
 </script>
 
 <div class="name-tag">
-	<div class="name-tag-row" class:name-tag-ring={ring}>
+	<div class="name-tag-row" class:name-tag-ring={ring || plain} class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
 	<Plaque class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
 		{#if label}
@@ -173,7 +176,17 @@ function fit(el: HTMLElement, _label: string) {
 	.name-tag-ring {
 		padding: 5px 5px 5px 8px;
 		border: 1.5px solid var(--rt-fg);
-		border-radius: 24px;
+		border-radius: var(--rt-r);
+	}
+	.name-tag-ring :global(.plaque--name-tag) {
+		border-radius: calc(var(--rt-r) - 6.5px);
+	}
+	.name-tag-plain :global(.plaque--name-tag) {
+		background: none;
+		box-shadow: none;
+	}
+	.name-tag-plain .name-tag-pen {
+		display: none;
 	}
 	.name-tag-nest {
 		display: flex;
