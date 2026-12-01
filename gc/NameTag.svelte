@@ -7,8 +7,8 @@
   It WRITES NOTHING. `onclick` opens the caller's drawer; the caller owns the
   store write.
 
-  An empty name renders as a DASH, not as nothing: a dash reads as an empty
-  slot and asks to be filled.
+  An empty name renders as its placeholder (a dash unless the caller names the
+  slot), grey, not as nothing: it reads as an empty slot and asks to be filled.
 
   WHITE, not gold. Gold means "this is the commit"; a name is not a commit.
 
@@ -108,7 +108,7 @@ function fit(el: HTMLElement, _label: string) {
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
-			<span class="name-tag-label">{placeholder}</span>
+			<span class="name-tag-label placeholder-text" data-placeholder>{placeholder}</span>
 		{/if}
 		{#if onclick && !caret}<span class="name-tag-pen"><Icon name="pen" size={20} /></span>{/if}
 	</Plaque>

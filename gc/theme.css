@@ -683,9 +683,10 @@
 }
 
 
-/* The ONE place gray-on-black is correct: an accent would make an empty input look filled. */
+/* The ONE place gray-on-black is correct: an accent would make an empty input or slot look filled. */
 input::placeholder,
-textarea::placeholder {
+textarea::placeholder,
+.placeholder-text {
 	color: #888 !important;
 	opacity: 1;
 }
