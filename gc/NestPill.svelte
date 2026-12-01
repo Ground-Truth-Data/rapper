@@ -58,8 +58,9 @@ let {
     dotted?: boolean;
     /** An action that holds no value: dashed. */
     dashed?: boolean;
-    /** A value you can change right here: a steel track with no halves, no ticks and no ">". Its only tap targets are
-     *  the steel buttons the caller puts in it (`button.np-plac`); a display-only value is a span. */
+    /** A value you can change right here: a steel track with no ticks and no ">". Its tap targets are the steel
+     *  buttons the caller puts in it (`button.np-plac`; a display-only value is a span) and, with `ontoggle`, its
+     *  left half, which folds it. */
     steel?: boolean;
     /** The past, pressed into the drawer below the live pills: History's header and rows. */
     sunken?: boolean;
@@ -92,8 +93,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 
 <div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
-    {#if !steel}
+    {#if !steel || ontoggle}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
+    {/if}
+    {#if !steel}
     <button type="button" class="np-btn np-side" disabled={!ongo} aria-hidden={!ongo} aria-label={goLabel} aria-labelledby={goLabel ? undefined : `${id}-c`} onclick={ongo}></button>
     {/if}
     <div class="np-content" id="{id}-c">
@@ -277,6 +280,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     content: none;
 }
 .np--steel > .np-content {
+    pointer-events: auto;
+}
+/* A folding steel pill: its chevron, art and word let a tap through to the left half under them. */
+.np--steel.np--live-main > .np-content {
+    pointer-events: none;
+}
+.np--steel.np--live-main > .np-content > .np-tail {
     pointer-events: auto;
 }
 .np-content {
