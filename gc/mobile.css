@@ -130,9 +130,9 @@
 	/* Every pill, track and row card. A rounded thing inside one is calc(var(--rt-r) - the gap between them):
 	   concentric, never rounder than its parent. concentricCorners.spec.ts measures it. */
 	--rt-r: 16px;
-	/* Every steel tree count (a `.rt-count`): one width, room for 999,999 at a total's 26px, so counts line up down a
+	/* Every steel tree count (a `.rt-count`): one width, room for 9,999,999 at a total's 26px, so counts line up down a
 	   block. */
-	--rt-count-w: 8.5rem;
+	--rt-count-w: 9.5rem;
 
 	--rt-border-w-structural: 1px;
 	--rt-border-w-interactive: 1.5px;
