@@ -121,6 +121,9 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </div>
 
 <style>
+:global(:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp)) .np {
+    --pill-scale: 0.9;
+}
 /* Export mode: the list makes room for the tick column (NestGroup), and each tick reaches back past its pill's
    indent to that column, centred on its own row. */
 .np-tick {
@@ -148,33 +151,33 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     width: 100%;
     --r: var(--rt-r);
     --bw: 1.5px;
-    min-height: var(--h);
+    min-height: calc(var(--h) * var(--pill-scale, 1));
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
     background: #151515;
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
-    font-size: 20px;
+    font-size: calc(20px * var(--pill-scale, 1));
 }
 .np--small {
-    font-size: 17px;
+    font-size: calc(17px * var(--pill-scale, 1));
 }
 .np--detail {
-    font-size: 18px;
+    font-size: calc(18px * var(--pill-scale, 1));
 }
 .np--dotted {
     border-style: dotted;
     background: none;
 }
 .np--dotted.np--detail {
-    min-height: 36px;
+    min-height: calc(36px * var(--pill-scale, 1));
 }
 .np--dashed {
-    min-height: 36px;
+    min-height: calc(36px * var(--pill-scale, 1));
     border-style: dashed;
 }
 .np--stack {
-    min-height: 62px;
+    min-height: calc(62px * var(--pill-scale, 1));
 }
 /* Board "B · sunken": the live pills stand up from the drawer, the past is pressed into it. */
 .np--sunken {
@@ -184,9 +187,9 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 .np--steel {
-    min-height: 52px;
+    min-height: calc(52px * var(--pill-scale, 1));
     background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%);
-    font-size: 21px;
+    font-size: calc(21px * var(--pill-scale, 1));
 }
 .np--steel .np-label {
     color: var(--c);
@@ -207,14 +210,14 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     gap: 3px;
     box-sizing: border-box;
     min-width: 120px;
-    height: 42px;
-    margin: 5px 0;
-    padding: 0 14px;
+    height: calc(42px * var(--pill-scale, 1));
+    margin: calc(5px * var(--pill-scale, 1)) 0;
+    padding: 0 calc(14px * var(--pill-scale, 1));
     border-radius: calc(var(--r) - 8px);
     background: var(--rt-btn-neutral-bg);
     box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     color: #fff;
-    font-size: 24px;
+    font-size: calc(24px * var(--pill-scale, 1));
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
     white-space: nowrap;
 }
@@ -222,7 +225,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
    inset, so every tree in a block stands on one line. */
 .np :global(.np-plac.rt-count) {
     min-width: var(--rt-count-w);
-    padding-inline: 12px;
+    padding-inline: calc(12px * var(--pill-scale, 1));
 }
 /* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
 .np :global(.np-plac .tg) {
@@ -320,7 +323,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: flex;
     align-items: center;
     gap: 9px;
-    padding: 0 12px;
+    padding: 0 calc(12px * var(--pill-scale, 1));
 }
 .np-face:has(+ :is(.np-tail, .np-ctl)) {
     padding-right: 0;
@@ -331,16 +334,16 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: flex;
     align-items: center;
     gap: 9px;
-    padding-left: 9px;
+    padding-left: calc(9px * var(--pill-scale, 1));
 }
 .np-tail:not(:has(> .np-end), :has(+ .np-ctl)) {
-    padding-right: 12px;
+    padding-right: calc(12px * var(--pill-scale, 1));
 }
 .np-ctl {
     flex: none;
     display: flex;
     align-items: center;
-    padding: 0 12px 0 9px;
+    padding: 0 calc(12px * var(--pill-scale, 1)) 0 calc(9px * var(--pill-scale, 1));
 }
 /* Corner above, chevron dead centre, foot below: the corner has no width of its own, so a long one hangs left
    over the pill instead of narrowing its lines. */
@@ -350,7 +353,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: grid;
     grid-template-rows: 1fr auto 1fr;
     justify-items: end;
-    padding-right: 12px;
+    padding-right: calc(12px * var(--pill-scale, 1));
 }
 .np-corner {
     align-self: start;
@@ -405,7 +408,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     display: grid;
     grid-template-columns: var(--np-lone-cols, minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr));
     align-items: center;
-    padding: 0 12px;
+    padding: 0 calc(12px * var(--pill-scale, 1));
 }
 /* One action: the word sits centred over the half that does it, the idle half an empty track that gives way first
    when the word needs the room. Placed from the end on the right, so a host's three columns still fit. The glyph
@@ -448,13 +451,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     align-items: center;
     gap: 8px;
     color: var(--rt-yellow);
-    font: 500 13px var(--rt-font-meta);
+    font: 500 calc(13px * var(--pill-scale, 1)) var(--rt-font-meta);
 }
 .np--dotted .np-label {
     color: var(--rt-fg-muted);
 }
 .np--stack .np-face {
-    padding-block: 10px;
+    padding-block: calc(10px * var(--pill-scale, 1));
 }
 .np--stack .np-label {
     display: flex;
