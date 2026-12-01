@@ -178,14 +178,14 @@ function fit(el: HTMLElement, _label: string) {
 		display: flex;
 		flex-direction: column;
 		gap: 7px;
-		margin-left: 16px;
-		padding: 8px 0 4px 10px;
+		margin-left: 6px;
+		padding: 8px 0 4px 8px;
 		border-left: 1.5px dashed color-mix(in srgb, var(--rt-fg) 70%, transparent);
 	}
-	/* A drawer's nests step 18px, the line, then 10px: wider than the inbox tree's. */
+	/* Card 330's drawer: each nest steps 7px to its line, then 8px. */
 	.name-tag-nest :global(.ng) {
-		--ng-m: 18px;
-		--ng-p: 11.5px;
+		--ng-m: 7px;
+		--ng-p: 8px;
 	}
 	.name-tag-nest > .name-tag-foot {
 		margin-top: 0;
