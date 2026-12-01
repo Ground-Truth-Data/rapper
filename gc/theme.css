@@ -121,6 +121,15 @@
 }
 .rt-fancy { font-family: 'ReTreever Fancy', var(--rt-font-display); text-transform: none; }
 
+/* The one page-title look (Inbox, Account, the wiki). A page sets only its size and margins: setting
+   font-family, color or text-shadow in a scoped rule would outrank this and fork the look. */
+.gc-title {
+  font-family: var(--rt-font-display);
+  font-weight: 400;
+  color: var(--rt-yellow);
+  text-shadow: 0 0.07em 0 var(--rt-gold-bevel);
+}
+
 @font-face {
   font-family: 'JetBrains Mono';
   src: url('$gc/assets/jetbrainsMono.woff2') format('woff2');
