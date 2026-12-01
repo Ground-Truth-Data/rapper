@@ -322,9 +322,9 @@
 .rt-on-gold:hover,
 .rt-on-gold:focus,
 .rt-on-gold:active,
-:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"],
-:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:hover,
-:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:focus,
+:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:not(.box-name, .plaque-trigger),
+:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:not(.box-name, .plaque-trigger):hover,
+:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:not(.box-name, .plaque-trigger):focus,
 /* Not [role="option"]: a chosen listbox row sits on dark ground, and gold ink there is black on black. */
 :is(button, a, [role="button"], [role="tab"]):not([role="option"])[aria-selected="true"],
 :is(button, a, [role="button"], [role="tab"]):not([role="option"])[aria-selected="true"]:hover,
@@ -339,8 +339,8 @@
 /* Same selectors as the ink, so an element never gets the ink without the emboss. */
 .rt-on-gold,
 .rt-on-gold *,
-:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"],
-:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"] *,
+:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:not(.box-name, .plaque-trigger),
+:is(button, a, [role="button"], [role="tab"])[aria-pressed="true"]:not(.box-name, .plaque-trigger) *,
 :is(button, a, [role="button"], [role="tab"]):not([role="option"])[aria-selected="true"],
 :is(button, a, [role="button"], [role="tab"]):not([role="option"])[aria-selected="true"] *,
 :is(button, a, [role="button"])[data-on-gold],
