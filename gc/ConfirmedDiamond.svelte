@@ -4,11 +4,12 @@ import darkTilt from "./assets/diamond_darkRose_tilt.webp";
 import darkVert from "./assets/diamond_darkRose_vert.webp";
 import lightTilt from "./assets/diamond_lightRose_tilt.webp";
 import lightVert from "./assets/diamond_lightRose_vert.webp";
+import red from "./assets/diamond_red.webp";
 
 const ART = { light: { tilt: lightTilt, vert: lightVert }, dark: { tilt: darkTilt, vert: darkVert } };
 
 /** The one "location confirmed" mark. `muted`: a delivery no longer out
- *  there — planted or removed. `far`: swiped away from the cache, red.
+ *  there — planted or removed. `far`: swiped but not where it should be, the red outline.
  *  `fill`: the art's shape in that colour instead. `size` in px, else three-quarters of the text. */
 let {
 	muted = false,
@@ -18,14 +19,15 @@ let {
 	art = "tilt",
 	tone = "light",
 }: { muted?: boolean; far?: boolean; fill?: string; size?: number; art?: "tilt" | "vert"; tone?: "light" | "dark" } = $props();
-const paint = $derived(far ? "var(--rt-q704-fault)" : fill);
 </script>
 
-{#if paint}
+{#if far}
+	<img class="gc-dia" src={red} style:height={size ? `${size}px` : null} alt={m.gc_location_confirmed()} />
+{:else if fill}
 	<span
 		class="gc-dia painted"
 		role="img"
-		style:background={paint}
+		style:background={fill}
 		style:mask-image="url({ART[tone][art]})"
 		style:width={size ? `${size}px` : null}
 		style:height={size ? `${size}px` : null}

@@ -13,10 +13,12 @@ it("shows the confirmed diamond, and the muted one once the delivery is done", (
 	expect(grey.classList.contains("muted")).toBe(true);
 });
 
-it("far and fill paint the art's shape; plain draws the art", () => {
-	for (const props of [{ far: true }, { fill: "var(--palette-sky)" }]) {
-		expect(render(ConfirmedDiamond, props).getByRole("img").classList.contains("painted")).toBe(true);
-		cleanup();
-	}
-	expect(render(ConfirmedDiamond).getByRole("img").tagName).toBe("IMG");
+it("fill paints the art's shape; far and plain draw their own art", () => {
+	expect(render(ConfirmedDiamond, { fill: "var(--palette-sky)" }).getByRole("img").classList.contains("painted")).toBe(true);
+	cleanup();
+	const far = render(ConfirmedDiamond, { far: true }).getByRole("img").getAttribute("src");
+	cleanup();
+	const plain = render(ConfirmedDiamond).getByRole("img").getAttribute("src");
+	expect(far).toBeTruthy();
+	expect(far).not.toBe(plain);
 });
