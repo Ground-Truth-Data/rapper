@@ -17,6 +17,16 @@ let { n, label, ...rest }: { n: string | number; label?: string } & HTMLAttribut
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
     }
+    /* In a steel count (`.rt-count`, --rt-count-w wide) the tree stands at the far left and the number at the right. */
+    :global(.rt-count > [data-title]) {
+        flex: 1;
+        display: flex;
+        min-width: 0;
+    }
+    :global(.rt-count) .tc {
+        flex: 1;
+        justify-content: space-between;
+    }
     /* The label hangs over the number without becoming the unit's baseline, or part of its text. */
     .tc-n[data-label] {
         position: relative;
