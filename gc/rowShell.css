@@ -101,7 +101,7 @@
 .row-card {
 	position: relative;
 	z-index: 1;
-	border-radius: 1.25rem;
+	border-radius: var(--rt-r);
 	padding: 0.45rem 0.15rem 0.45rem 0.25rem;
 	margin: 0 2px 0 calc(-0.6rem + 4px);
 	width: calc(100% - 10px);

@@ -127,6 +127,9 @@
 	--rt-row-min-h: 75px;
 	--rt-radius-xl: 14px;
 	--rt-radius-pill: 999px;
+	/* Every pill, track and row card. A rounded thing inside one is calc(var(--rt-r) - the gap between them):
+	   concentric, never rounder than its parent. concentricCorners.spec.ts measures it. */
+	--rt-r: 16px;
 
 	--rt-border-w-structural: 1px;
 	--rt-border-w-interactive: 1.5px;

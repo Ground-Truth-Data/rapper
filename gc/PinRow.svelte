@@ -56,7 +56,7 @@ $effect(() => {
     height: 91px;
     padding: 0 6px 7px;
     border: 1.5px solid var(--c);
-    border-radius: 20px;
+    border-radius: var(--rt-r);
     background: linear-gradient(180deg, #3a3a3a 0%, #2c2c2c 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }

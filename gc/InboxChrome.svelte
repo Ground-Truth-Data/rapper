@@ -147,7 +147,7 @@ $effect(() => {
     height: 40px;
     padding: 0 13px 0 8px;
     border: 0;
-    border-radius: 20px;
+    border-radius: var(--rt-r);
     background: transparent;
     box-shadow: inset 0 0 0 1.6px var(--rust);
     color: var(--rust);

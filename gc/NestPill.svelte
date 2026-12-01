@@ -143,7 +143,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     box-sizing: border-box;
     width: 100%;
-    --r: 16px;
+    --r: var(--rt-r);
     --bw: 1.5px;
     min-height: var(--h);
     border: var(--bw) solid var(--c);
@@ -180,15 +180,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     background: #121212;
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
-/* Every board's steel pill: a stage 20px round, a nested one 18. */
 .np--steel {
-    --r: 20px;
     min-height: 52px;
     background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%);
     font-size: 21px;
-}
-.np--steel.np--small {
-    --r: 18px;
 }
 .np--steel .np-label {
     color: var(--c);
@@ -212,7 +207,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     height: 42px;
     margin: 5px 0;
     padding: 0 14px;
-    border-radius: 14px;
+    border-radius: calc(var(--r) - 8px);
     background: var(--rt-btn-neutral-bg);
     box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     color: #fff;
