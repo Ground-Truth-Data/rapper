@@ -45,9 +45,10 @@ let {
     align-items: flex-start;
     justify-content: center;
     box-sizing: border-box;
-    height: 100%;
+    /* Its row's height at least, and taller when its two lines need it: the ink never leaves the plaque. */
+    min-height: 100%;
     margin: 0;
-    padding: 0 10px;
+    padding: 6px 10px;
     border: 0;
     border-radius: calc(var(--rt-r) - var(--bxn-in));
     background: var(--rt-btn-neutral-bg);
