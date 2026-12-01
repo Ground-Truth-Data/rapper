@@ -217,7 +217,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np :global(.np-plac.rt-count) {
     min-width: 0;
-    width: var(--rt-count-w);
 }
 /* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
 .np :global(.np-plac .tg) {
