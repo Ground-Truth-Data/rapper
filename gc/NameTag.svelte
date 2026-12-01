@@ -16,11 +16,10 @@
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import IdentityPill, { type Identity } from "$gc/IdentityPill.svelte";
-import SharedPill from "$gc/SharedPill.svelte";
+import type { Identity } from "$gc/IdentityPill.svelte";
+import MadeBy from "$gc/MadeBy.svelte";
 import Icon from "$gc/Icon.svelte";
 import Plaque from "./Plaque.svelte";
-import { ago } from "./ago";
 import { setNestDepth } from "./NestPill.svelte";
 
 const {
@@ -120,16 +119,7 @@ function fit(el: HTMLElement, _label: string) {
 
 {#snippet foot()}
 	{#if at || who || chip || shared || trail}
-		<div class="name-tag-foot">
-			{#if who}
-				{#if onMarks && (editors.length || clobberBy)}<button type="button" class="name-tag-marks" onclick={(e) => (e.stopPropagation(), onMarks())}><IdentityPill {who} {editors} {clobberBy} /></button>
-				{:else}<IdentityPill {who} {editors} {clobberBy} />{/if}
-			{/if}
-			{#if chip}{@render chip()}{/if}
-			{#if shared}<SharedPill {shared} onclick={onShared} />{/if}
-			{#if at}<span class="name-tag-age">{ago(at)}</span>{/if}
-			{#if trail}<span class="name-tag-figure">{@render trail()}</span>{/if}
-		</div>
+		<div class="name-tag-foot"><MadeBy {who} {editors} {clobberBy} {onMarks} {shared} {onShared} {at} {trail}>{@render chip?.()}</MadeBy></div>
 	{/if}
 {/snippet}
 
@@ -159,10 +149,6 @@ function fit(el: HTMLElement, _label: string) {
 		color: #cfcfcf;
 	}
 
-	.name-tag-marks {
-		display: contents;
-		cursor: pointer;
-	}
 	.name-tag-row {
 		display: flex;
 		align-items: center;
@@ -203,15 +189,10 @@ function fit(el: HTMLElement, _label: string) {
 	}
 	.name-tag-nest > .name-tag-foot {
 		margin-top: 0;
-		min-height: 22px;
 	}
-	/* Under a drawer's name the owner wears the display face, a size up from a list row's. */
+	/* Under a drawer's name the owner's pill stands a little taller than a list row's. */
 	.name-tag-nest > .name-tag-foot :global(.id-pill) {
 		height: 19px;
-		padding: 0 8px;
-		font-family: var(--rt-font-display);
-		font-size: 13px;
-		font-weight: 400;
 		line-height: 16px;
 	}
 	.name-tag-art {
@@ -227,35 +208,6 @@ function fit(el: HTMLElement, _label: string) {
 	}
 	/* Numbers white, joiners and units (`.unit`) sage. */
 	.name-tag-foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px;
-		min-height: 22px;
 		margin-top: 10px;
-		font-family: var(--rt-font-meta);
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 1;
-		color: var(--rt-fg);
-		white-space: nowrap;
-	}
-	.name-tag-age {
-		margin-left: auto;
-		color: var(--rust);
-	}
-	.name-tag-foot :global(.id-pill) {
-		height: auto;
-		padding: 0 8px;
-		font: 400 13px/17px var(--rt-font-display);
-	}
-	.name-tag-figure {
-		margin-left: auto;
-	}
-	.name-tag-age + .name-tag-figure {
-		margin-left: 0;
-	}
-	.name-tag-foot :global(.unit) {
-		color: var(--rt-sage);
 	}
 </style>

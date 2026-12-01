@@ -17,6 +17,8 @@ type Props = {
 	title?: string;
 	/** Layout only; style it with `:global(.x)` from the caller. */
 	class?: string;
+	/** A caller's `data-*` hooks land on the button. */
+	[data: `data-${string}`]: string | boolean | undefined;
 };
 
 let {
@@ -32,6 +34,7 @@ let {
 	ariaLabel,
 	title,
 	class: cls = "",
+	...data
 }: Props = $props();
 
 let pressed = $state(false);
@@ -62,6 +65,7 @@ const release = () => (pressed = false);
     onpointerleave={release}
     onpointercancel={release}
     onclick={disabled ? undefined : onclick}
+    {...data}
 >
     {@render body()}
 </svelte:element>

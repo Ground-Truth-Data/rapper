@@ -243,6 +243,12 @@ u {
 	text-underline-offset: 4px;
 }
 
+/* A steel tree count: every one in a block the same width, so their numbers line up. TreeCount lays out the inside. */
+.rt-count {
+	flex: none;
+	width: var(--rt-count-w);
+}
+
 /* Item count on a row's type glyph (its parent is position:relative). Counts never sit on the meta line
    as text; the ring in the row surface cuts the badge out of the icon stroke. */
 .rt-count-badge {
