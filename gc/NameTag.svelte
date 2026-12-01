@@ -179,10 +179,10 @@ function fit(el: HTMLElement, _label: string) {
 		flex-direction: column;
 		gap: 7px;
 		margin-left: 6px;
-		padding: 8px 0 4px 8px;
+		padding: 8px 0 4px 7px;
 		border-left: 1.5px dashed color-mix(in srgb, var(--rt-fg) 70%, transparent);
 	}
-	/* Card 330's drawer: each nest steps 7px to its line, then 8px. */
+	/* Card 330's drawer: each nest steps 7px to its line, then 8px; the name's own nest 6px, then 7px. */
 	.name-tag-nest :global(.ng) {
 		--ng-m: 7px;
 		--ng-p: 8px;
