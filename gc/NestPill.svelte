@@ -218,8 +218,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
     white-space: nowrap;
 }
+/* A count is as wide as its block's others, wider only for a longer number (mobile.css .rt-count), with the same
+   inset, so every tree in a block stands on one line. */
 .np :global(.np-plac.rt-count) {
-    min-width: 0;
+    min-width: var(--rt-count-w);
+    padding-inline: 12px;
 }
 /* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
 .np :global(.np-plac .tg) {
