@@ -63,9 +63,9 @@ it("a steel pill is not split: no half buttons, so its own steel buttons are its
 	expect(c.querySelector(".np-btn")).toBeNull();
 });
 
-it("each nesting depth has its own colour, down to the fifth: white, gold, rust, sage, dusk plum", () => {
-	const five = [1, 2, 3, 4, 5].map(depthColor);
-	expect(new Set(five).size).toBe(5);
+it("does not borrow a valid nesting depth for a pill outside the palette", () => {
+	expect(depthColor(0)).toBeUndefined();
+	expect(depthColor(6)).toBeUndefined();
 });
 
 it("a chip inside follows the pill when its right half gains or loses a job", async () => {

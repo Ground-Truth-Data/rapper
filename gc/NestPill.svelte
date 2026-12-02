@@ -6,11 +6,17 @@
 import { getContext, setContext } from "svelte";
 
 const DEPTH = Symbol("nest-depth");
-const COLORS = ["var(--rt-fg)", "var(--rt-yellow)", "var(--rust)", "var(--rt-sage)", "var(--rt-dusk-plum)"];
+const PALETTE = [
+    { color: "#ffffff", glow: "#4c4c4c", hover: "#5a5a5a" },
+    { color: "#ffd700", glow: "#4c4414", hover: "#5a4f13" },
+    { color: "#e99366", glow: "#48352b", hover: "#543c2f" },
+    { color: "#838963", glow: "#31322a", hover: "#37392e" },
+    { color: "#6b5670", glow: "#2c272d", hover: "#312b32" },
+];
 /** 0 outside any NestGroup, 1 in the list, one more inside each NestGroup under it. */
 export const listDepth = () => getContext<number>(DEPTH) ?? 0;
 export const setNestDepth = (d: number) => setContext(DEPTH, d);
-export const depthColor = (d: number) => COLORS[Math.min(Math.max(d, 1), COLORS.length) - 1]!;
+export const depthColor = (d: number) => PALETTE[d - 1]?.color;
 
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
@@ -20,7 +26,6 @@ export const inPill = (): (() => boolean) => getContext<() => boolean>(STILL) ??
 
 <script lang="ts">
 import type { Snippet } from "svelte";
-import GoChevron from "./GoChevron.svelte";
 
 let {
     open,
@@ -83,7 +88,8 @@ let {
 } = $props();
 
 const depth = listDepth();
-const color = depthColor(depth);
+const palette = PALETTE[depth - 1];
+const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
 const chevron = $derived(!!ongo && !steel && !bare);
@@ -91,7 +97,13 @@ const id = $props.id();
 setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 </script>
 
-<div class="np" class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={color} style:--h={height} style:--np-in={depth - 1}>
+{#snippet chevronArt(down = false)}
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d={down ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7"} />
+    </svg>
+{/snippet}
+
+<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={palette?.color} style:--glow={palette?.glow} style:--hov={palette?.hover} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     {#if !steel || ontoggle}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
@@ -101,7 +113,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     {/if}
     <div class="np-content" id="{id}-c">
         <span class="np-face">
-            <span class="np-lead">{#if open !== undefined}<span class="np-fold np-chev">{#if open !== null}<GoChevron down={open} />{/if}</span>{/if}{@render glyph?.()}</span>
+            <span class="np-lead">{#if !steel && open !== undefined}<span class="np-fold np-chev">{#if open !== null && ontoggle}{@render chevronArt(open)}{/if}</span>{/if}{@render glyph?.()}</span>
             <span class="np-label" class:np-label--alone={glyph && !values && !stack && !corner}>{@render children()}</span>
         </span>
         {#if values || chevron || corner || foot}
@@ -110,7 +122,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
             {#if chevron || corner || foot}
                 <span class="np-end">
                     {#if corner}<span class="np-corner">{@render corner()}</span>{/if}
-                    <span class="np-chev np-go">{#if chevron}<GoChevron />{/if}</span>
+                    <span class="np-chev np-go">{#if chevron}{@render chevronArt()}{/if}</span>
                     {#if foot}<span class="np-corner np-foot">{@render foot()}</span>{/if}
                 </span>
             {/if}
@@ -154,7 +166,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     min-height: calc(var(--h) * var(--pill-scale, 1));
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
-    background: #151515;
+    background: none;
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: calc(20px * var(--pill-scale, 1));
@@ -263,27 +275,43 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
         background: color-mix(in srgb, var(--rust) 28%, transparent);
     }
 }
-/* The ticks at halfway, top and bottom edge, where one button ends and the other begins. */
-.np::before {
+/* Selection paint stays inside the pill; the export checkbox stays in the outer rail. */
+.np--glow {
+    --r: 20px;
+    --bw: 2px;
+    background: linear-gradient(180deg, var(--glow), #1c1c1c);
+    transition: transform 80ms cubic-bezier(.2, .8, .2, 1);
+}
+.np--glow:not(.np--tick) {
+    overflow: hidden;
+}
+.np--glow:has(> .np-btn:enabled:active) {
+    transform: scale(.97);
+}
+.np--glow > .np-btn {
+    transition: background 120ms;
+}
+.np--glow > .np-btn:disabled {
+    cursor: default;
+}
+.np--glow > .np-btn:enabled:is(:active, :focus-visible) {
+    background: var(--hov);
+}
+@media (hover: hover) {
+    .np--glow > .np-btn:enabled:hover {
+        background: var(--hov);
+    }
+}
+.np--glow::before {
     content: "";
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(50% - 0.5px);
+    left: calc(50% - .5px);
     width: 1px;
-    background: linear-gradient(var(--c), var(--c)) top / 1px 3.5px no-repeat, linear-gradient(var(--c), var(--c)) bottom / 1px 3.5px no-repeat;
-    opacity: 0.6;
+    background: linear-gradient(#ffffff40, #ffffff40) top / 1px 6px no-repeat,
+        linear-gradient(#ffffff40, #ffffff40) bottom / 1px 6px no-repeat;
     pointer-events: none;
-}
-/* Ticks only hint at the split: half a CSS pixel where the screen has one. */
-@media (min-resolution: 2dppx) {
-    .np::before {
-        transform: scaleX(0.5);
-    }
-}
-/* A steel pill is a plain track, not split: its steel buttons are its only taps. */
-.np--steel::before {
-    content: none;
 }
 .np--steel > .np-content {
     pointer-events: auto;
@@ -371,14 +399,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     align-self: end;
     margin: 0 -6px 5px 0;
 }
-/* GoChevron's 24px box carries its own air, pulled back here. */
 .np-chev {
     flex: none;
     display: flex;
     color: var(--c);
 }
 .np-fold {
-    width: 24px;
+    width: 30px;
     margin: 0 -6px 0 -5px;
 }
 .np-go {
