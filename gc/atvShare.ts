@@ -4,6 +4,7 @@ import { localFrom } from "./fixedContainingBlock.js";
 import { frameFor } from "./handPortal";
 import { Z_HANDS } from "./zTiers";
 import { FILE_EXPORTED_EVENT } from "./fileEvents.js";
+import haglundSprite from "./assets/haglund.webp";
 
 const MIN_H = 36; // px floor so tiny icon buttons still throw a visible ATV
 const MIN_RUNWAY = 48; // one quad-length; less and exiting right reads as a glitch
@@ -310,8 +311,7 @@ function roamRoute(run: number, drift: number, minLeg: number): Leg[] {
 	return legs;
 }
 
-/** A quad crosses the phone left to right on a wild route, for no reason at all. */
-export function playAtvRoam(): void {
+function roamBounds() {
 	const host = document.querySelector(".mobile-shell") ?? document.documentElement;
 	const { point, origin } = localFrom(host);
 	const r = host.getBoundingClientRect();
@@ -322,6 +322,12 @@ export function playAtvRoam(): void {
 	const top = Math.min(a.y, b.y);
 	const width = Math.abs(b.x - a.x);
 	const height = Math.abs(b.y - a.y);
+	return { host, origin, left, top, width, height };
+}
+
+/** A quad crosses the phone left to right on a wild route, for no reason at all. */
+export function playAtvRoam(): void {
+	const { host, origin, left, top, width, height } = roamBounds();
 	if (!width || !height) return;
 	const scale = ROAM_H / SPRITE_H;
 	const spriteW = SPRITE_W * scale;
@@ -351,17 +357,70 @@ export function playAtvRoam(): void {
 	drive(img, legs, scale, 1, () => layer.remove());
 }
 
+/** A monotonic crossing with an optional smooth bend. */
+export function playHaglundRoam(): void {
+	const { host, origin, left, top, width, height } = roamBounds();
+	if (!width || !height) return;
+	const direction = Math.random() < 0.5 ? 1 : -1;
+	const slope = Math.random() * 2 - 1;
+	const curved = Math.random() < 0.5;
+	const spriteW = ROAM_H * 3;
+	const clearance = spriteW;
+	const run = width + 2 * clearance + spriteW;
+	const drift = Math.min(Math.max(0, height / 2 - ROAM_H), run / (curved ? Math.PI : 2));
+	const layer = document.createElement("div");
+	layer.setAttribute("aria-hidden", "true");
+	layer.style.cssText = `position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:${Z_HANDS}`;
+	const img = new Image();
+	img.alt = "";
+	img.src = haglundSprite;
+	img.style.cssText = `position:absolute;height:${ROAM_H}px;width:auto;max-width:none;left:${
+		direction === 1 ? left - clearance - spriteW : left + width + clearance
+	}px;top:${top + height / 2 - ROAM_H / 2}px`;
+	layer.appendChild(img);
+	(origin ?? frameFor(host) ?? document.body).appendChild(layer);
+
+	const frames: Keyframe[] = Array.from({ length: 33 }, (_, i) => {
+		const t = i / 32;
+		const y = slope * drift * (curved ? Math.sin(Math.PI * t) : 2 * t - 1);
+		const tangent = slope * drift * (curved ? Math.PI * Math.cos(Math.PI * t) : 2);
+		const heading = (Math.atan2(tangent * direction, run) * 180) / Math.PI;
+		return { translate: `${direction * run * t}px ${y}px`, rotate: `${heading}deg`, scale: `${direction} 1` };
+	});
+	const duration = (run / (SPEED_SPRITE_PX_PER_S * ROAM_H / SPRITE_H)) * 1000;
+	const cleanup = () => layer.remove();
+	const timer = setTimeout(cleanup, duration + 1500);
+	try {
+		img.animate(frames, { duration, easing: "linear", fill: "forwards" }).addEventListener("finish", () => {
+			clearTimeout(timer);
+			cleanup();
+		});
+	} catch (error) {
+		clearTimeout(timer);
+		cleanup();
+		throw error;
+	}
+}
+
 /** Starts the random crossings; returns the stop. A hidden tab skips its turn. */
 export function startAtvRoam(): () => void {
 	let timer: ReturnType<typeof setTimeout>;
 	const next = () => {
 		timer = setTimeout(() => {
-			if (!document.hidden) playAtvRoam();
+			if (!document.hidden) {
+				if (Math.random() < 0.25) playHaglundRoam();
+				else playAtvRoam();
+			}
 			next();
 		}, ROAM_FLOOR_MS - Math.log(1 - Math.random()) * ROAM_MEAN_EXTRA_MS);
 	};
 	next();
-	return () => clearTimeout(timer);
+	const preview = import.meta.env.DEV && new URLSearchParams(location.search).get("roam") === "haglund"
+		? requestAnimationFrame(() => playHaglundRoam()) : null;
+	return () => {
+		clearTimeout(timer);
+		if (preview !== null) cancelAnimationFrame(preview);
+	};
 }
 
 /** Svelte action: arms the quad on tap; `{ exit }` overrides auto. */

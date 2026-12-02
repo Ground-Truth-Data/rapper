@@ -3,7 +3,7 @@
 // of the button toward the side with room, then the layer cleans itself up.
 // The roam crosses the phone on its own clock and skips a hidden tab.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { atvShare, playAtvRoam, playAtvShare, startAtvRoam } from "./atvShare";
+import { atvShare, playAtvRoam, playAtvShare, playHaglundRoam, startAtvRoam } from "./atvShare";
 import { announceExport } from "./fileEvents";
 
 type Anim = { frames: Keyframe[]; finish?: () => void };
@@ -33,6 +33,7 @@ beforeEach(() => {
 });
 afterEach(() => {
 	vi.useRealTimers();
+	vi.restoreAllMocks();
 	document.body.innerHTML = "";
 });
 
@@ -109,6 +110,34 @@ describe("the roam", () => {
 		playAtvRoam();
 		expect(sprite()).toBeNull();
 	});
+
+	it.each([0.1, 0.9])("keeps a curved Haglund moving forward and cleans up (direction draw %s)", (draw) => {
+		button(20);
+		vi.spyOn(Math, "random").mockReturnValueOnce(draw).mockReturnValueOnce(0.85).mockReturnValueOnce(0.1);
+		playHaglundRoam();
+
+		const image = sprite()!;
+		const { frames, finish } = anims[0]!;
+		const positions = frames.map(({ translate }) => Number.parseFloat(String(translate)));
+		const direction = draw < 0.5 ? 1 : -1;
+		expect(image.src).toContain("haglund.webp");
+		expect(positions.every((x, index) => index === 0 || (x - positions[index - 1]!) * direction > 0)).toBe(true);
+		expect(new Set(frames.map(({ rotate }) => rotate)).size).toBeGreaterThan(2);
+		finish!();
+		expect(sprite()).toBeNull();
+	});
+
+	it.each([[0.249, "haglund.webp"], [0.25, "share_atv_tread_right.webp"]])(
+		"chooses the scheduled vehicle from one independent draw (%s)",
+		(draw, asset) => {
+			button(20);
+			vi.spyOn(Math, "random").mockReturnValueOnce(0).mockReturnValueOnce(draw).mockReturnValue(0.3);
+			const stop = startAtvRoam();
+			vi.advanceTimersByTime(60_000);
+			expect(sprite()!.src).toContain(asset);
+			stop();
+		},
+	);
 
 	it("waits at least a minute between crossings, skips a hidden tab, and stops", () => {
 		button(20);
