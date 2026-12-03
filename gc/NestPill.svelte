@@ -166,7 +166,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     min-height: calc(var(--h) * var(--pill-scale, 1));
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
-    background: none;
+    background: linear-gradient(180deg, var(--glow), #1c1c1c);
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: calc(20px * var(--pill-scale, 1));
@@ -179,7 +179,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np--dotted {
     border-style: dotted;
-    background: none;
 }
 .np--dotted.np--detail {
     min-height: calc(36px * var(--pill-scale, 1));
@@ -195,7 +194,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--sunken {
     --bw: 1px;
     border-color: color-mix(in srgb, var(--c) 20%, transparent);
-    background: #121212;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 45%, #121212), #121212);
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 .np--steel {
@@ -279,7 +278,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--glow {
     --r: 20px;
     --bw: 2px;
-    background: linear-gradient(180deg, var(--glow), #1c1c1c);
     transition: transform 80ms cubic-bezier(.2, .8, .2, 1);
 }
 .np--glow:not(.np--tick) {
