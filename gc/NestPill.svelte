@@ -157,6 +157,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 /* Both layers share the one grid cell pair, so the content sets the pill's height and the buttons fill it. */
 .np {
     position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     box-sizing: border-box;
@@ -245,6 +246,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np-btn {
     grid-row: 1;
+    z-index: 0;
     margin: 0;
     padding: 0;
     border: 0;
@@ -268,6 +270,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
    release fell on the pill, so the tap did nothing. */
 .np-btn:active {
     transform: none;
+    filter: none;
 }
 @media (hover: hover) {
     .np-btn:enabled:hover {
@@ -278,13 +281,9 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--glow {
     --r: 20px;
     --bw: 2px;
-    transition: transform 80ms cubic-bezier(.2, .8, .2, 1);
 }
 .np--glow:not(.np--tick) {
     overflow: hidden;
-}
-.np--glow:has(> .np-btn:enabled:active) {
-    transform: scale(.97);
 }
 .np--glow > .np-btn {
     transition: background 120ms;
@@ -303,6 +302,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--glow::before {
     content: "";
     position: absolute;
+    z-index: 0;
     top: 0;
     bottom: 0;
     left: calc(50% - .5px);
@@ -323,6 +323,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np-content {
     grid-row: 1;
+    z-index: 1;
     grid-column: 1 / -1;
     min-width: 0;
     display: flex;
