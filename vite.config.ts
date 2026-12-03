@@ -5,6 +5,7 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { svelteTesting } from "@testing-library/svelte/vite";
 import tailwindcss from "@tailwindcss/vite";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
@@ -21,6 +22,13 @@ const LOCALES: string[] = JSON.parse(
 ).locales;
 
 const mountedChildRepo = (): string | undefined => mountedChild();
+
+const getCacheFolder = fileURLToPath(new URL("../getCache/", import.meta.url));
+const secondCheckout = existsSync(getCacheFolder) && spawnSync(
+	"git", ["-C", getCacheFolder, "config", "--local", "--get", "getcache.portOffset"], { encoding: "utf8" },
+).stdout?.trim() === "1";
+const getCacheDevPort = secondCheckout ? 5102 : 5101;
+
 
 const isCapacitor = process.env.BUILD_TARGET === "cap";
 
@@ -48,7 +56,7 @@ function mountedChildRepos(): string[] {
 
 function mountedChildRoutes() {
 	// The other tier splits by hostname: Get Cache routes live on the getcache host.
-	const GETCACHE_ORIGIN = "http://getcache.localhost:5173";
+	const GETCACHE_ORIGIN = `http://getcache.localhost:${getCacheDevPort}`;
 
 	return mountedChildRepos().flatMap((repo) => {
 		const rec = childByRepo(repo);
@@ -76,7 +84,7 @@ function childLandingPath(): string | undefined {
 	return rec ? mountPath(rec) : undefined;
 }
 
-// Reads the OS-granted port after "listening": Vite falls back to 5175+ when 5174 is taken.
+// Prints the mounted app’s URL after the fixed port begins listening.
 function printLandingUrl() {
 	return {
 		name: "rapper-landing-url",
@@ -165,6 +173,8 @@ return {
 	// PUBLIC_ is the one browser prefix; a child reads it through import.meta.env.
 	envPrefix: ["PUBLIC_"],
 	server: {
+		port: secondCheckout ? 5186 : 5184,
+		strictPort: true,
 		fs: {
 			// SvelteKit replaces Vite's allow-list with src/ only; rig/, gc/, rt/ and every sibling 404 without this.
 			allow: [".."],
