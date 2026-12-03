@@ -185,13 +185,13 @@ export const urlOnSite = (
 	return `${current.protocol}//${host}${port}${pathname}`;
 };
 
-/** Get Cache is its own deployment (`fetch/getCache`), never served here; admin links across to it. Its dev server holds :5173,
+/** Get Cache is its own deployment (`fetch/getCache`), never served here; admin links across to it. Its dev server holds :5101,
  * but a page already on a Get Cache server (a test server's own port) stays on it. */
 export const getcacheUrl = (pathname: string, current: Pick<URL, "hostname" | "origin">): string =>
 	current.hostname.startsWith("getcache.")
 		? `${current.origin}${pathname}`
 		: current.hostname.endsWith(".localhost")
-		? `http://getcache.localhost:5173${pathname}`
+		? `http://getcache.localhost:${new URL(current.origin).port === "5186" ? 5102 : 5101}${pathname}`
 		: `${GETCACHE_ORIGIN}${pathname}`;
 
 export const mayServe = (hostname: string, pathname: string): boolean => {
