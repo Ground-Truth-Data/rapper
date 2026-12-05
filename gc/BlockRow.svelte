@@ -29,8 +29,8 @@ let {
 	pcts,
 }: {
 	name: string;
-	/** The block's total, prescribed or calculated. 0 = none: no count and no offsets. */
-	trees?: number;
+	/** The block's total, prescribed or calculated. 0, or null for a block with no outline = none: no count and no offsets. */
+	trees?: number | null;
 	delivered?: number;
 	planted?: number;
 	/** What the ATV and the shovel stand for, for a screen reader. */
