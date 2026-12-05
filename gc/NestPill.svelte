@@ -493,11 +493,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     white-space: normal;
     line-height: 1.15;
 }
-/* A fixed slot: a name fitted smaller would otherwise make its row shorter than its neighbours. */
-.np--stack .np-label > :global(:first-child:not(:only-child)) {
-    height: 1.5em;
-    align-items: center;
-}
 /* A chip on its own line keeps its own width. */
 .np--stack .np-label > :global(.id-pill),
 .np--stack .np-label > :global(.id-mark) {
