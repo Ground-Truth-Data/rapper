@@ -97,7 +97,7 @@
 	border-color: rgba(150, 40, 40, 0.5);
 }
 
-/* Borders #2+#3 — inset highlight ring + drop shadow. --row-pull drives the swipe offset, --row-rest the bagged resting position. */
+/* Borders #2+#3 — inset highlight ring + drop shadow. --row-pull drives the swipe offset; a bagged row rests where it stands, its columns over every other row's. */
 .row-card {
 	position: relative;
 	z-index: 1;
@@ -126,7 +126,6 @@
 }
 
 .row-card--bagged {
-	--row-rest: calc(10px + 0.6rem);
 	background: #2e2e2e;
 }
 

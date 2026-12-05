@@ -60,6 +60,10 @@
 	--rule-break: 2px solid var(--rt-yellow);
 	--rule-edge: 1px solid #826c17;
 	--rule-row: 1px solid #45443f;
+	/* A box row and every cell in it: the content fits them, never sizes them. */
+	--box-cell-h: calc(2.5rem + 9px);
+	--box-row-pad: 4px;
+	--box-row-h: calc(var(--box-cell-h) + 2 * var(--box-row-pad));
 	/* Every table's who column: as wide as its pills, up to this; a longer name truncates inside its pill.
 	   Give the who cell min-width: 0 so a pill never props the column open. */
 	--who-col: fit-content(7rem);
