@@ -1,7 +1,7 @@
 <!--
   NameTag — a title as every sheet and popover draws it: the item's icon, then
-  the name alone in the steel plaque, then the meta line beneath both, OUTSIDE
-  the plaque: the owner's pill on the left, how long ago on the right, then the figure. The plaque is the tap target for renaming; the
+  the name alone on a SteelButton, then the meta line beneath both, OUTSIDE
+  the steel: the owner's pill on the left, how long ago on the right, then the figure. The steel is the tap target for renaming; the
   age and the owner are facts about the row, not part of its name.
 
   It WRITES NOTHING. `onclick` opens the caller's drawer; the caller owns the
@@ -18,8 +18,7 @@
 import type { Snippet } from "svelte";
 import type { Identity } from "$gc/IdentityPill.svelte";
 import MadeBy from "$gc/MadeBy.svelte";
-import Icon from "$gc/Icon.svelte";
-import Plaque from "./Plaque.svelte";
+import SteelButton from "./SteelButton.svelte";
 import { setNestDepth } from "./NestPill.svelte";
 
 const {
@@ -40,13 +39,10 @@ const {
 	caret = false,
 	dataPlaque,
 	ariaLabel,
-	ring = false,
 	plain = false,
 	children,
 }: {
-	/** A white ring around the plaque: the name heads everything nested under it. */
-	ring?: boolean;
-	/** The ring alone, no steel inside: a read-only drawer's title. */
+	/** An outline alone, no steel inside: a read-only drawer's title. */
 	plain?: boolean;
 	/** Hung under the name on a dashed line, after the meta line: the sheet's pills. */
 	children?: Snippet;
@@ -101,16 +97,15 @@ function fit(el: HTMLElement, _label: string) {
 </script>
 
 <div class="name-tag">
-	<div class="name-tag-row" class:name-tag-ring={ring || plain} class:name-tag-plain={plain}>
+	<div class="name-tag-row" class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
-	<Plaque class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
+	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
 			<span class="name-tag-label placeholder-text" data-placeholder>{placeholder}</span>
 		{/if}
-		{#if onclick && !caret}<span class="name-tag-pen"><Icon name="pen" size={20} /></span>{/if}
-	</Plaque>
+	</SteelButton>
 	</div>
 	{#if children}
 		<div class="name-tag-nest">{@render foot()}{@render children()}</div>
@@ -141,14 +136,6 @@ function fit(el: HTMLElement, _label: string) {
 		text-shadow: 0 1px 0 #000, 0 2px 2px #000;
 	}
 
-	.name-tag-pen {
-		flex: none;
-		display: flex;
-		margin-left: auto;
-		padding-left: 8px;
-		color: #cfcfcf;
-	}
-
 	.name-tag-row {
 		display: flex;
 		align-items: center;
@@ -158,21 +145,9 @@ function fit(el: HTMLElement, _label: string) {
 		flex: 1;
 		min-width: 0;
 	}
-	/* The block boards' capsule round the plaque. */
-	.name-tag-ring {
-		padding: 5px 5px 5px 8px;
-		border: 1.5px solid var(--rt-fg);
-		border-radius: var(--rt-r);
-	}
-	.name-tag-ring :global(.plaque--name-tag) {
-		border-radius: calc(var(--rt-r) - 6.5px);
-	}
 	.name-tag-plain :global(.plaque--name-tag) {
 		background: none;
 		box-shadow: none;
-	}
-	.name-tag-plain .name-tag-pen {
-		display: none;
 	}
 	.name-tag-nest {
 		display: flex;

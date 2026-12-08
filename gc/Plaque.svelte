@@ -15,6 +15,7 @@
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
+import type { HTMLButtonAttributes } from "svelte/elements";
 
 const {
 	onclick,
@@ -27,7 +28,8 @@ const {
 	pressed,
 	class: className = "",
 	children,
-}: {
+	...rest
+}: Omit<HTMLButtonAttributes, "class" | "onclick" | "children"> & {
 	onclick?: (e: MouseEvent) => void;
 	empty?: boolean;
 	buzz?: boolean;
@@ -51,6 +53,7 @@ const {
 	aria-label={ariaLabel}
 	aria-pressed={pressed}
 	{onclick}
+	{...rest}
 >
 	<div
 		class="plaque {className} {empty ? 'plaque--empty' : ''} {buzz ? 'plaque--buzz' : ''}"
@@ -134,6 +137,26 @@ const {
 		color: #939393;
 		opacity: 1;
 		font-family: var(--rt-font-display), sans-serif;
+	}
+
+	/* SteelButton (LAWS 4–6): its white border hugs the steel. */
+	.plaque--steel {
+		height: auto;
+		min-height: 40px;
+		gap: 8px;
+		padding: 0 14px;
+		border: 1.5px solid var(--rt-fg);
+		border-radius: var(--rt-r);
+		color: var(--rt-fg);
+		font: 18px var(--rt-font-display), sans-serif;
+		white-space: nowrap;
+	}
+	.plaque-trigger:disabled .plaque {
+		opacity: 0.4;
+		cursor: default;
+	}
+	.plaque-trigger[aria-pressed="true"] .plaque--steel {
+		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
 	}
 
 	/* NameTag's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */

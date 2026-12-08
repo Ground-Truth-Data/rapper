@@ -35,7 +35,6 @@ let {
     small = false,
     detail = false,
     dotted = false,
-    dashed = false,
     steel = false,
     sunken = false,
     bare = false,
@@ -61,8 +60,6 @@ let {
     detail?: boolean;
     /** A calculated value: dotted, unfilled. */
     dotted?: boolean;
-    /** An action that holds no value: dashed. */
-    dashed?: boolean;
     /** A value you can change right here: a steel track with no ticks and no ">". Its tap targets are the steel
      *  buttons the caller puts in it (`button.np-plac`; a display-only value is a span) and, with `ontoggle`, its
      *  left half, which folds it. */
@@ -103,7 +100,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     </svg>
 {/snippet}
 
-<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--dashed={dashed} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={palette?.color} style:--glow={palette?.glow} style:--hov={palette?.hover} style:--h={height} style:--np-in={depth - 1}>
+<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={palette?.color} style:--glow={palette?.glow} style:--hov={palette?.hover} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     {#if !steel || ontoggle}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
@@ -183,10 +180,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 .np--dotted.np--detail {
     min-height: calc(36px * var(--pill-scale, 1));
-}
-.np--dashed {
-    min-height: calc(36px * var(--pill-scale, 1));
-    border-style: dashed;
 }
 .np--stack {
     min-height: calc(62px * var(--pill-scale, 1));
