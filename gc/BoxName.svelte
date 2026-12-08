@@ -1,4 +1,4 @@
-<!-- A box's name on steel: its species, underlined rust, over its tag, underlined sage. A button when it has a job,
+<!-- A box's name on steel: its species over its tag, both underlined in the seedlot's colour. A button when it has a job,
   else a plain span. `inset` is the gap to the rounded thing it sits in, so its corner stays concentric with that one's.
   The caller sizes it (height, flex) from outside. -->
 <script lang="ts">
@@ -88,11 +88,11 @@ s {
 }
 b {
     font-size: var(--bxn-fs);
-    border-bottom: 2px solid var(--rust);
+    border-bottom: 2px solid var(--seedlot-color);
 }
 s {
     margin-top: 3px;
     font-size: calc(var(--bxn-fs) - 2px);
-    border-bottom: 2px solid var(--rt-sage);
+    border-bottom: 2px solid var(--seedlot-color);
 }
 </style>
