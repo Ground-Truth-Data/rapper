@@ -1,4 +1,4 @@
-/* Shared by BagRowList + RowPill — do not re-declare these selectors in a scoped <style>. */
+/* Shared by BagRowList + SwipePill — do not re-declare these selectors in a scoped <style>. */
 /* Geometry is load-bearing: track overhang + the card's margins/width:calc seat the pill; the container needs ≥0.7rem left / 0.5rem right padding or the overhang clips. */
 
 .row-drag-surface {
@@ -147,3 +147,38 @@
 		0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
+
+/* SwipePill's reveal panels: they sit under the card, outside the sliding wrapper, so they stay put. Hidden at rest
+   so they can't peek through the track's rounded corners. */
+.row-reveal {
+	position: absolute;
+	top: 2px;
+	bottom: 2px;
+	z-index: 0;
+	width: 4.75rem;
+	display: flex;
+	align-items: center;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 90ms linear;
+}
+.row-reveal--shown {
+	opacity: 1;
+}
+.row-reveal--shown button {
+	pointer-events: auto;
+}
+.row-reveal--left {
+	left: -0.6rem;
+	justify-content: flex-start;
+	padding-left: 0.6rem;
+	border-radius: 1.25rem 0.4rem 0.4rem 1.25rem;
+	background: rgba(255, 215, 0, 0.16);
+}
+.row-reveal--right {
+	right: -0.4rem;
+	justify-content: flex-end;
+	padding-right: 0.6rem;
+	border-radius: 0.4rem 1.25rem 1.25rem 0.4rem;
+	background: rgba(210, 55, 45, 0.2);
+}
