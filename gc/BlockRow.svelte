@@ -110,7 +110,7 @@ let {
 	.off b {
 		font: 400 14px var(--rt-font-display);
 	}
-	/* DiffPill's over and under. */
+	/* Over and under. */
 	.up {
 		color: var(--rt-q704-over);
 	}
