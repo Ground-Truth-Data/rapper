@@ -172,7 +172,7 @@ const {
 		top: 5px;
 		right: 10px;
 		font: 500 12px/1 var(--rt-font-meta);
-		color: var(--rt-fg);
+		color: var(--rust);
 	}
 	.plaque-who {
 		position: absolute;
