@@ -224,8 +224,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     min-width: var(--rt-count-w);
     padding-inline: calc(12px * var(--pill-scale, 1));
 }
-/* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
-.np :global(.np-plac .tg) {
+/* Every board's steel draws its tree at 0.78em, smaller than a list row's; TreeCount's hero keeps its own fixed tree. */
+.np :global(.np-plac .tg:not(.hero > .tg)) {
     width: 0.55em;
     height: 0.78em;
 }
