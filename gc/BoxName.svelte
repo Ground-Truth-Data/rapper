@@ -1,8 +1,9 @@
-<!-- A box's name on steel: its species over its tag, both underlined in the seedlot's colour. A button when it has a job,
-  else a plain span. `inset` is the gap to the rounded thing it sits in, so its corner stays concentric with that one's.
-  The caller sizes it (height, flex) from outside. -->
+<!-- A box's name on steel: SpeciesSeedlot on a steel plaque. A button when it has a job, else a plain span. `inset` is
+  the gap to the rounded thing it sits in, so its corner stays concentric with that one's. The caller sizes it (height,
+  flex) from outside. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
+import SpeciesSeedlot from "./SpeciesSeedlot.svelte";
 
 let {
     species = "",
@@ -10,9 +11,7 @@ let {
     onclick,
     pressed,
     disabled,
-    size = 18,
     inset = 0,
-    title = false,
     children,
     ...hooks
 }: {
@@ -21,19 +20,15 @@ let {
     onclick?: (e: MouseEvent & { currentTarget: HTMLElement }) => void;
     pressed?: boolean;
     disabled?: boolean;
-    /** The species' px; the tag is 2px smaller. */
-    size?: number;
     inset?: number;
-    /** The species is the line's `[data-title]`, the first thing fitCount shrinks. */
-    title?: boolean;
     /** In place of species and tag. */
     children?: Snippet;
     [hook: `data-${string}` | `aria-${string}`]: unknown;
 } = $props();
 </script>
 
-<svelte:element this={onclick ? "button" : "span"} type={onclick && "button"} class="box-name" aria-pressed={pressed} {disabled} {onclick} style:--bxn-in="{inset}px" style:--bxn-fs="{size}px" {...hooks}
-    >{#if children}{@render children()}{:else}<b data-species data-whole data-title={title || undefined}>{species}</b>{#if tag}<s data-tag data-whole>{tag}</s>{/if}{/if}</svelte:element
+<svelte:element this={onclick ? "button" : "span"} type={onclick && "button"} class="box-name" aria-pressed={pressed} {disabled} {onclick} style:--bxn-in="{inset}px" {...hooks}
+    >{#if children}{@render children()}{:else}<SpeciesSeedlot {species} seedlot={tag} />{/if}</svelte:element
 >
 
 <style>
@@ -76,23 +71,5 @@ button.box-name:enabled:active {
 }
 .box-name:disabled {
     opacity: 0.35;
-}
-b,
-s {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-decoration: none;
-    font-weight: 400;
-}
-b {
-    font-size: var(--bxn-fs);
-    border-bottom: 2px solid var(--seedlot-color);
-}
-s {
-    margin-top: 3px;
-    font-size: calc(var(--bxn-fs) - 2px);
-    border-bottom: 2px solid var(--seedlot-color);
 }
 </style>
