@@ -2,7 +2,8 @@
      down, hung on a dashed line in the parent's colour. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import { depthColor, listDepth, setNestDepth } from "./NestPill.svelte";
+import { listDepth, setNestDepth } from "./NestPill.svelte";
+import { depthColour } from "./depthColour";
 
 let { children }: { children: Snippet } = $props();
 
@@ -10,7 +11,7 @@ const parent = listDepth();
 setNestDepth(parent + 1);
 </script>
 
-<div class="ng" class:ng--top={!parent} style:--c={parent ? depthColor(parent) : null}>{@render children()}</div>
+<div class="ng" class:ng--top={!parent} style:--c={parent ? depthColour(parent) : null}>{@render children()}</div>
 
 <style>
 .ng {

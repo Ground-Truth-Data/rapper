@@ -2,7 +2,8 @@
      poking out of the top. Every pin keeps its size: when they outgrow the track it scrolls sideways. `more` is a
      button of its own at the far end. -->
 <script lang="ts">
-import { depthColor, listDepth } from "./NestPill.svelte";
+import { listDepth } from "./NestPill.svelte";
+import { depthColour } from "./depthColour";
 
 let {
     items,
@@ -11,7 +12,6 @@ let {
     more,
     onmore,
     moreLabel,
-    color = depthColor(listDepth()),
 }: {
     /** `name` is what each pin reads aloud. */
     items: readonly { src: string; label?: string; name: string }[];
@@ -22,8 +22,6 @@ let {
     more?: string;
     onmore?: () => void;
     moreLabel?: string;
-    /** The border; the depth colour unless the board says otherwise. */
-    color?: string;
 } = $props();
 
 let track = $state<HTMLElement>();
@@ -35,7 +33,7 @@ $effect(() => {
 });
 </script>
 
-<div class="pr" style:--c={color} data-pinrow>
+<div class="pr" style:--c={depthColour(listDepth())} data-pinrow>
     <div class="pt" data-pinscroll bind:this={track}>
         {#each items as p, i (i)}
             <button type="button" class="pc" class:on={i === current} aria-label={p.name} aria-pressed={i === current} onclick={() => onpick(i)}>

@@ -4,19 +4,12 @@
      colour is its depth, counted from the NestGroups around it. -->
 <script lang="ts" module>
 import { getContext, setContext } from "svelte";
+import { depthColour } from "./depthColour";
 
 const DEPTH = Symbol("nest-depth");
-const PALETTE = [
-    { color: "#ffffff", glow: "#4c4c4c", hover: "#5a5a5a" },
-    { color: "#ffd700", glow: "#4c4414", hover: "#5a4f13" },
-    { color: "#e99366", glow: "#48352b", hover: "#543c2f" },
-    { color: "#838963", glow: "#31322a", hover: "#37392e" },
-    { color: "#6b5670", glow: "#2c272d", hover: "#312b32" },
-];
 /** 0 outside any NestGroup, 1 in the list, one more inside each NestGroup under it. */
 export const listDepth = () => getContext<number>(DEPTH) ?? 0;
 export const setNestDepth = (d: number) => setContext(DEPTH, d);
-export const depthColor = (d: number) => PALETTE[d - 1]?.color;
 
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
@@ -85,7 +78,6 @@ let {
 } = $props();
 
 const depth = listDepth();
-const palette = PALETTE[depth - 1];
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
@@ -100,7 +92,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     </svg>
 {/snippet}
 
-<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={palette?.color} style:--glow={palette?.glow} style:--hov={palette?.hover} style:--h={height} style:--np-in={depth - 1}>
+<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={depthColour(depth)} style:--h={height} style:--np-in={depth - 1}>
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     {#if !steel || ontoggle}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
@@ -164,7 +156,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     min-height: calc(var(--h) * var(--pill-scale, 1));
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
-    background: linear-gradient(180deg, var(--glow), #1c1c1c);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #000), #1c1c1c);
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: calc(20px * var(--pill-scale, 1));
@@ -188,7 +180,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 .np--sunken {
     --bw: 1px;
     border-color: color-mix(in srgb, var(--c) 20%, transparent);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--glow) 45%, #121212), #121212);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--c) 30%, #000) 45%, #121212), #121212);
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 .np--steel {
@@ -285,11 +277,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     cursor: default;
 }
 .np--glow > .np-btn:enabled:is(:active, :focus-visible) {
-    background: var(--hov);
+    background: color-mix(in srgb, var(--c) 35%, #000);
 }
 @media (hover: hover) {
     .np--glow > .np-btn:enabled:hover {
-        background: var(--hov);
+        background: color-mix(in srgb, var(--c) 35%, #000);
     }
 }
 .np--glow::before {

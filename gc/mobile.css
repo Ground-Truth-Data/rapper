@@ -3,6 +3,12 @@
 @import "./rowShell.css";
 
 :root {
+	/* Depth colours, read only through depthColour.ts: a pill's border, chevron and the dashed line under it. */
+	--depth-1: #ffffff;
+	--depth-2: #ffd700;
+	--depth-3: #e99366;
+	--depth-4: #838963;
+	--depth-5: #6b5670;
 	/* Three accents: gold = commit, terracotta = context, sage = nature. */
 	--palette-gold: var(--rt-yellow);
 	--palette-sage: #838963;

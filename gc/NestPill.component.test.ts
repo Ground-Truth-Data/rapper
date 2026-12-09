@@ -2,7 +2,8 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { createRawSnippet } from "svelte";
 import { afterEach, expect, it } from "vitest";
-import NestPill, { depthColor } from "./NestPill.svelte";
+import NestPill from "./NestPill.svelte";
+import { depthColour } from "./depthColour";
 import Still from "./NestPill.still.fixture.svelte";
 
 afterEach(cleanup);
@@ -64,8 +65,8 @@ it("a steel pill is not split: no half buttons, so its own steel buttons are its
 });
 
 it("does not borrow a valid nesting depth for a pill outside the palette", () => {
-	expect(depthColor(0)).toBeUndefined();
-	expect(depthColor(6)).toBeUndefined();
+	expect(depthColour(0)).toBeUndefined();
+	expect(depthColour(6)).toBeUndefined();
 });
 
 it("a chip inside follows the pill when its right half gains or loses a job", async () => {
