@@ -5,8 +5,6 @@
 <script lang="ts" module>
 import { getContext, setContext } from "svelte";
 import { depthColour, listDepth } from "./depthColour";
-// The files still on getCache's pill bypass list import these from here until each is routed.
-export { listDepth, setNestDepth } from "./depthColour";
 
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
