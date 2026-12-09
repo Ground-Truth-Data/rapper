@@ -22,6 +22,9 @@ import { ago } from "./ago";
 const {
 	onclick,
 	who = null,
+	editors = [],
+	clobberBy = null,
+	onWho,
 	at = null,
 	empty = false,
 	buzz = false,
@@ -37,6 +40,12 @@ const {
 	onclick?: (e: MouseEvent) => void;
 	/** Who wrote what the plaque holds: their pill in its bottom-left corner, inside the border. */
 	who?: Identity | null;
+	/** Everyone who saved it again, joined to the author's pill. */
+	editors?: readonly Identity[];
+	/** Whose version beat yours: their joined pill wears the hammer. */
+	clobberBy?: Identity | null;
+	/** A tap on the pills, when someone else edited it: their marks in History, never the plaque's own tap. */
+	onWho?: () => void;
 	/** ISO: when it was written, top right inside the border, as every pill's time. */
 	at?: string | null;
 	empty?: boolean;
@@ -69,7 +78,13 @@ const {
 	>
 		{#if at}<span class="plaque-at" data-when>{ago(at)}</span>{/if}
 		{@render children()}
-		{#if who}<span class="plaque-who"><IdentityPill {who} /></span>{/if}
+		{#if who}
+			{#if onWho && (editors.length || clobberBy)}
+				<span class="plaque-who" role="button" tabindex="0" data-marks
+					onclick={(e) => (e.stopPropagation(), onWho())}
+					onkeydown={(e) => e.key === "Enter" && (e.stopPropagation(), onWho())}><IdentityPill {who} {editors} {clobberBy} /></span>
+			{:else}<span class="plaque-who"><IdentityPill {who} {editors} {clobberBy} /></span>{/if}
+		{/if}
 		{#if caret}
 			<svg class="plaque-caret" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
 			<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -162,7 +177,8 @@ const {
 		font: 18px var(--rt-font-display), sans-serif;
 		white-space: nowrap;
 	}
-	.plaque--by {
+	/* Over any variant's own padding: the name and time need their room whatever the plaque. */
+	.plaque.plaque--by {
 		position: relative;
 		padding-block: 18px 26px;
 	}

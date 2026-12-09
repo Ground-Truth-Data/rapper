@@ -15,5 +15,13 @@ it("puts the icon outside the plaque, on its left", () => {
 	const icon = container.querySelector(".name-tag-art")!;
 	expect(plaque.contains(icon), "not inside the grey plaque").toBe(false);
 	expect(icon.nextElementSibling?.contains(plaque), "right before the plaque").toBe(true);
-	expect(container.querySelector(".name-tag-foot")!.contains(icon), "the meta line is its own row").toBe(false);
+});
+
+it("carries its owner and age inside the title, never on a line of their own", () => {
+	const who = { label: "Carlie", color: "#c60", self: false, picked: true };
+	const { container } = render(NameTag, { name: "Pickerel point", at: "2026-11-22T12:00:00Z", who });
+	const plaque = container.querySelector(".plaque--name-tag")!;
+	expect(plaque.querySelector<HTMLElement>(".id-pill")!.title).toBe("Carlie");
+	expect(plaque.querySelector("[data-when]")).not.toBeNull();
+	expect(container.querySelector(".name-tag-foot"), "nothing left to stand under it").toBeNull();
 });

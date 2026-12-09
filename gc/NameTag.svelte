@@ -1,8 +1,8 @@
 <!--
   NameTag — a title as every sheet and popover draws it: the item's icon, then
-  the name alone on a SteelButton, then the meta line beneath both, OUTSIDE
-  the steel: the owner's pill on the left, how long ago on the right, then the figure. The steel is the tap target for renaming; the
-  age and the owner are facts about the row, not part of its name.
+  the name on a SteelButton that carries its owner's pill and how long ago inside
+  its own border; no name or time ever floats on a line of its own. The shared
+  pill and the figure sit beneath. The steel is the tap target for renaming.
 
   It WRITES NOTHING. `onclick` opens the caller's drawer; the caller owns the
   store write.
@@ -99,7 +99,7 @@ function fit(el: HTMLElement, _label: string) {
 <div class="name-tag">
 	<div class="name-tag-row" class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
-	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
+	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel} {who} {editors} {clobberBy} onWho={onMarks} {at}>
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
@@ -113,8 +113,8 @@ function fit(el: HTMLElement, _label: string) {
 </div>
 
 {#snippet foot()}
-	{#if at || who || chip || shared || trail}
-		<div class="name-tag-foot"><MadeBy {who} {editors} {clobberBy} {onMarks} {shared} {onShared} {at} {trail}>{@render chip?.()}</MadeBy></div>
+	{#if chip || shared || trail}
+		<div class="name-tag-foot"><MadeBy {shared} {onShared} {trail}>{@render chip?.()}</MadeBy></div>
 	{/if}
 {/snippet}
 
