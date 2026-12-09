@@ -16,15 +16,11 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
 import type { HTMLButtonAttributes } from "svelte/elements";
-import IdentityPill, { type Identity } from "./IdentityPill.svelte";
 import { ago } from "./ago";
 
 const {
 	onclick,
-	who = null,
-	editors = [],
-	clobberBy = null,
-	onWho,
+	who,
 	at = null,
 	empty = false,
 	buzz = false,
@@ -38,14 +34,9 @@ const {
 	...rest
 }: Omit<HTMLButtonAttributes, "class" | "onclick" | "children"> & {
 	onclick?: (e: MouseEvent) => void;
-	/** Who wrote what the plaque holds: their pill in its bottom-left corner, inside the border. */
-	who?: Identity | null;
-	/** Everyone who saved it again, joined to the author's pill. */
-	editors?: readonly Identity[];
-	/** Whose version beat yours: their joined pill wears the hammer. */
-	clobberBy?: Identity | null;
-	/** A tap on the pills, when someone else edited it: their marks in History, never the plaque's own tap. */
-	onWho?: () => void;
+	/** Who wrote what the plaque holds, in its bottom-left corner inside the border: the caller's person pill, which
+	 *  only it may import. */
+	who?: Snippet;
 	/** ISO: when it was written, top right inside the border, as every pill's time. */
 	at?: string | null;
 	empty?: boolean;
@@ -78,13 +69,7 @@ const {
 	>
 		{#if at}<span class="plaque-at" data-when>{ago(at)}</span>{/if}
 		{@render children()}
-		{#if who}
-			{#if onWho && (editors.length || clobberBy)}
-				<span class="plaque-who" role="button" tabindex="0" data-marks
-					onclick={(e) => (e.stopPropagation(), onWho())}
-					onkeydown={(e) => e.key === "Enter" && (e.stopPropagation(), onWho())}><IdentityPill {who} {editors} {clobberBy} /></span>
-			{:else}<span class="plaque-who"><IdentityPill {who} {editors} {clobberBy} /></span>{/if}
-		{/if}
+		{#if who}<span class="plaque-who">{@render who()}</span>{/if}
 		{#if caret}
 			<svg class="plaque-caret" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
 			<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />

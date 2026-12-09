@@ -16,7 +16,7 @@
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import type { Identity } from "$gc/IdentityPill.svelte";
+import IdentityPill, { type Identity } from "$gc/IdentityPill.svelte";
 import MadeBy from "$gc/MadeBy.svelte";
 import SteelButton from "./SteelButton.svelte";
 import { setNestDepth } from "./depthColour";
@@ -99,7 +99,7 @@ function fit(el: HTMLElement, _label: string) {
 <div class="name-tag">
 	<div class="name-tag-row" class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
-	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel} {who} {editors} {clobberBy} onWho={onMarks} {at}>
+	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel} who={who ? owner : undefined} {at}>
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
@@ -111,6 +111,14 @@ function fit(el: HTMLElement, _label: string) {
 		<div class="name-tag-nest">{@render foot()}{@render children()}</div>
 	{:else}{@render foot()}{/if}
 </div>
+
+<!-- Edited by others, a tap on the pills goes to their marks in History and stops there, so the title still renames. -->
+{#snippet owner()}
+	{#if onMarks && (editors.length || clobberBy)}
+		<span role="button" tabindex="0" data-marks onclick={(e) => (e.stopPropagation(), onMarks())}
+			onkeydown={(e) => e.key === "Enter" && (e.stopPropagation(), onMarks())}><IdentityPill who={who!} {editors} {clobberBy} /></span>
+	{:else}<IdentityPill who={who!} {editors} {clobberBy} />{/if}
+{/snippet}
 
 {#snippet foot()}
 	{#if chip || shared || trail}
