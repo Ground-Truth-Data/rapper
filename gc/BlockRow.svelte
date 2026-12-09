@@ -1,4 +1,4 @@
-<!-- A block's two lines, the same on every screen, inside a NestPill. Line 1: its name and its tree count.
+<!-- A block's two lines, the same on every screen, inside a HollowPill. Line 1: its name and its tree count.
      Line 2: who made it at the left; at the right how far delivered (ATV) and planted (shovel) are off its total.
      Both lines end on the row's right edge, so the host puts the time in the pill's corner, never after the count.
      `left` holds the attribution and anything else that sits with it. Where the block's quality is the point

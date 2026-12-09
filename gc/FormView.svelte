@@ -3,7 +3,7 @@
 	import type { Model, PanelModel, Question } from 'survey-core';
 	import { type Definition, type El, FIX, type Fix, type Trigger } from './form';
 	import IdentityPill from './IdentityPill.svelte';
-	import NestPill from './NestPill.svelte';
+	import HollowPill from './HollowPill.svelte';
 	import Icon from './Icon.svelte';
 	import { loadSurvey } from './formSurvey';
 	import { plainly } from './plainly';
@@ -257,7 +257,7 @@
 					{@const shown = isOpen(entry, i, v.panels.length)}
 					{@const name = `${v.title} ${i + 1}`}
 					<div class="entry" data-entry={i + 1}>
-						<NestPill open={shown} ontoggle={() => (open[entry.p.id] = !shown)}>
+						<HollowPill open={shown} ontoggle={() => (open[entry.p.id] = !shown)}>
 							{name}
 							{#snippet values()}
 								<span class="summary" data-summary>{summary(entry.items)}</span>
@@ -267,7 +267,7 @@
 									>
 								{/if}
 							{/snippet}
-						</NestPill>
+						</HollowPill>
 						{#if shown}
 							<div class="inside">
 								{#each entry.items as item (item.q.id)}{@render field(item)}{/each}

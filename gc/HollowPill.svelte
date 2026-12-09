@@ -6,6 +6,21 @@
 import { getContext, setContext } from "svelte";
 import { depthColour, listDepth } from "./depthColour";
 
+export type PillAction = { label: string; href?: string; onclick?: () => void };
+export type PillAppearance = {
+    size: string;
+    type: string;
+    fill: string | null;
+    color?: string;
+    href?: string;
+    aria?: string;
+    current?: boolean;
+    square?: boolean;
+    dotted?: boolean;
+    expand?: PillAction & { open: boolean };
+    go?: PillAction;
+};
+
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
  *  loses a job after mount moves its chips with it. */
@@ -16,6 +31,7 @@ export const inPill = (): (() => boolean) => getContext<() => boolean>(STILL) ??
 import type { Snippet } from "svelte";
 
 let {
+    appearance,
     open,
     ontoggle,
     ongo,
@@ -36,6 +52,7 @@ let {
     tickBox,
     ontick,
 }: {
+    appearance?: PillAppearance;
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
     open?: boolean | null;
@@ -78,7 +95,8 @@ const glow = $derived(!steel && !!(ontoggle || ongo));
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
 const chevron = $derived(!!ongo && !steel && !bare);
 const id = $props.id();
-setContext(STILL, () => !!(ontoggle || ongo !== undefined));
+const split = $derived(!!(appearance?.expand || appearance?.go));
+setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand || appearance?.go));
 </script>
 
 {#snippet chevronArt(down = false)}
@@ -87,7 +105,31 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
     </svg>
 {/snippet}
 
-<div class="np" class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={depthColour(depth)} style:--h={height} style:--np-in={depth - 1}>
+{#snippet configuredChevron(path: string, fold: boolean)}
+    <span class="chev" class:fold aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d={path} /></svg></span>
+{/snippet}
+<!-- A half with nothing to do is still there, disabled, so the other is never wider. -->
+{#snippet half(side: "left" | "right", t: PillAction | undefined, open?: boolean)}
+    {#if t?.href}<a class="half {side}" href={t.href} aria-label={t.label} aria-expanded={open}></a>
+    {:else if t}<button type="button" class="half {side}" aria-label={t.label} aria-expanded={open} onclick={t.onclick}></button>
+    {:else}<button type="button" class="half {side}" disabled aria-hidden="true" tabindex="-1"></button>{/if}
+{/snippet}
+
+<svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
+    aria-label={appearance?.aria} aria-current={appearance?.current}
+    data-mvc-pill={appearance?.size} data-pill-type={appearance?.type}
+    class={appearance ? "pill fill--" + appearance.fill : "np"}
+    class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
+    class:split class:square={appearance?.square}
+    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={appearance ? appearance.color : depthColour(depth)} style:--h={appearance ? undefined : height}
+    style:--np-in={appearance ? undefined : depth - 1}>
+    {#if appearance}
+        {#if appearance.expand}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
+        {@render children()}
+        {#if appearance.go}{@render configuredChevron("M9 5l7 7-7 7", false)}{/if}
+        {#if split}{@render half("left", appearance.expand, appearance.expand?.open)}{@render half("right", appearance.go)}{/if}
+        {#if corner}<span class="corner">{@render corner()}</span>{/if}
+    {:else}
     {#if ontick}<button type="button" class="np-tick" aria-label={goLabel} onclick={ontick}>{@render tickBox?.()}</button>{/if}
     {#if !steel || ontoggle}
     <button type="button" class="np-btn np-main" disabled={!ontoggle} aria-hidden={!ontoggle} aria-expanded={open} aria-labelledby="{id}-c" onclick={ontoggle}></button>
@@ -114,7 +156,8 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
         {/if}
         {#if control}<span class="np-ctl">{@render control()}</span>{/if}
     </div>
-</div>
+    {/if}
+</svelte:element>
 
 <style>
 :global(:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp)) .np {
@@ -520,5 +563,101 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined));
 }
 :global(.nest-meta) {
     font: 500 13px var(--rt-font-meta);
+}
+.pill {
+    --s: var(--pill-scale, 1);
+    position: relative;
+    box-sizing: border-box;
+    display: var(--display);
+    align-items: center;
+    justify-content: var(--justify);
+    inline-size: var(--w);
+    max-inline-size: var(--maxw);
+    min-inline-size: calc(var(--minw) * var(--s));
+    min-block-size: calc(var(--h) * var(--s));
+    gap: calc(var(--gap) * var(--s));
+    padding: calc(var(--pad-t) * var(--s)) calc(var(--pad-r) * var(--s)) calc(var(--pad-b) * var(--s)) calc(var(--pad-l) * var(--s));
+    border: var(--bw) solid var(--c);
+    border-radius: var(--r);
+    color: var(--rt-fg);
+    font-family: var(--family);
+    font-size: calc(var(--fs) * var(--s));
+    font-weight: var(--weight);
+    line-height: var(--lh);
+    letter-spacing: var(--spacing);
+    text-transform: var(--case);
+    text-decoration: none;
+}
+.pill { position: relative; z-index: var(--pill-z); }
+.pill:active { z-index: var(--pill-z-pressed); }
+.dotted { border-style: dotted; }
+.pill.square { --minw: var(--h); justify-content: center; }
+.fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
+.fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
+.fill--none { background: none; color: var(--c); }
+.fill--dark { background: linear-gradient(180deg, #2f2f2f 0%, #1c1c1c 100%); }
+.fill--outline { background: none; color: var(--c); }
+.fill--tile { background: rgb(17 17 17 / .92); }
+.fill--solid {
+    --fb-hi: color-mix(in srgb, var(--c) 85%, white);
+    --fb-mid: var(--c);
+    --fb-lo: color-mix(in srgb, var(--c) 82%, #000);
+    --fb-lip: color-mix(in srgb, var(--c) 50%, #000);
+    --fb-glow: transparent;
+    color: #1c0d04;
+}
+/* No glow, in any state: the fancy button's white letterpress haloes every letter on a white pill. */
+.fill--solid, .fill--solid :global(*) { text-shadow: none; }
+.pill:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.chev {
+    display: flex;
+    flex: none;
+    inline-size: var(--pill-chev);
+    block-size: var(--pill-chev);
+    margin: var(--pill-chev-margin);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c);
+    cursor: pointer;
+}
+.chev.fold { color: var(--pill-fold-ink); }
+.half {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 50%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.half.left { inset-inline-start: 0; border-radius: var(--r) 0 0 var(--r); }
+.half.right { inset-inline-end: 0; border-radius: 0 var(--r) var(--r) 0; }
+.half:disabled { cursor: default; }
+.half:focus-visible { outline: 2px solid var(--c); outline-offset: -3px; }
+.split::before, .split::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    inline-size: var(--pill-tick-w);
+    block-size: var(--pill-tick-h);
+    background: var(--c);
+    opacity: var(--pill-tick-alpha);
+    pointer-events: none;
+}
+.split::before { top: 0; }
+.split::after { bottom: 0; }
+.chev :global(svg) { inline-size: 100%; block-size: 100%; }
+.corner {
+    position: absolute;
+    top: var(--pill-corner-top);
+    right: var(--pill-corner-right);
+    color: var(--pill-corner-ink);
+    font-family: var(--pill-corner-family);
+    font-size: var(--pill-corner-size);
+    font-weight: var(--pill-corner-weight);
+    line-height: 1;
+    text-transform: none;
 }
 </style>

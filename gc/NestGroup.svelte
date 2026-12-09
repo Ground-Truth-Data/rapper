@@ -1,4 +1,4 @@
-<!-- A list of NestPills. The outermost one is the list itself; one inside it holds a pill's children, a depth
+<!-- A list of HollowPills. The outermost one is the list itself; one inside it holds a pill's children, a depth
      down, hung on a dashed line in the parent's colour. -->
 <script lang="ts">
 import type { Snippet } from "svelte";

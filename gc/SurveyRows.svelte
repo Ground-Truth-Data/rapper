@@ -1,6 +1,6 @@
-<!-- What a survey, one of its plots and a plot's species put inside their NestPill, as every list draws them:
+<!-- What a survey, one of its plots and a plot's species put inside their HollowPill, as every list draws them:
      `<SurveyRows row={{ kind: "plot", … }} {words} ongo={…} />`. A survey folds its plots (`open`,
-     `ontoggle`, children); a plot folds its own species. The pill, its halves and its colour are NestPill's. -->
+     `ontoggle`, children); a plot folds its own species. The pill, its halves and its colour are HollowPill's. -->
 <script lang="ts" module>
 import type { Identity } from "./IdentityPill.svelte";
 
@@ -41,7 +41,7 @@ import { fitTitle } from "./fitLine";
 import treeWhite from "./assets/tree_white.webp";
 import IdentityPill, { onePerPerson } from "./IdentityPill.svelte";
 import NestGroup from "./NestGroup.svelte";
-import NestPill from "./NestPill.svelte";
+import HollowPill from "./HollowPill.svelte";
 import PctChips from "./PctChips.svelte";
 import TreeCount from "./TreeCount.svelte";
 
@@ -79,7 +79,7 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
 
 <div class="sr" data-row={row.kind}>
     {#if row.kind === "survey"}
-        <NestPill {open} {ontoggle} {ongo} {tickBox} {ontick} goLabel={row.name} stack="middle">
+        <HollowPill {open} {ontoggle} {ongo} {tickBox} {ontick} goLabel={row.name} stack="middle">
             {#snippet glyph()}
                 <span class="art"><img src={art} alt="" /><span class="badge" data-count>{row.count}</span></span>
             {/snippet}
@@ -89,11 +89,11 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
                 <PctChips density={row.density} quality={row.quality} {words} />
             </span>
             {#snippet corner()}{#if when}<span class="ago" data-when>{when}</span>{/if}{/snippet}
-        </NestPill>
+        </HollowPill>
         {#if open && children}<NestGroup>{@render children()}</NestGroup>{/if}
     {:else}
         {@const t = chips(row.faults)}
-        <NestPill
+        <HollowPill
             open={species.length ? speciesOpen : null}
             ontoggle={species.length ? () => (speciesOpen = !speciesOpen) : undefined}
             {ongo}
@@ -123,16 +123,16 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
                     </span>
                 {/if}
             {/snippet}
-        </NestPill>
+        </HollowPill>
         {#if speciesOpen}
             <NestGroup>
                 {#each species as s (s.name)}
                     <div data-row="species">
-                        <NestPill small>
+                        <HollowPill small>
                             {#snippet glyph()}{#if s.code}<span class="code" data-code>{s.code}</span>{/if}{/snippet}
                             <span class="sp" data-species>{s.name}</span>
                             {#snippet values()}<TreeCount n={s.count} data-trees />{/snippet}
-                        </NestPill>
+                        </HollowPill>
                     </div>
                 {/each}
             </NestGroup>

@@ -2,9 +2,9 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { createRawSnippet } from "svelte";
 import { afterEach, expect, it } from "vitest";
-import NestPill from "./NestPill.svelte";
+import HollowPill from "./HollowPill.svelte";
 import { depthColour } from "./depthColour";
-import Still from "./NestPill.still.fixture.svelte";
+import Still from "./HollowPill.still.fixture.svelte";
 
 afterEach(cleanup);
 
@@ -13,12 +13,12 @@ const star = createRawSnippet(() => ({ render: () => `<span class="star">★</sp
 const go = () => {};
 
 it("a bare right half opens its drawer with no chevron; its mark is the pill's own", () => {
-	const { container: c } = render(NestPill, { children, values: star, ongo: go, ontoggle: go, bare: true });
+	const { container: c } = render(HollowPill, { children, values: star, ongo: go, ontoggle: go, bare: true });
 	expect(c.querySelector(".np-end")).toBeNull();
 	expect(c.querySelector(".star")).not.toBeNull();
 	expect(c.querySelector<HTMLButtonElement>(".np-side")!.disabled).toBe(false);
 	cleanup();
-	const { container: d } = render(NestPill, { children, ongo: go });
+	const { container: d } = render(HollowPill, { children, ongo: go });
 	expect(d.querySelector(".np-go svg, .np-go *")).not.toBeNull();
 });
 
@@ -27,14 +27,14 @@ const glyphOnly = createRawSnippet(() => ({ render: () => `<svg class="g"></svg>
 
 it("every pill is two empty, named buttons, left folds and right opens; a side with nothing to do is disabled", () => {
 	const taps: string[] = [];
-	const { container: c } = render(NestPill, { children, values: nums, open: false, ontoggle: () => taps.push("fold"), ongo: () => taps.push("go") });
+	const { container: c } = render(HollowPill, { children, values: nums, open: false, ontoggle: () => taps.push("fold"), ongo: () => taps.push("go") });
 	const [fold, open] = [...c.querySelectorAll("button")];
 	fold!.click();
 	open!.click();
 	expect(taps).toEqual(["fold", "go"]);
 	for (const props of [{ children, values: nums, ontoggle: go, ongo: go }, { children, glyph: glyphOnly, ontoggle: go, ongo: null }, { children, ongo: go }, { children, detail: true }]) {
 		cleanup();
-		const { container: p } = render(NestPill, props);
+		const { container: p } = render(HollowPill, props);
 		const buttons = [...p.querySelectorAll("button")];
 		expect(buttons).toHaveLength(2);
 		expect(buttons.every((b) => b.parentElement === p.querySelector(".np-content")!.parentElement)).toBe(true);
@@ -45,7 +45,7 @@ it("every pill is two empty, named buttons, left folds and right opens; a side w
 
 it("a one-action pill is one button to a screen reader or a role query: the dead half is hidden", () => {
 	for (const props of [{ children, ontoggle: go, ongo: null }, { children, ongo: go }]) {
-		const { getAllByRole } = render(NestPill, props);
+		const { getAllByRole } = render(HollowPill, props);
 		expect(getAllByRole("button")).toHaveLength(1);
 		expect(getAllByRole("button")[0]!.disabled).toBe(false);
 		cleanup();
@@ -54,13 +54,13 @@ it("a one-action pill is one button to a screen reader or a role query: the dead
 
 it("a control the pill holds sits in the content layer and alone takes taps there", () => {
 	const field = createRawSnippet(() => ({ render: () => `<input class="count" />` }));
-	const { container: c } = render(NestPill, { children, ontoggle: go, ongo: go, control: field });
+	const { container: c } = render(HollowPill, { children, ontoggle: go, ongo: go, control: field });
 	expect(c.querySelector(".np-content input.count")).not.toBeNull();
 	expect(c.querySelector("button *")).toBeNull();
 });
 
 it("a steel pill is not split: no half buttons, so its own steel buttons are its only taps", () => {
-	const { container: c } = render(NestPill, { children, steel: true });
+	const { container: c } = render(HollowPill, { children, steel: true });
 	expect(c.querySelector(".np-btn")).toBeNull();
 });
 
