@@ -16,9 +16,13 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
 import type { HTMLButtonAttributes } from "svelte/elements";
+import IdentityPill, { type Identity } from "./IdentityPill.svelte";
+import { ago } from "./ago";
 
 const {
 	onclick,
+	who = null,
+	at = null,
 	empty = false,
 	buzz = false,
 	dataPlaque,
@@ -31,6 +35,10 @@ const {
 	...rest
 }: Omit<HTMLButtonAttributes, "class" | "onclick" | "children"> & {
 	onclick?: (e: MouseEvent) => void;
+	/** Who wrote what the plaque holds: their pill in its bottom-left corner, inside the border. */
+	who?: Identity | null;
+	/** ISO: when it was written, top right inside the border, as every pill's time. */
+	at?: string | null;
 	empty?: boolean;
 	buzz?: boolean;
 	dataPlaque?: string;
@@ -57,8 +65,11 @@ const {
 >
 	<div
 		class="plaque {className} {empty ? 'plaque--empty' : ''} {buzz ? 'plaque--buzz' : ''}"
+		class:plaque--by={who || at}
 	>
+		{#if at}<span class="plaque-at" data-when>{ago(at)}</span>{/if}
 		{@render children()}
+		{#if who}<span class="plaque-who"><IdentityPill {who} /></span>{/if}
 		{#if caret}
 			<svg class="plaque-caret" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
 			<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -150,6 +161,28 @@ const {
 		color: var(--rt-fg);
 		font: 18px var(--rt-font-display), sans-serif;
 		white-space: nowrap;
+	}
+	.plaque--by {
+		position: relative;
+		padding-block: 18px 26px;
+	}
+	.plaque-at {
+		position: absolute;
+		top: 5px;
+		right: 10px;
+		font: 500 12px/1 var(--rt-font-meta);
+		color: var(--rt-fg);
+	}
+	.plaque-who {
+		position: absolute;
+		bottom: 5px;
+		left: 10px;
+		display: flex;
+	}
+	.plaque-who :global(.id-pill) {
+		height: auto;
+		padding: 0 8px;
+		font: 400 13px/17px var(--rt-font-display);
 	}
 	.plaque-trigger:disabled .plaque {
 		opacity: 0.4;
