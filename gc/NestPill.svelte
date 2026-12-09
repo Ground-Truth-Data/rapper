@@ -4,12 +4,7 @@
      colour is its depth, counted from the NestGroups around it. -->
 <script lang="ts" module>
 import { getContext, setContext } from "svelte";
-import { depthColour } from "./depthColour";
-
-const DEPTH = Symbol("nest-depth");
-/** 0 outside any NestGroup, 1 in the list, one more inside each NestGroup under it. */
-export const listDepth = () => getContext<number>(DEPTH) ?? 0;
-export const setNestDepth = (d: number) => setContext(DEPTH, d);
+import { depthColour, listDepth } from "./depthColour";
 
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or

@@ -2,8 +2,7 @@
      poking out of the top. Every pin keeps its size: when they outgrow the track it scrolls sideways. `more` is a
      button of its own at the far end. -->
 <script lang="ts">
-import { listDepth } from "./NestPill.svelte";
-import { depthColour } from "./depthColour";
+import { depthColour, listDepth } from "./depthColour";
 
 let {
     items,

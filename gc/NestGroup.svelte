@@ -2,8 +2,7 @@
      down, hung on a dashed line in the parent's colour. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import { listDepth, setNestDepth } from "./NestPill.svelte";
-import { depthColour } from "./depthColour";
+import { depthColour, listDepth, setNestDepth } from "./depthColour";
 
 let { children }: { children: Snippet } = $props();
 

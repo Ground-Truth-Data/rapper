@@ -19,7 +19,7 @@ import type { Snippet } from "svelte";
 import type { Identity } from "$gc/IdentityPill.svelte";
 import MadeBy from "$gc/MadeBy.svelte";
 import SteelButton from "./SteelButton.svelte";
-import { setNestDepth } from "./NestPill.svelte";
+import { setNestDepth } from "./depthColour";
 
 const {
 	art,
