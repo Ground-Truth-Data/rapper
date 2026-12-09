@@ -688,12 +688,14 @@ u {
    placard is no button and stays still. */
 @media (hover: hover) {
 	.np--steel button:is(.np-plac, .bs-slot):enabled:hover,
+	.carousel > a:hover,
 	.plaque-trigger:enabled:hover > .plaque {
 		filter: brightness(1.15);
 		box-shadow: var(--rt-shadow-btn-lift);
 	}
 }
 .np--steel button:is(.np-plac, .bs-slot):enabled:active,
+.carousel > a:active,
 .plaque-trigger:enabled:is(:active, [aria-pressed="true"]) > .plaque {
 	filter: none;
 	box-shadow: var(--rt-shadow-btn-press);
