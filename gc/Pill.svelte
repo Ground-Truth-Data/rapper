@@ -1,7 +1,8 @@
 <style>
 :global {
-[data-pill-frame] {
+[data-pill-frame], [data-nesting] {
 	/* Chris: pill spacing */
+	--nest-inset: 16px;
 	--pill-title-left: 2.6em;
 	--pill-title-gap: .25em;
 	--pill-chevron-left: .25em;
@@ -33,7 +34,7 @@
 	--pill-glow-mix: 21%;
 	--pill-active-chevron-left: var(--pill-chevron-left);
 	--pill-tick-w: 1px;
-	--pill-tick-h: .25em;
+	--pill-tick-h: .4em;
 	--pill-tick-alpha: .22;
 	--pill-fold-ink: #ffffff;
 	--pill-chev-margin: 0 -6px 0 -5px;

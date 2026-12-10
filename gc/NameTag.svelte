@@ -15,7 +15,7 @@
 import type { Snippet } from "svelte";
 import SharedPill from "./SharedPill.svelte";
 import SteelButton from "./SteelButton.svelte";
-import { setNestDepth } from "./depthColour";
+import NestGroup from "./NestGroup.svelte";
 
 const {
 	art,
@@ -56,9 +56,6 @@ const {
 	ariaLabel?: string;
 } = $props();
 
-// The nest's line is white, the list's first depth: the pills hung on it are the next, gold.
-setNestDepth(2);
-
 const label = $derived(name.trim());
 
 // One step, not a slide: a name that won't fit on one line drops a size and wraps from there.
@@ -89,7 +86,7 @@ function fit(el: HTMLElement, _label: string) {
 	</SteelButton>
 	</div>
 	{#if children}
-		<div class="name-tag-nest">{@render foot()}{@render children()}</div>
+		<NestGroup parentDepth={1}>{@render foot()}{@render children()}</NestGroup>
 	{:else}{@render foot()}{/if}
 </div>
 
@@ -133,27 +130,6 @@ function fit(el: HTMLElement, _label: string) {
 	.name-tag-plain :global(.plaque--name-tag) {
 		background: none;
 		box-shadow: none;
-	}
-	.name-tag-nest {
-		display: flex;
-		flex-direction: column;
-		gap: 7px;
-		margin-left: 6px;
-		padding: 8px 0 4px 7px;
-		border-left: 1.5px dashed color-mix(in srgb, var(--rt-fg) 70%, transparent);
-	}
-	/* Card 330's drawer: each nest steps 7px to its line, then 8px; the name's own nest 6px, then 7px. */
-	.name-tag-nest :global(.ng) {
-		--ng-m: 7px;
-		--ng-p: 8px;
-	}
-	.name-tag-nest > .name-tag-foot {
-		margin-top: 0;
-	}
-	/* Under a drawer's name the owner's pill stands a little taller than a list row's. */
-	.name-tag-nest > .name-tag-foot :global(.id-pill) {
-		height: 19px;
-		line-height: 16px;
 	}
 	.name-tag-art {
 		flex: none;

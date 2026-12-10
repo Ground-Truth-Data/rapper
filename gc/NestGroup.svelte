@@ -1,49 +1,73 @@
-<!-- A list of HollowPills. The outermost one is the list itself; one inside it holds a pill's children, a depth
-     down, hung on a dashed line in the parent's colour. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
+import "./Pill.svelte";
 import { depthColour, listDepth, setNestDepth } from "./depthColour";
 
-let { children }: { children: Snippet } = $props();
+let { children, header, parentDepth }: {
+    children: Snippet<[number]>;
+    header?: Snippet;
+    parentDepth?: number;
+} = $props();
 
-const parent = listDepth();
-setNestDepth(parent + 1);
+// svelte-ignore state_referenced_locally
+const parent = parentDepth === undefined ? listDepth() : parentDepth;
+const depth = parent + 1;
+setNestDepth(depth);
 </script>
 
-<div class="ng" class:ng--top={!parent} style:--c={parent ? depthColour(parent) : null}>{@render children()}</div>
+{#snippet body()}
+    <div class="ng" class:nest={parent > 0} class:ng--top={parent === 0} data-nesting data-nest-depth={depth}
+        style:--c={depthColour(parent)} style:--nested-colour={depthColour(depth)}>
+        {@render children(depth)}
+    </div>
+{/snippet}
+
+{#if header}
+    <div class="branch">
+        <div class="heading" data-nest-title>{@render header()}</div>
+        {@render body()}
+    </div>
+{:else}
+    {@render body()}
+{/if}
 
 <style>
-.ng {
+.branch, .ng {
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--nest-gap, 8px);
-    position: relative;
-    --ng-m: 9px;
-    --ng-p: 9.5px;
-    margin-left: var(--ng-m);
-    padding-left: var(--ng-p);
-    /* How far one depth sits right of its parent; a pill's export tick reaches back by it. */
-    --ng-step: calc(var(--ng-m) + var(--ng-p));
+    gap: var(--nest-gap, .45rem);
 }
-/* The line is drawn outside the layout: a border's width snaps to device pixels and would make the step drift. */
-.ng::before {
+.ng {
+    position: relative;
+    --ng-step: var(--nest-inset);
+}
+.nest {
+    padding-inline-start: var(--nest-inset);
+}
+.nest::before {
     content: "";
     position: absolute;
-    inset: 0 auto 0 0;
-    border-left: 1.5px dashed var(--c);
+    inset-block: 0;
+    inset-inline-start: calc(var(--nest-inset) / 2);
+    border-inline-start: 1.5px dashed var(--nest-tracer, var(--c));
     pointer-events: none;
 }
+.heading {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    min-inline-size: 0;
+    background: var(--rt-bg, #111);
+}
+.heading:has(:global(.rt-shared--own)) + .nest {
+    --nest-tracer: var(--palette-sky);
+}
+.ng:empty { display: none; }
 .ng--top {
-    margin: 0;
-    padding: 0;
     --tick-w: 30px;
     transition: translate 0.25s ease;
 }
-.ng--top::before {
-    content: none;
-}
-/* Export mode: the tree keeps its exact layout and slides right by the tick column, its right ends past the edge;
-   the host clips them. */
 .ng--top:has(:global(.np--tick)) {
     translate: var(--tick-w) 0;
 }
