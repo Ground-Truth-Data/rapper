@@ -6,7 +6,7 @@
 	--pill-title-gap: .25em;
 	--pill-chevron-left: .25em;
 	--pill-glyph-left: 0em;
-	--pill-glyph-off-title-left: var(--pill-standard-title-left);
+	--pill-glyph-off-title-left: 1em;
 	--pill-title-right: 1em;
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
@@ -18,6 +18,7 @@
 	--pill-glyph-start: calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-glyph-left));
 	--pill-standard-title-left: max(var(--pill-title-left), calc(max(var(--pill-glyph-start) + var(--pill-icon-size), var(--pill-badge-right-edge)) + var(--pill-title-gap)));
 	--pill-active-title-left: var(--pill-standard-title-left);
+	--pill-active-placard-gap: var(--pill-placard-gap);
 	--mvc-pill-meta-size: .75rem;
 	--mvc-pill-time-top: .15em;
 	--mvc-pill-badge-drop: .15em;
@@ -693,8 +694,9 @@
     position: absolute;
     inset: var(--mvc-pill-time-top) .833em auto auto;
 }
-[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off) {
-    --pill-active-title-left: max(var(--pill-glyph-off-title-left), calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-title-gap)));
+[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):not(:has(> :is(.chev.fold, .left-slot))) {
+    --pill-active-title-left: var(--pill-glyph-off-title-left);
+    --pill-active-placard-gap: calc(var(--pill-placard-gap) / 2);
 }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) {
     --fs: var(--mvc-pill-meta-size);
@@ -784,7 +786,7 @@
 :where([data-pill-frame][data-variant="steel"]) .second-slot { flex: 1; min-inline-size: 0; }
 :where([data-pill-frame]).steel-row {
     --steel-edge: calc(1em / 12);
-    --pill-inner-inset: calc(var(--pill-placard-gap) + var(--steel-edge));
+    --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
     --pill-outer-radius: var(--pill-corner-radius);
     --mvc-content-top: .4em;
     position: relative;
@@ -802,8 +804,8 @@
     font: var(--mvc-pill-meta-size)/normal var(--rt-font-meta);
 }
 :where([data-pill-frame]).steel-row:has(> .steel-value) {
-    --mvc-content-top: var(--pill-placard-gap);
-    padding-inline-end: var(--pill-placard-gap);
+    --mvc-content-top: var(--pill-active-placard-gap);
+    padding-inline-end: var(--pill-active-placard-gap);
     --pill-outer-radius: calc(var(--pill-corner-radius) * .675 + var(--pill-inner-inset));
 }
 :where([data-pill-frame][data-variant="steel"]) .corner { --pill-corner-size: 1em; display: flex; align-items: flex-start; gap: .4em; position: absolute; inset: var(--mvc-pill-time-top) .533em auto auto; }
