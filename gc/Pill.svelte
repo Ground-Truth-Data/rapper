@@ -10,6 +10,9 @@
 	--pill-title-right: 1em;
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
+	/* The drawer chevron paints 14 viewBox units plus its 3-unit stroke. */
+	--pill-chevron-ink-height: calc(var(--pill-chevron-size) * 17 / 24);
+	--pill-corner-chevron-gap: .16em;
 	--pill-icon-size: 34px;
 	--pill-badge-offset: 3.15em;
 	--pill-corner-radius: 16px;
@@ -852,6 +855,30 @@
 :where([data-pill-frame]:is([data-variant="steel"], :has(> .slot-copy))) > .right-slot {
     block-size: 0;
 }
+:where([data-pill-frame]) > .right-slot.with-corners {
+    align-self: stretch;
+    display: grid;
+    block-size: auto;
+    grid-template-rows: 1fr var(--pill-chevron-ink-height) 1fr;
+    justify-items: center;
+    row-gap: var(--pill-corner-chevron-gap);
+}
+:where([data-pill-frame]) > .right-slot.with-corners > .chev {
+    grid-row: 2;
+    grid-column: 1;
+    margin: 0;
+}
+:where([data-pill-frame]) .right-corner {
+    --pill-corner-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    grid-column: 1;
+    line-height: 1;
+}
+:where([data-pill-frame]) .right-corner.top { grid-row: 1; }
+:where([data-pill-frame]) .right-corner.bottom { grid-row: 3; }
+:where([data-pill-frame]) .right-corner .time-before { margin-block-start: 0; }
 :where([data-pill-frame][data-variant="steel"]) > .right-slot {
     margin-inline-start: var(--pill-title-gap);
 }
@@ -1210,6 +1237,8 @@ let {
     control,
     corner,
     foot,
+    topRight,
+    bottomRight,
     tickBox,
     ontick,
 }: {
@@ -1247,6 +1276,8 @@ let {
     corner?: Snippet;
     /** Sits in the pill's bottom right corner, the corner's mirror under the ">". */
     foot?: Snippet;
+    topRight?: Snippet;
+    bottomRight?: Snippet;
     /** Export mode: the tick box, in a column of its own at the left, while the pill slides right past the edge. */
     tickBox?: Snippet;
     ontick?: () => void;
@@ -1271,6 +1302,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 {#snippet configuredChevron(path: string, fold: boolean)}
     <span class="chev" class:fold aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d={path} /></svg></span>
 {/snippet}
+{#snippet drawerChevron(steel = false)}
+    <span class="right-slot" class:with-corners={!!(topRight || bottomRight)} data-steel-chevron={steel ? "right" : undefined}>
+        {#if topRight}<span class="right-corner top">{@render topRight()}</span>{/if}
+        {@render configuredChevron("M9 5l7 7-7 7", false)}
+        {#if bottomRight}<span class="right-corner bottom">{@render bottomRight()}</span>{/if}
+    </span>
+{/snippet}
 <!-- A half with nothing to do is still there, disabled, so the other is never wider. -->
 {#snippet half(side: "left" | "right", t: PillAction | undefined, open?: boolean)}
     {#if t?.href}<a class="half {side}" href={t.href} aria-label={t.label} aria-expanded={open}></a>
@@ -1292,12 +1330,12 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
         {/if}
         {@render children()}
         {#if steelRow.drawerChevron}
-            <span class="right-slot" data-steel-chevron="right">{@render configuredChevron("M9 5l7 7-7 7", false)}</span>
+            {@render drawerChevron(true)}
         {/if}
     {:else if appearance}
         {#if appearance.expand}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
         {@render children()}
-        {#if appearance.go}<span class="right-slot">{@render configuredChevron("M9 5l7 7-7 7", false)}</span>{/if}
+        {#if appearance.go}{@render drawerChevron()}{/if}
         {#if split}{@render half("left", appearance.expand, appearance.expand?.open)}{@render half("right", appearance.go)}{/if}
         {#if corner}<span class="corner">{@render corner()}</span>{/if}
     {:else}
