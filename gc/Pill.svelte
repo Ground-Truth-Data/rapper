@@ -617,7 +617,7 @@
 /* No glow, in any state: the fancy button's white letterpress haloes every letter on a white pill. */
 :where([data-pill-frame]).fill--solid, :where([data-pill-frame]).fill--solid * { text-shadow: none; }
 :where([data-pill-frame]).pill:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
-:where([data-pill-frame]:is(.np,.pill)) .chev {
+:where([data-pill-frame]) .chev {
     display: flex;
     flex: none;
     inline-size: var(--pill-chev);
@@ -629,7 +629,7 @@
     color: var(--c);
     cursor: pointer;
 }
-:where([data-pill-frame]:is(.np,.pill)) .chev.fold { color: var(--pill-fold-ink); }
+:where([data-pill-frame]) .chev.fold { color: var(--pill-fold-ink); }
 :where([data-pill-frame]:is(.np,.pill)) .half {
     position: absolute;
     inset-block: 0;
@@ -656,7 +656,7 @@
 }
 :where([data-pill-frame]).split::before { top: 0; }
 :where([data-pill-frame]).split::after { bottom: 0; }
-:where([data-pill-frame]:is(.np,.pill)) .chev svg { inline-size: 100%; block-size: 100%; }
+:where([data-pill-frame]) .chev svg { inline-size: 100%; block-size: 100%; }
 :where([data-pill-frame]:is(.np,.pill)) .corner {
     position: absolute;
     top: var(--pill-corner-top);
@@ -813,6 +813,15 @@
 :where([data-pill-frame][data-variant="steel"]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 4 / 3 * .85); }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy:has(+ .corner) { padding-inline-end: 3ch; }
 :where([data-pill-frame][data-variant="steel"]) .left-slot { position: absolute; inset-inline-start: var(--pill-chevron-left); inset-block-start: 50%; translate: 0 -50%; }
+:where([data-pill-frame][data-variant="steel"]) > .right-slot {
+    display: flex;
+    flex: none;
+    margin-inline-start: var(--pill-title-gap);
+}
+:where([data-pill-frame][data-variant="steel"]) [data-steel-chevron] > .chev {
+    margin: 0;
+    cursor: inherit;
+}
 :where([data-pill-frame][data-variant="steel"]) .artwork {
     --filter-art: var(--pill-icon-size);
     position: absolute;
@@ -1141,7 +1150,7 @@ import type { Snippet } from "svelte";
 
 let {
     appearance,
-    steelRow = false,
+    steelRow,
     open,
     ontoggle,
     ongo,
@@ -1163,7 +1172,7 @@ let {
     ontick,
 }: {
     appearance?: PillAppearance;
-    steelRow?: boolean;
+    steelRow?: { expandChevron: boolean; drawerChevron: boolean };
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
     open?: boolean | null;
@@ -1235,7 +1244,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={appearance ? appearance.color : depthColour(depth)} style:--h={appearance || steelRow ? undefined : height}
     style:--np-in={appearance || steelRow ? undefined : depth - 1}>
     {#if steelRow}
+        {#if steelRow.expandChevron}
+            <span class="left-slot" data-steel-chevron="left">{@render configuredChevron("M9 5l7 7-7 7", true)}</span>
+        {/if}
         {@render children()}
+        {#if steelRow.drawerChevron}
+            <span class="right-slot" data-steel-chevron="right">{@render configuredChevron("M9 5l7 7-7 7", false)}</span>
+        {/if}
     {:else if appearance}
         {#if appearance.expand}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
         {@render children()}
