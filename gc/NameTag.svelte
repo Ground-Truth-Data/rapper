@@ -1,8 +1,5 @@
 <!--
-  NameTag — a title as every sheet and popover draws it: the item's icon, then
-  the name on a SteelButton that carries its owner's pill and how long ago inside
-  its own border; no name or time ever floats on a line of its own. The shared
-  pill and the figure sit beneath. The steel is the tap target for renaming.
+  NameTag places a title and icon above the caller’s details. Its title opens the rename drawer.
 
   It WRITES NOTHING. `onclick` opens the caller's drawer; the caller owns the
   store write.
@@ -16,20 +13,14 @@
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import IdentityPill, { type Identity } from "$gc/IdentityPill.svelte";
-import MadeBy from "$gc/MadeBy.svelte";
+import SharedPill from "./SharedPill.svelte";
 import SteelButton from "./SteelButton.svelte";
 import { setNestDepth } from "./depthColour";
 
 const {
 	art,
 	name = "",
-	at = null,
 	placeholder = "—",
-	who,
-	editors = [],
-	clobberBy = null,
-	onMarks,
 	chip,
 	shared = null,
 	onShared,
@@ -49,18 +40,8 @@ const {
 	/** The item's icon, outside the plaque on its left, about the plaque's height. */
 	art?: Snippet;
 	name?: string;
-	/** When the row was made, ISO: the foot reads how long ago. */
-	at?: string | null;
 	/** Stands in for an absent label — a dash, so the slot asks to be filled. */
 	placeholder?: string;
-	/** The owner: who made or sent it. Read-only, first on the meta line. */
-	who?: Identity | null;
-	/** Everyone who saved it again: one joined pen pill each. */
-	editors?: readonly Identity[];
-	/** Whose version beat yours: their joined pill wears the hammer. */
-	clobberBy?: Identity | null;
-	/** A tap on the pills: the sheet scrolls to its History. */
-	onMarks?: () => void;
 	/** Sits after the owner: the survey's shovel and planters. */
 	chip?: Snippet;
 	/** Shared by link, as the inbox row shows it: right of the owner. */
@@ -99,7 +80,7 @@ function fit(el: HTMLElement, _label: string) {
 <div class="name-tag">
 	<div class="name-tag-row" class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
-	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel} who={who ? owner : undefined} {at}>
+	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
@@ -112,17 +93,13 @@ function fit(el: HTMLElement, _label: string) {
 	{:else}{@render foot()}{/if}
 </div>
 
-<!-- Edited by others, a tap on the pills goes to their marks in History and stops there, so the title still renames. -->
-{#snippet owner()}
-	{#if onMarks && (editors.length || clobberBy)}
-		<span role="button" tabindex="0" data-marks onclick={(e) => (e.stopPropagation(), onMarks())}
-			onkeydown={(e) => e.key === "Enter" && (e.stopPropagation(), onMarks())}><IdentityPill who={who!} {editors} {clobberBy} /></span>
-	{:else}<IdentityPill who={who!} {editors} {clobberBy} />{/if}
-{/snippet}
-
 {#snippet foot()}
 	{#if chip || shared || trail}
-		<div class="name-tag-foot"><MadeBy {shared} {onShared} {trail}>{@render chip?.()}</MadeBy></div>
+		<div class="name-tag-foot">
+            {@render chip?.()}
+            {#if shared}<SharedPill {shared} onclick={onShared} />{/if}
+            {#if trail}<span class="trail">{@render trail()}</span>{/if}
+        </div>
 	{/if}
 {/snippet}
 
@@ -192,5 +169,9 @@ function fit(el: HTMLElement, _label: string) {
 	/* Numbers white, joiners and units (`.unit`) sage. */
 	.name-tag-foot {
 		margin-top: 10px;
+		display: flex;
+		align-items: center;
+		gap: 8px;
 	}
+	.trail { margin-inline-start: auto; }
 </style>
