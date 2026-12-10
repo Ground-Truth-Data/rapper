@@ -27,8 +27,8 @@
 	--pill-glow-mix: 21%;
 	--pill-chev: var(--pill-chevron-size);
 	--pill-tick-w: 1px;
-	--pill-tick-h: 6px;
-	--pill-tick-alpha: 0.45;
+	--pill-tick-h: .16em;
+	--pill-tick-alpha: .22;
 	--pill-fold-ink: #ffffff;
 	--pill-chev-margin: 0 -6px 0 -5px;
 	--pill-icon: calc(var(--pill-icon-size) * 27 / 34);
@@ -727,9 +727,6 @@
     display: flex;
     align-items: center;
 }
-:where([data-pill-frame][data-mvc-pill]) .ticks::before, :where([data-pill-frame][data-mvc-pill]) .ticks::after { content: ""; position: absolute; inset-inline: 50%; block-size: .18rem; border-inline-start: 1px solid var(--c); }
-:where([data-pill-frame][data-mvc-pill]) .ticks::before { inset-block-start: 0; }
-:where([data-pill-frame][data-mvc-pill]) .ticks::after { inset-block-end: 0; }
 :where([data-pill-frame])[data-mvc-pill]:has(> .text),:where([data-pill-frame]).np:not(.np--steel, .np--sunken) { background: blue !important; }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
@@ -1135,6 +1132,7 @@ export type PillAppearance = {
     current?: boolean;
     square?: boolean;
     dotted?: boolean;
+    ticks?: boolean;
     expand?: PillAction & { open: boolean };
     go?: PillAction;
 };
@@ -1240,7 +1238,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     data-pill-frame data-mvc-pill={appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
-    class:split class:square={appearance?.square}
+    class:split={appearance?.ticks ?? split} class:square={appearance?.square}
     class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={appearance ? appearance.color : depthColour(depth)} style:--h={appearance || steelRow ? undefined : height}
     style:--np-in={appearance || steelRow ? undefined : depth - 1}>
     {#if steelRow}
