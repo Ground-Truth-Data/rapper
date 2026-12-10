@@ -2,21 +2,23 @@
 :global {
 [data-pill-frame] {
 	/* Chris: pill spacing */
-	--pill-title-left: 4.6em;
-	--pill-glyph-left: 1em;
+	--pill-title-left: 2.6em;
+	--pill-glyph-left: .25em;
 	--pill-glyph-off-title-left: var(--pill-title-left);
 	--pill-title-right: 1em;
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
 	--pill-icon-size: 34px;
+	--pill-badge-right-edge: 6.9em;
 	--pill-corner-radius: 16px;
 	--pill-placard-gap: 1em;
 
-	--pill-active-title-left: var(--pill-title-left);
+	--pill-chevron-left: .75em;
+	--pill-glyph-start: calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-glyph-left));
+	--pill-active-title-left: max(var(--pill-title-left), calc(var(--pill-glyph-start) + var(--pill-icon-size) + .75em));
 	--mvc-pill-meta-size: .75rem;
 	--mvc-pill-time-top: .15em;
 	--mvc-pill-badge-drop: .15em;
-	--mvc-pill-badge-right: 1.3em;
 	--mvc-pill-time-drop: 1em;
 
 	--pill-glow-mix: 21%;
@@ -670,7 +672,7 @@
     position: absolute;
     display: flex;
     inset-block-start: calc(var(--mvc-pill-time-top) - var(--mvc-content-top) + var(--mvc-pill-badge-drop));
-    inset-inline-start: calc(var(--filter-art) + var(--mvc-pill-badge-right));
+    inset-inline-start: calc(var(--pill-badge-right-edge) - var(--pill-glyph-start));
     inline-size: 0;
 }
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
@@ -692,6 +694,9 @@
 [data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off) {
     --pill-active-title-left: var(--pill-glyph-off-title-left);
 }
+[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):has(> :is(.chev.fold, .left-slot)) {
+    --pill-active-title-left: max(var(--pill-glyph-off-title-left), calc(var(--pill-glyph-start) + .75em));
+}
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) {
     --fs: var(--mvc-pill-meta-size);
     --family: var(--rt-font-meta);
@@ -704,26 +709,20 @@
 :where([data-pill-frame])[data-mvc-pill="compact"]:has(> .slot-copy, > .text) { --mvc-content-top: .25em; }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) > .chev.fold, :where([data-pill-frame][data-mvc-pill]) .left-slot {
     position: absolute;
-    inset-inline-start: 0;
+    inset-inline-start: var(--pill-chevron-left);
     inset-block-start: 50%;
     translate: 0 -50%;
     margin: 0;
-}
-:where([data-pill-frame][data-mvc-pill]) .chev.fold ~ .slot-art,
-:where([data-pill-frame][data-mvc-pill]) .left-slot ~ .slot-art {
-    --glyph-start: max(var(--pill-glyph-left), var(--pill-chevron-size));
 }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 5 / 3); }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 5 / 3 * .85); }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed { padding-inline-end: 3ch; }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
-    --glyph-start: var(--pill-glyph-left);
-    --glyph-room: max(0em, calc(var(--pill-active-title-left) - var(--glyph-start) - .75em));
-    --filter-art: min(var(--pill-icon-size), var(--glyph-room));
+    --filter-art: var(--pill-icon-size);
     position: absolute;
     inset-block: var(--mvc-content-top);
-    inset-inline-start: var(--glyph-start);
-    inline-size: var(--glyph-room);
+    inset-inline-start: var(--pill-glyph-start);
+    inline-size: var(--pill-icon-size);
     display: flex;
     align-items: center;
 }
@@ -742,15 +741,15 @@
 }
 :where([data-pill-frame][data-mvc-pill]) .icon {
     flex: none;
-    inline-size: min(var(--pill-icon), var(--glyph-room));
-    block-size: min(var(--pill-icon), var(--glyph-room));
+    inline-size: var(--pill-icon);
+    block-size: var(--pill-icon);
     background: var(--c);
     mask: var(--art) center / contain no-repeat;
 }
 :where([data-pill-frame][data-mvc-pill]) .icon.round { scale: var(--pill-icon-round); }
 :where([data-pill-frame][data-mvc-pill]) .picture {
     flex: none;
-    block-size: min(var(--pill-icon), var(--glyph-room));
+    block-size: var(--pill-icon);
     inline-size: auto;
     object-fit: contain;
 }
@@ -775,7 +774,7 @@
     position: absolute;
     display: flex;
     inset-block-start: calc(var(--mvc-pill-time-top) - var(--mvc-content-top) + var(--mvc-pill-badge-drop));
-    inset-inline-start: calc(var(--filter-art) + var(--mvc-pill-badge-right));
+    inset-inline-start: calc(var(--pill-badge-right-edge) - var(--pill-glyph-start));
     inline-size: 0;
 }
 :where([data-pill-frame][data-variant="steel"]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
@@ -812,18 +811,18 @@
 :where([data-pill-frame][data-variant="steel"]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 4 / 3); }
 :where([data-pill-frame][data-variant="steel"]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 4 / 3 * .85); }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy:has(+ .corner) { padding-inline-end: 3ch; }
-:where([data-pill-frame][data-variant="steel"]) .left-slot { position: absolute; inset-inline-start: 0; inset-block-start: 50%; translate: 0 -50%; }
-:where([data-pill-frame]).steel-row:has(> .left-slot) > .artwork { --glyph-start: max(var(--pill-glyph-left), var(--pill-chevron-size)); }
+:where([data-pill-frame][data-variant="steel"]) .left-slot { position: absolute; inset-inline-start: var(--pill-chevron-left); inset-block-start: 50%; translate: 0 -50%; }
 :where([data-pill-frame][data-variant="steel"]) .artwork {
-    --glyph-start: var(--pill-glyph-left);
-    --glyph-room: max(0em, calc(var(--pill-active-title-left) - var(--glyph-start) - .75em));
-    --filter-art: min(var(--pill-icon-size), var(--glyph-room));
+    --filter-art: var(--pill-icon-size);
     position: absolute;
     inset-block: var(--mvc-content-top);
-    inset-inline-start: var(--glyph-start);
-    inline-size: var(--glyph-room);
+    inset-inline-start: var(--pill-glyph-start);
+    inline-size: var(--pill-icon-size);
     display: flex;
     align-items: center;
+}
+[data-pill-frame]:has(> :is(.slot-art, .artwork) > .badge-slot) {
+    padding-inline-start: max(var(--pill-active-title-left), calc(var(--pill-badge-right-edge) + .75em));
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy { white-space: normal; overflow-wrap: anywhere; flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); }
 :where([data-pill-frame][data-variant="steel"]) .steel-value {
