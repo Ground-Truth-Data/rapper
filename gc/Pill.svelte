@@ -11,11 +11,14 @@
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
 	--pill-icon-size: 34px;
-	--pill-badge-right-edge: 5.9em;
+	--pill-badge-offset: 3.15em;
 	--pill-corner-radius: 16px;
 	--pill-placard-gap: 1em;
 
-	--pill-glyph-start: calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-glyph-left));
+	--pill-leading-space: .75em;
+	--pill-glyph-start: calc(var(--pill-leading-space) + var(--pill-glyph-left));
+	--pill-badge-right-edge: calc(var(--pill-leading-space) + var(--pill-badge-offset));
+	--pill-content-min: 2em;
 	--pill-standard-title-left: max(var(--pill-title-left), calc(max(var(--pill-glyph-start) + var(--pill-icon-size), var(--pill-badge-right-edge)) + var(--pill-title-gap)));
 	--pill-active-title-left: var(--pill-standard-title-left);
 	--pill-active-placard-gap: var(--pill-placard-gap);
@@ -694,7 +697,16 @@
     position: absolute;
     inset: var(--mvc-pill-time-top) .833em auto auto;
 }
-[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):not(:has(> :is(.chev.fold, .left-slot))) {
+[data-pill-frame]:is([data-pill-major], :has(> .chev.fold, > .left-slot)) {
+    --pill-leading-space: calc(var(--pill-chevron-left) + var(--pill-chevron-size));
+}
+[data-pill-frame]:has(> :is(.slot-copy, .steel-copy):not(.glyph-off)) {
+    --pill-content-min: var(--pill-icon-size);
+}
+[data-pill-frame]:has(> :is(.chev, .left-slot, .right-slot)) {
+    --pill-chevron-height: var(--pill-chevron-size);
+}
+[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):not([data-pill-major], :has(> :is(.chev.fold, .left-slot))) {
     --pill-active-title-left: var(--pill-glyph-off-title-left);
     --pill-active-placard-gap: calc(var(--pill-placard-gap) / 2);
 }
@@ -707,7 +719,12 @@
     column-gap: var(--pill-title-right);
     border-radius: var(--pill-corner-radius);
 }
-:where([data-pill-frame])[data-mvc-pill="compact"]:has(> .slot-copy, > .text) { --mvc-content-top: .25em; }
+:where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy) {
+    --mvc-content-top: .4em;
+    padding-block: var(--mvc-content-top);
+    min-block-size: calc(max(var(--pill-content-min), var(--pill-chevron-height, 0em)) + 2 * (var(--mvc-content-top) + var(--bw)));
+}
+:where([data-pill-frame])[data-mvc-pill="compact"]:has(> .text) { --mvc-content-top: .25em; }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) > .chev.fold, :where([data-pill-frame][data-mvc-pill]) .left-slot {
     position: absolute;
     inset-inline-start: var(--pill-chevron-left);
@@ -790,7 +807,7 @@
     display: flex;
     align-items: center;
     inline-size: 100%;
-    min-block-size: 2.6rem;
+    min-block-size: calc(max(var(--pill-content-min), var(--pill-chevron-height, 0em)) + 2 * (var(--mvc-content-top) + var(--steel-edge)));
     box-sizing: border-box;
     padding-block: var(--mvc-content-top);
     padding-inline: var(--pill-active-title-left) var(--pill-title-right);
@@ -799,6 +816,9 @@
     background: #252525;
     color: #fff;
     font: var(--mvc-pill-meta-size)/normal var(--rt-font-meta);
+}
+:where([data-pill-frame]).steel-row:not([data-pill-major], :has(> .left-slot)) {
+    --pill-active-placard-gap: calc(var(--pill-placard-gap) / 2);
 }
 :where([data-pill-frame]).steel-row:has(> .steel-value) {
     --mvc-content-top: var(--pill-active-placard-gap);
@@ -1149,6 +1169,7 @@ import type { Snippet } from "svelte";
 let {
     appearance,
     steelRow,
+    major = false,
     open,
     ontoggle,
     ongo,
@@ -1170,6 +1191,7 @@ let {
     ontick,
 }: {
     appearance?: PillAppearance;
+    major?: boolean;
     steelRow?: { expandChevron: boolean; drawerChevron: boolean };
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
@@ -1235,7 +1257,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
-    data-pill-frame data-mvc-pill={appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
+    data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
