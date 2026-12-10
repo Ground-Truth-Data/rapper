@@ -697,7 +697,7 @@
 :where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
-:where([data-pill-frame][data-mvc-pill]) .second-slot { flex: 1; min-inline-size: 0; }
+:where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
 :where([data-pill-frame])[data-mvc-pill]:has(> .preview-marker) { background: #000; color: #fff; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy { flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); white-space: normal; overflow-wrap: anywhere; }
 :where([data-pill-frame][data-mvc-pill]) .slot-corner {
@@ -813,7 +813,6 @@
 :where([data-pill-frame][data-variant="steel"]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-variant="steel"]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-variant="steel"]) .attribution:empty { display: none; }
-:where([data-pill-frame][data-variant="steel"]) .second-slot { flex: 1; min-inline-size: 0; }
 :where([data-pill-frame]).steel-row {
     --steel-edge: calc(1em / 12);
     --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
