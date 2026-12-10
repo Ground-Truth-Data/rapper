@@ -25,7 +25,7 @@
 	--mvc-pill-meta-size: .75rem;
 	--mvc-pill-time-top: .15em;
 	--mvc-pill-badge-drop: .15em;
-	--mvc-pill-time-drop: 1em;
+	--mvc-pill-time-drop: 0em;
 
 	--pill-glow-mix: 21%;
 	--pill-active-chevron-left: var(--pill-chevron-left);
