@@ -10,7 +10,6 @@
 	--pill-title-right: 1em;
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
-	--pill-minor-chevron-size: 1em;
 	--pill-icon-size: 34px;
 	--pill-badge-offset: 3.15em;
 	--pill-corner-radius: 16px;
@@ -29,7 +28,6 @@
 	--mvc-pill-time-drop: 1em;
 
 	--pill-glow-mix: 21%;
-	--pill-active-chevron-size: var(--pill-chevron-size);
 	--pill-active-chevron-left: var(--pill-chevron-left);
 	--pill-tick-w: 1px;
 	--pill-tick-h: .16em;
@@ -625,8 +623,8 @@
 :where([data-pill-frame]) .chev {
     display: flex;
     flex: none;
-    inline-size: var(--pill-active-chevron-size);
-    block-size: var(--pill-active-chevron-size);
+    inline-size: var(--pill-chevron-size);
+    block-size: var(--pill-chevron-size);
     margin: var(--pill-chev-margin);
     padding: 0;
     border: 0;
@@ -699,22 +697,21 @@
     position: absolute;
     inset: var(--mvc-pill-time-top) .833em auto auto;
 }
-[data-pill-frame][data-pill-major] {
+[data-pill-frame]:is([data-pill-major], :has(> .slot-copy):has(> .chev.fold), :has(> .left-slot)) {
     --pill-leading-space: calc(var(--pill-chevron-left) + var(--pill-chevron-size));
 }
 [data-pill-frame]:not([data-pill-major]):has(> :is(.slot-copy, .steel-copy)) {
-    --pill-active-chevron-size: var(--pill-minor-chevron-size);
     --pill-active-chevron-left: 0em;
 }
 [data-pill-frame]:has(> :is(.slot-copy, .steel-copy):not(.glyph-off)) {
     --pill-content-min: var(--pill-icon-size);
 }
-[data-pill-frame]:has(> :is(.chev, .left-slot, .right-slot)) {
-    --pill-chevron-height: var(--pill-active-chevron-size);
-}
 [data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):not([data-pill-major]) {
     --pill-active-title-left: var(--pill-glyph-off-title-left);
     --pill-active-placard-gap: calc(var(--pill-placard-gap) / 2);
+}
+[data-pill-frame]:has(> :is(.slot-copy, .steel-copy).glyph-off):has(> :is(.chev.fold, .left-slot)):not([data-pill-major]) {
+    --pill-active-title-left: max(var(--pill-glyph-off-title-left), var(--pill-leading-space));
 }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) {
     --fs: var(--mvc-pill-meta-size);
@@ -728,7 +725,7 @@
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy) {
     --mvc-content-top: .4em;
     padding-block: var(--mvc-content-top);
-    min-block-size: calc(max(var(--pill-content-min), var(--pill-chevron-height, 0em)) + 2 * (var(--mvc-content-top) + var(--bw)));
+    min-block-size: calc(var(--pill-content-min) + 2 * (var(--mvc-content-top) + var(--bw)));
 }
 :where([data-pill-frame])[data-mvc-pill="compact"]:has(> .text) { --mvc-content-top: .25em; }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) > .chev.fold, :where([data-pill-frame][data-mvc-pill]) .left-slot {
@@ -813,7 +810,7 @@
     display: flex;
     align-items: center;
     inline-size: 100%;
-    min-block-size: calc(max(var(--pill-content-min), var(--pill-chevron-height, 0em)) + 2 * (var(--mvc-content-top) + var(--steel-edge)));
+    min-block-size: calc(var(--pill-content-min) + 2 * (var(--mvc-content-top) + var(--steel-edge)));
     box-sizing: border-box;
     padding-block: var(--mvc-content-top);
     padding-inline: var(--pill-active-title-left) var(--pill-title-right);
@@ -837,9 +834,15 @@
 :where([data-pill-frame][data-variant="steel"]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 4 / 3 * .85); }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy:has(+ .corner) { padding-inline-end: 3ch; }
 :where([data-pill-frame][data-variant="steel"]) .left-slot { position: absolute; inset-inline-start: var(--pill-active-chevron-left); inset-block-start: 50%; translate: 0 -50%; }
-:where([data-pill-frame][data-variant="steel"]) > .right-slot {
+:where([data-pill-frame]) > .right-slot {
     display: flex;
     flex: none;
+    align-items: center;
+}
+:where([data-pill-frame]:is([data-variant="steel"], :has(> .slot-copy))) > .right-slot {
+    block-size: 0;
+}
+:where([data-pill-frame][data-variant="steel"]) > .right-slot {
     margin-inline-start: var(--pill-title-gap);
 }
 :where([data-pill-frame][data-variant="steel"]) [data-steel-chevron] > .chev {
@@ -1284,7 +1287,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     {:else if appearance}
         {#if appearance.expand}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
         {@render children()}
-        {#if appearance.go}{@render configuredChevron("M9 5l7 7-7 7", false)}{/if}
+        {#if appearance.go}<span class="right-slot">{@render configuredChevron("M9 5l7 7-7 7", false)}</span>{/if}
         {#if split}{@render half("left", appearance.expand, appearance.expand?.open)}{@render half("right", appearance.go)}{/if}
         {#if corner}<span class="corner">{@render corner()}</span>{/if}
     {:else}
