@@ -48,8 +48,6 @@
 	--pill-corner-family: var(--rt-font-meta);
 	--pill-stack-gap: 8px;
 	--pill-meta-gap: 6px;
-	--pill-shape-inset: 5px;
-	--pill-shape-maxw: 64px;
 	--pill-stack-lh: 1.15;
 
 	--steel-art-w: 38px;
@@ -761,15 +759,8 @@
     align-items: center;
 }
 :where([data-pill-frame])[data-mvc-pill]:has(> .text),:where([data-pill-frame]).np:not(.np--steel, .np--sunken) { background: blue !important; }
-:where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
+:where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
-/* The outline's box stands --pill-shape-inset inside the pill's borders, whatever its padding. */
-:where([data-pill-frame][data-mvc-pill]) .shape {
-    display: contents;
-    --shape-mt: calc(var(--pill-shape-inset) - var(--pad-t) * var(--s));
-    --shape-mb: calc(var(--pill-shape-inset) - var(--pad-b) * var(--s));
-    --shape-maxw: var(--pill-shape-maxw);
-}
 :where([data-pill-frame][data-mvc-pill]) .icon {
     flex: none;
     inline-size: var(--pill-icon);
