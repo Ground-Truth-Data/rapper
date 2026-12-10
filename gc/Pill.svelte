@@ -33,7 +33,7 @@
 	--pill-glow-mix: 21%;
 	--pill-active-chevron-left: var(--pill-chevron-left);
 	--pill-tick-w: 1px;
-	--pill-tick-h: .16em;
+	--pill-tick-h: .25em;
 	--pill-tick-alpha: .22;
 	--pill-fold-ink: #ffffff;
 	--pill-chev-margin: 0 -6px 0 -5px;
