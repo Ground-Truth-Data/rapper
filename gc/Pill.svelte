@@ -3,19 +3,21 @@
 [data-pill-frame] {
 	/* Chris: pill spacing */
 	--pill-title-left: 2.6em;
-	--pill-glyph-left: .25em;
-	--pill-glyph-off-title-left: var(--pill-title-left);
+	--pill-title-gap: .25em;
+	--pill-chevron-left: .25em;
+	--pill-glyph-left: 0em;
+	--pill-glyph-off-title-left: var(--pill-standard-title-left);
 	--pill-title-right: 1em;
 	--pill-second-row-gap: .35em;
 	--pill-chevron-size: 30px;
 	--pill-icon-size: 34px;
-	--pill-badge-right-edge: 6.9em;
+	--pill-badge-right-edge: 5.9em;
 	--pill-corner-radius: 16px;
 	--pill-placard-gap: 1em;
 
-	--pill-chevron-left: .75em;
 	--pill-glyph-start: calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-glyph-left));
-	--pill-active-title-left: max(var(--pill-title-left), calc(var(--pill-glyph-start) + var(--pill-icon-size) + .75em));
+	--pill-standard-title-left: max(var(--pill-title-left), calc(max(var(--pill-glyph-start) + var(--pill-icon-size), var(--pill-badge-right-edge)) + var(--pill-title-gap)));
+	--pill-active-title-left: var(--pill-standard-title-left);
 	--mvc-pill-meta-size: .75rem;
 	--mvc-pill-time-top: .15em;
 	--mvc-pill-badge-drop: .15em;
@@ -692,10 +694,7 @@
     inset: var(--mvc-pill-time-top) .833em auto auto;
 }
 [data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off) {
-    --pill-active-title-left: var(--pill-glyph-off-title-left);
-}
-[data-pill-frame]:has(> :is(.slot-copy, .steel-copy, .text).glyph-off):has(> :is(.chev.fold, .left-slot)) {
-    --pill-active-title-left: max(var(--pill-glyph-off-title-left), calc(var(--pill-glyph-start) + .75em));
+    --pill-active-title-left: max(var(--pill-glyph-off-title-left), calc(var(--pill-chevron-left) + var(--pill-chevron-size) + var(--pill-title-gap)));
 }
 :where([data-pill-frame])[data-mvc-pill]:has(> .slot-copy, > .text) {
     --fs: var(--mvc-pill-meta-size);
@@ -820,9 +819,6 @@
     inline-size: var(--pill-icon-size);
     display: flex;
     align-items: center;
-}
-[data-pill-frame]:has(> :is(.slot-art, .artwork) > .badge-slot) {
-    padding-inline-start: max(var(--pill-active-title-left), calc(var(--pill-badge-right-edge) + .75em));
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy { white-space: normal; overflow-wrap: anywhere; flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); }
 :where([data-pill-frame][data-variant="steel"]) .steel-value {
