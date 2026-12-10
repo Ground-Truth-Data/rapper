@@ -822,6 +822,7 @@
 }
 :where([data-pill-frame]).steel-row:has(> .steel-value) {
     --mvc-content-top: var(--pill-active-placard-gap);
+    padding-inline-start: 0;
     padding-inline-end: var(--pill-active-placard-gap);
     --pill-outer-radius: calc(var(--pill-corner-radius) * .675 + var(--pill-inner-inset));
 }
@@ -849,6 +850,9 @@
     align-items: center;
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-copy { white-space: normal; overflow-wrap: anywhere; flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); }
+:where([data-pill-frame]).steel-row:has(> .steel-value) > .steel-copy {
+    margin-inline-start: var(--pill-active-title-left);
+}
 :where([data-pill-frame][data-variant="steel"]) .steel-value {
     flex: none;
     inline-size: min(var(--rt-count-w), 50%);
