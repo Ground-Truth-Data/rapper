@@ -2,7 +2,7 @@
 import { cleanup, render } from "@testing-library/svelte";
 import { createRawSnippet } from "svelte";
 import { afterEach, expect, it } from "vitest";
-import HollowPill from "./HollowPill.svelte";
+import HollowPill from "./Pill.svelte";
 import { depthColour } from "./depthColour";
 import Still from "./HollowPill.still.fixture.svelte";
 

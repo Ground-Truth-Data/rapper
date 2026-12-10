@@ -687,20 +687,15 @@ u {
 /* A steel button that acts rises under the mouse and sinks under the finger, inside its own edge; a display-only
    placard is no button and stays still. */
 @media (hover: hover) {
-	.np--steel button:is(.np-plac, .bs-slot):enabled:hover,
-	.carousel > a:hover,
-	.plaque-trigger:enabled:hover > .plaque {
+	.carousel > a:hover, .plaque-trigger:enabled:hover > .plaque {
 		filter: brightness(1.15);
 		box-shadow: var(--rt-shadow-btn-lift);
 	}
 }
-.np--steel button:is(.np-plac, .bs-slot):enabled:active,
-.carousel > a:active,
-.plaque-trigger:enabled:is(:active, [aria-pressed="true"]) > .plaque {
+.carousel > a:active, .plaque-trigger:enabled:is(:active, [aria-pressed="true"]) > .plaque {
 	filter: none;
 	box-shadow: var(--rt-shadow-btn-press);
 }
-.np--steel button:is(.np-plac, .bs-slot):active,
 .plaque-trigger:active {
 	transform: none;
 	filter: none;

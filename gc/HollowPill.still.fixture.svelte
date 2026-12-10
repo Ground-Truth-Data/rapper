@@ -1,5 +1,5 @@
 <script lang="ts">
-import HollowPill from "./HollowPill.svelte";
+import HollowPill from "./Pill.svelte";
 import SharedPill from "./SharedPill.svelte";
 
 let { ongo }: { ongo?: () => void } = $props();

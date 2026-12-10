@@ -41,7 +41,7 @@ import { fitTitle } from "./fitLine";
 import treeWhite from "./assets/tree_white.webp";
 import IdentityPill, { onePerPerson } from "./IdentityPill.svelte";
 import NestGroup from "./NestGroup.svelte";
-import HollowPill from "./HollowPill.svelte";
+import HollowPill from "./Pill.svelte";
 import PctChips from "./PctChips.svelte";
 import TreeCount from "./TreeCount.svelte";
 

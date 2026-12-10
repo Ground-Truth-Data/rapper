@@ -3,7 +3,7 @@
 	import type { Model, PanelModel, Question } from 'survey-core';
 	import { type Definition, type El, FIX, type Fix, type Trigger } from './form';
 	import IdentityPill from './IdentityPill.svelte';
-	import HollowPill from './HollowPill.svelte';
+	import HollowPill from './Pill.svelte';
 	import Icon from './Icon.svelte';
 	import { loadSurvey } from './formSurvey';
 	import { plainly } from './plainly';
@@ -357,9 +357,6 @@
 		justify-content: center; background: var(--rt-sage); color: #161a10; font-weight: 800; font-size: 0.875rem;
 	}
 	.entry { display: flex; flex-direction: column; gap: 0.75rem; }
-	/* The entry's name is never the part that is cut: the summary gives way. */
-	.entry :global(.np-face) { flex-shrink: 0; }
-	.entry :global(.np-tail) { flex: 0 1 auto; min-width: 0; }
 	.summary { flex: 1 1 0; min-width: 0; text-align: right; color: var(--rt-fg-muted); font: 500 0.875rem var(--rt-font-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.gem { flex: none; margin-left: auto; width: 1.125rem; height: 1.125rem; color: #ede7da; }
 	.inside { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0.875rem 0.875rem; }
