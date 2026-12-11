@@ -3,6 +3,7 @@
      reminder that two roles exist. Everyone in a role is named once, one a line: nobody hides behind a count.
      A host sizes it with `--people-icon` and `--people-word` on a wrapper. -->
 <script lang="ts">
+import type { Snippet } from "svelte";
 import contactGold from "./assets/contact_gold.webp";
 import shovelGold from "./assets/shovel_gold.webp";
 import IdentityPill, { type Identity } from "./IdentityPill.svelte";
@@ -12,11 +13,13 @@ let {
     planters,
     words,
     marks = {},
+    person,
 }: {
     surveyors: Identity[];
     planters: Identity[];
     words: { surveyor: string; planter: string };
     /** Worn by the first surveyor's pill. */
+    person?: Snippet<[Identity, { editors?: Identity[]; clobberBy?: Identity | null }]>;
     marks?: { editors?: Identity[]; clobberBy?: Identity | null };
 } = $props();
 
@@ -31,7 +34,10 @@ const roles = $derived([
     {#each roles as p (p.role)}
         <span class="role"><img src={p.art} alt="" />{p.word}</span>
         <span class="who" data-role={p.role}>
-            {#each p.all as w, n (w.key ?? w.label)}<IdentityPill who={w} {...p.role === "surveyor" && !n ? marks : {}} />{/each}
+            {#each p.all as w, n (w.key ?? w.label)}
+                {@const attribution = p.role === "surveyor" && n === 0 ? marks : {}}
+                {#if person}{@render person(w, attribution)}{:else}<IdentityPill who={w} {...attribution} />{/if}
+            {/each}
         </span>
     {/each}
 </span>
