@@ -68,6 +68,7 @@ setNestDepth(depth);
     content: "";
     position: absolute;
     inset: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
+    inset-block-end: 0;
     background: inherit;
     pointer-events: none;
     z-index: -1;
