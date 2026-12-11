@@ -53,6 +53,9 @@ setNestDepth(depth);
     border-inline-start: 1.5px dashed var(--nest-tracer, var(--c));
     pointer-events: none;
 }
+.branch > .ng {
+    isolation: isolate;
+}
 .heading {
     position: sticky;
     inset-block-start: 0;
