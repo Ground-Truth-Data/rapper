@@ -13,6 +13,7 @@ let { children, header, parentDepth }: {
 const parent = parentDepth === undefined ? listDepth() : parentDepth;
 const depth = parent + 1;
 setNestDepth(depth);
+let headingBox = $state<DOMRectReadOnly>();
 </script>
 
 {#snippet body()}
@@ -23,8 +24,8 @@ setNestDepth(depth);
 {/snippet}
 
 {#if header}
-    <div class="branch">
-        <div class="heading" data-nest-title>{@render header()}</div>
+    <div class="branch" style:--nest-heading-height={`${headingBox?.height ?? 0}px`}>
+        <div class="heading" data-nest-title style:--nested-colour={depthColour(parent)} bind:contentRect={headingBox}>{@render header()}</div>
         {#if children}{@render body()}{/if}
     </div>
 {:else if children}
@@ -55,21 +56,27 @@ setNestDepth(depth);
     pointer-events: none;
 }
 .branch > .ng {
+    --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-heading-height));
+    --nest-scroll-padding: 0px;
     isolation: isolate;
+}
+.branch {
+    --nest-parent-offset: var(--nest-sticky-offset, 0px);
 }
 .heading {
     position: sticky;
-    inset-block-start: 0;
+    inset-block-start: var(--nest-parent-offset);
     z-index: 1;
     min-inline-size: 0;
-    background: var(--rt-bg, #111);
 }
 .heading::before {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
-    inset-block-end: 0;
-    background: inherit;
+    inset: 0;
+    inset-block-start: calc(-1 * var(--nest-scroll-padding, 0px));
+    background: var(--nest-surface, var(--rt-bg));
+    box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
+    clip-path: inset(0 -100vmax);
     pointer-events: none;
     z-index: -1;
 }

@@ -800,11 +800,11 @@
     display: flex;
     align-items: center;
     inline-size: 100%;
-    min-block-size: calc(var(--pill-content-min) + 2 * (var(--mvc-content-top) + var(--steel-edge)));
+    min-block-size: calc(var(--h) * var(--pill-scale, 1));
     box-sizing: border-box;
     padding-block: var(--mvc-content-top);
     padding-inline: var(--pill-active-title-left) var(--pill-title-right);
-    border: var(--steel-edge) solid var(--rt-fg);
+    border: var(--steel-edge) solid var(--c);
     border-radius: var(--pill-outer-radius);
     background: #252525;
     color: #fff;
@@ -1148,6 +1148,8 @@ let {
 const appearance = $derived(presentation?.variant === "steel" ? undefined : presentation);
 const steelRow = $derived(presentation?.variant === "steel" ? presentation : undefined);
 const depth = listDepth();
+const nestColour = depthColour(Math.max(1, depth));
+const borderColour = $derived(appearance ? appearance.color : steelRow ? `var(--nested-colour, ${nestColour})` : depthColour(depth));
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
@@ -1182,11 +1184,11 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
-    data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
+    data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
-    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={appearance ? appearance.color : depthColour(depth)} style:--h={appearance || steelRow ? undefined : height}
+    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow ? undefined : height}
     style:--np-in={appearance || steelRow ? undefined : depth - 1}>
     {#if steelRow}
         {#if steelRow.expandChevron}
