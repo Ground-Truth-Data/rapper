@@ -4,7 +4,7 @@ import "./Pill.svelte";
 import { depthColour, listDepth, setNestDepth } from "./depthColour";
 
 let { children, header, parentDepth }: {
-    children: Snippet<[number]>;
+    children?: Snippet<[number]>;
     header?: Snippet;
     parentDepth?: number;
 } = $props();
@@ -18,25 +18,26 @@ setNestDepth(depth);
 {#snippet body()}
     <div class="ng" class:nest={parent > 0} class:ng--top={parent === 0} data-nesting data-nest-depth={depth}
         style:--c={depthColour(parent)} style:--nested-colour={depthColour(depth)}>
-        {@render children(depth)}
+        {@render children?.(depth)}
     </div>
 {/snippet}
 
 {#if header}
     <div class="branch">
         <div class="heading" data-nest-title>{@render header()}</div>
-        {@render body()}
+        {#if children}{@render body()}{/if}
     </div>
-{:else}
+{:else if children}
     {@render body()}
 {/if}
 
 <style>
+:global(:root) { --nest-row-gap: .45rem; }
 .branch, .ng {
     min-inline-size: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--nest-gap, .45rem);
+    gap: var(--nest-gap, var(--nest-row-gap));
 }
 .ng {
     position: relative;
@@ -66,7 +67,7 @@ setNestDepth(depth);
 .heading::before {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--nest-gap, .45rem));
+    inset: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
     background: inherit;
     pointer-events: none;
     z-index: -1;
@@ -74,7 +75,7 @@ setNestDepth(depth);
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
-.ng:empty { display: none; }
+.ng:not(:has(> *)) { display: none; }
 .ng--top {
     --tick-w: 30px;
     transition: translate 0.25s ease;
