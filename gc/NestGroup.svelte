@@ -1,3 +1,52 @@
+<script module lang="ts">
+const headingWatches = new WeakMap<Element, { headings: Set<HTMLElement>; update(): void }>();
+const isPinned = (head: HTMLElement) =>
+    head.getBoundingClientRect().top > head.parentElement!.getBoundingClientRect().top + 0.5;
+
+function watchPinned(heading: HTMLElement) {
+    let disconnect: (() => void) | undefined;
+    const frame = requestAnimationFrame(() => {
+        disconnect = monitorPinned(heading);
+    });
+    return {
+        destroy() {
+            cancelAnimationFrame(frame);
+            disconnect?.();
+        },
+    };
+}
+
+function monitorPinned(heading: HTMLElement) {
+    let scroller = heading.parentElement;
+    while (scroller && !/^(auto|scroll|hidden)$/.test(getComputedStyle(scroller).overflowY)) {
+        scroller = scroller.parentElement;
+    }
+    const viewport = scroller ?? document.documentElement;
+    const target = scroller ?? window;
+    let watch = headingWatches.get(viewport);
+    if (!watch) {
+        const headings = new Set<HTMLElement>();
+        const update = () => {
+            const pinned = Array.from(headings, isPinned);
+            let index = 0;
+            for (const head of headings) head.toggleAttribute("data-nest-pinned", pinned[index++]);
+        };
+        watch = { headings, update };
+        headingWatches.set(viewport, watch);
+        target.addEventListener("scroll", update, { passive: true });
+    }
+    const { headings, update } = watch;
+    headings.add(heading);
+    heading.toggleAttribute("data-nest-pinned", isPinned(heading));
+    return () => {
+        headings.delete(heading);
+        if (headings.size) return;
+        target.removeEventListener("scroll", update);
+        headingWatches.delete(viewport);
+    };
+}
+</script>
+
 <script lang="ts">
 import type { Snippet } from "svelte";
 import "./Pill.svelte";
@@ -19,13 +68,14 @@ let headingBox = $state<DOMRectReadOnly>();
 {#snippet body()}
     <div class="ng" class:nest={parent > 0} class:ng--top={parent === 0} data-nesting data-nest-depth={depth}
         style:--c={depthColour(parent)} style:--nested-colour={depthColour(depth)}>
+        {#if parent > 0}<span data-nest-tracer aria-hidden="true"></span>{/if}
         {@render children?.(depth)}
     </div>
 {/snippet}
 
 {#if header}
     <div class="branch" style:--nest-heading-height={`${headingBox?.height ?? 0}px`}>
-        <div class="heading" data-nest-title style:--nested-colour={depthColour(parent)} bind:contentRect={headingBox}>{@render header()}</div>
+        <div class="heading" data-nest-title use:watchPinned style:--nested-colour={depthColour(parent)} bind:contentRect={headingBox}>{@render header()}</div>
         {#if children}{@render body()}{/if}
     </div>
 {:else if children}
@@ -47,8 +97,7 @@ let headingBox = $state<DOMRectReadOnly>();
 .nest {
     padding-inline-start: var(--nest-inset);
 }
-.nest::before {
-    content: "";
+.nest > [data-nest-tracer] {
     position: absolute;
     inset-block: 0;
     inset-inline-start: calc(var(--nest-inset) / 2);
@@ -59,6 +108,9 @@ let headingBox = $state<DOMRectReadOnly>();
     --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-heading-height));
     --nest-scroll-padding: 0px;
     isolation: isolate;
+}
+.branch > .nest > [data-nest-tracer] {
+    inset-block-start: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
 }
 .branch {
     --nest-parent-offset: var(--nest-sticky-offset, 0px);
@@ -73,17 +125,19 @@ let headingBox = $state<DOMRectReadOnly>();
     content: "";
     position: absolute;
     inset: 0;
-    inset-block-start: calc(-1 * var(--nest-scroll-padding, 0px));
     background: var(--nest-surface, var(--rt-bg));
-    box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
-    clip-path: inset(0 -100vmax);
     pointer-events: none;
     z-index: -1;
+}
+.heading:global([data-nest-pinned])::before {
+    inset-block-start: calc(-1 * var(--nest-scroll-padding, 0px));
+    box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
+    clip-path: inset(0 -100vmax);
 }
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
-.ng:not(:has(> *)) { display: none; }
+.ng:not(:has(> :not([data-nest-tracer]))) { display: none; }
 .ng--top {
     --tick-w: 30px;
     transition: translate 0.25s ease;
