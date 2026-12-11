@@ -63,6 +63,14 @@ setNestDepth(depth);
     min-inline-size: 0;
     background: var(--rt-bg, #111);
 }
+.heading::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--nest-gap, .45rem));
+    background: inherit;
+    pointer-events: none;
+    z-index: -1;
+}
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
