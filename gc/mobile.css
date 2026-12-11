@@ -1753,3 +1753,7 @@ body.map-only .mobile-map-fill .maplibregl-ctrl-bottom-right {
         height: 18px;
     }
 }
+
+:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) {
+    --pill-scale: 0.9;
+}

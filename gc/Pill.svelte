@@ -80,9 +80,6 @@
 	--tile-spacing: 0.06em
 }
 
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) :where([data-pill-frame])[data-mvc-pill] {
-	--pill-scale: 0.9;
-}
 :where([data-pill-frame])[data-mvc-pill] {
 	--display: flex;
 	--maxw: none;
@@ -172,9 +169,6 @@
 	font-size: 12px;
 }
 
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) :where([data-pill-frame]).np {
-    --pill-scale: 0.9;
-}
 /* Export mode: the list makes room for the tick column (NestGroup), and each tick reaches back past its pill's
    indent to that column, centred on its own row. */
 :where([data-pill-frame]:is(.np,.pill)) .np-tick {
@@ -611,14 +605,6 @@
 :where([data-pill-frame]).fill--dark { background: linear-gradient(180deg, #2f2f2f 0%, #1c1c1c 100%); }
 :where([data-pill-frame]).fill--outline { background: none; color: var(--c); }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
-:where([data-pill-frame]).pill[data-pill-type="historyHeading"] {
-    border-color: #858176;
-    color: #ded6c1;
-}
-:where([data-pill-frame]).pill[data-pill-type="historyEvent"] {
-    border-color: #595131;
-    background: linear-gradient(180deg, #272417, #181818);
-}
 :where([data-pill-frame]).fill--solid {
     --fb-hi: color-mix(in srgb, var(--c) 85%, white);
     --fb-mid: var(--c);
@@ -697,7 +683,6 @@
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
 :where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
-:where([data-pill-frame])[data-mvc-pill]:has(> .preview-marker) { background: #000; color: #fff; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy { flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); white-space: normal; overflow-wrap: anywhere; }
 :where([data-pill-frame][data-mvc-pill]) .slot-corner {
     --pill-corner-size: 1em;
@@ -747,8 +732,6 @@
 }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 5 / 3); }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 5 / 3 * .85); }
-:where([data-pill-frame])[data-pill-type="historyHeading"] .mvc-title-line { font-size: 2.25em; }
-:where([data-pill-frame])[data-pill-type="historyEvent"] .slot-copy.timed { padding-block-start: .7em; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed { padding-inline-end: 3ch; }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
     --filter-art: var(--pill-icon-size);
@@ -984,42 +967,6 @@
 	gap: 8px;
 }
 
-/* Board "B · sunken" draws no chevron on a row, only its art; the row still opens on a tap. */
-/* The title is never cut; the count sits at the right edge. */
-/* Board "B · sunken": History's header and rows are pressed into the drawer, its text the cream of the past. */
-.vh > .ng > .np--sunken {
-		--bw: 1.5px;
-		min-height: 56px;
-		border-color: rgba(244, 232, 208, 0.45);
-		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
-	}
-	.vh > .ng > .np--sunken .np-face,
-	.vh > .ng > .np--sunken .np-label {
-		flex: none;
-	}
-	.vh > .ng > .np--sunken .np-tail {
-		margin-left: auto;
-	}
-	.vh-row > .np .np-face {
-		padding-left: 8px;
-	}
-	.vh-row[data-row="clobbered"] > .np {
-		border-color: var(--rust);
-	}
-	.vh-row[data-row="rejected"] > .np {
-		border-color: var(--palette-red);
-		background: color-mix(in srgb, var(--palette-red) 7%, #000);
-	}
-	.vh-row[data-op] > .np .np-fold {
-		display: none;
-	}
-	.vh-row[data-flash] > .np {
-		box-shadow: 0 0 0 4px color-mix(in srgb, var(--rt-yellow) 18%, transparent);
-	}
-	.vh-row .np--detail .np-label {
-		white-space: normal;
-	}
-
 /* Contact and note, as the Map C board draws them. */
 .led > .np {
         --r: 18px;
@@ -1067,16 +1014,6 @@
 	:where([data-pill-context="quality-planted"]) .line:has(.plac:focus) .np-label {
 		display: none;
 	}
-
-.nest:where([data-pill-context="stats-history"]) .np {
-    font-size: 17px;
-}
-.nest:where([data-pill-context="stats-history"]) .np--small {
-    font-size: 15px;
-}
-.nest:where([data-pill-context="stats-history"]) .np--small .coin {
-    height: 14px;
-}
 
 .wheel .np-face {
     padding: 0 8px;
