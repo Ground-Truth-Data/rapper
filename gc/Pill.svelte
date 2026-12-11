@@ -80,6 +80,9 @@
 	--tile-spacing: 0.06em
 }
 
+:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) :where([data-pill-frame]) {
+    --pill-scale: 0.9;
+}
 :where([data-pill-frame])[data-mvc-pill] {
 	--display: flex;
 	--maxw: none;
@@ -967,6 +970,11 @@
 	gap: 8px;
 }
 
+:where([data-pill-frame])[data-pill-type="historyEvent"] .slot-copy.timed { padding-block-start: .7em; }
+.vh > .ng > .np--sunken { --bw: 1.5px; }
+.vh > .ng > .np--sunken .np-tail { margin-left: auto; }
+.vh-row > .np .np-face { padding-left: 8px; }
+
 /* Contact and note, as the Map C board draws them. */
 .led > .np {
         --r: 18px;
@@ -1121,6 +1129,7 @@ import { depthColour, listDepth } from "./depthColour";
 
 export type PillAction = { label: string; href?: string; onclick?: () => void };
 export type PillAppearance = {
+    variant?: "hollow";
     size: string;
     type: string;
     fill: string | null;
@@ -1135,6 +1144,12 @@ export type PillAppearance = {
     go?: PillAction;
 };
 
+type SteelAppearance = {
+    variant: "steel";
+    expandChevron: boolean;
+    drawerChevron: boolean;
+};
+
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
  *  loses a job after mount moves its chips with it. */
@@ -1145,8 +1160,7 @@ export const inPill = (): (() => boolean) => getContext<() => boolean>(STILL) ??
 import type { Snippet } from "svelte";
 
 let {
-    appearance,
-    steelRow,
+    appearance: presentation,
     major = false,
     open,
     ontoggle,
@@ -1170,9 +1184,8 @@ let {
     tickBox,
     ontick,
 }: {
-    appearance?: PillAppearance;
+    appearance?: PillAppearance | SteelAppearance;
     major?: boolean;
-    steelRow?: { expandChevron: boolean; drawerChevron: boolean };
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
     open?: boolean | null;
@@ -1211,6 +1224,8 @@ let {
     ontick?: () => void;
 } = $props();
 
+const appearance = $derived(presentation?.variant === "steel" ? undefined : presentation);
+const steelRow = $derived(presentation?.variant === "steel" ? presentation : undefined);
 const depth = listDepth();
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
