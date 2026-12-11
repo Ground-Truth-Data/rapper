@@ -922,71 +922,6 @@
         min-width: 0;
     }
 
-/* Map C board sizes. A count too long for its half goes to fitCount, which shrinks it and then takes a second line. */
-.ml-feat .np {
-        --r: 18px;
-        min-height: 56px;
-        border-color: var(--rt-yellow);
-        background: none;
-        font-size: 23px;
-        color: var(--rt-yellow);
-    }
-    .ml-feat .np-face {
-        gap: 10px;
-        padding-left: 14px;
-    }
-    .ml-feat .np-tail {
-        padding-right: 21px;
-    }
-    .ml-kind .np {
-        --r: 16px;
-        min-height: 46px;
-        border-color: var(--rust);
-        background: none;
-        font-size: 18px;
-    }
-    .ml-kind .np-face {
-        padding-left: 8px;
-    }
-    .ml-kind .np-lead {
-        gap: 6px;
-    }
-    .ml-kind .np-tail {
-        padding: 0 14px 0 6px;
-    }
-    .ml-kind[data-stacked] .np-content {
-        display: grid;
-        grid-auto-rows: 1fr;
-    }
-    .ml-kind[data-stacked] .np-tail {
-        justify-self: end;
-    }
-
-/* The title card pads and spaces its plaque and map 8px, the board's card; other stacked pills keep theirs. */
-.sv .np--stack .np-face {
-	padding: 8px;
-}
-.sv .np--stack .np-label {
-	gap: 8px;
-}
-
-:where([data-pill-frame])[data-pill-type="historyEvent"] .slot-copy.timed { padding-block-start: .7em; }
-.vh > .ng > .np--sunken { --bw: 1.5px; }
-.vh > .ng > .np--sunken .np-tail { margin-left: auto; }
-.vh-row > .np .np-face { padding-left: 8px; }
-
-/* Contact and note, as the Map C board draws them. */
-.led > .np {
-        --r: 18px;
-        min-height: calc(56px * var(--pill-scale, 1));
-        border-color: var(--rt-yellow);
-        background: none;
-    }
-    .led > .np .np-face {
-        gap: 10px;
-        padding-left: calc(14px * var(--pill-scale, 1));
-    }
-
 /* Typing, the count grows over the species to fill the pill's face, its number kept on the right. */
 /* The board's measures for a line. */
 /* A picked line is short and reads on one line: code, then its name. `.line.line--set` outweighs the open
@@ -1087,10 +1022,6 @@
 /* The rim is the only border drawn, so the two can never sit side by side. */
 [data-mvc-pill]:has(> .rim) { border-color: transparent; }
 
-/* The entry's name is never the part that is cut: the summary gives way. */
-.entry:where([data-entry]) .np-face { flex-shrink: 0; }
-	.entry:where([data-entry]) .np-tail { flex: 0 1 auto; min-width: 0; }
-
 @media (hover: hover) {
 	.np--steel button:is(.np-plac, .bs-slot):enabled:hover {
 		filter: brightness(1.15);
@@ -1106,16 +1037,6 @@
 	filter: none;
 }
 
-.plot-pop .np {
-		min-height: 47px;
-	}
-	.plot-pop .np:has(.pp-pcts) .np-content {
-		padding-block: 5px;
-	}
-	.plot-pop .np-go {
-		width: 26px;
-		height: 26px;
-	}
 }
 </style>
 
