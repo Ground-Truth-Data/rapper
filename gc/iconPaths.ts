@@ -20,6 +20,10 @@ export const ICONS = {
 	// pen = edit / edited; note = a note or description. Never swap them.
 	pen: { mask: penUrl },
 	note: { mask: noteUrl },
+	ghost: {
+		body: `<path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/>`,
+		sw: 2,
+	},
 	cloud: {
 		body: `<path d="M7 18h10.5a3.6 3.6 0 0 0 .5-7.17A5.6 5.6 0 0 0 6.4 9.6 4.2 4.2 0 0 0 7 18z"/>`,
 		sw: 2.4,
