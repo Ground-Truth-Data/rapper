@@ -52,9 +52,10 @@ import type { Snippet } from "svelte";
 import "./Pill.svelte";
 import { depthColour, listDepth, setNestDepth } from "./depthColour";
 
-let { children, header, parentDepth }: {
+let { children, header, summary, parentDepth }: {
     children?: Snippet<[number]>;
     header?: Snippet;
+    summary?: Snippet<[number]>;
     parentDepth?: number;
 } = $props();
 
@@ -75,7 +76,10 @@ let headingBox = $state<DOMRectReadOnly>();
 
 {#if header}
     <div class="branch" style:--nest-heading-height={`${headingBox?.height ?? 0}px`}>
-        <div class="heading" data-nest-title use:watchPinned style:--nested-colour={depthColour(parent)} bind:contentRect={headingBox}>{@render header()}</div>
+        <div class="heading" data-nest-title use:watchPinned style:--nested-colour={depthColour(parent)} bind:contentRect={headingBox}>
+            {@render header()}
+            {#if summary}<div data-nest-summary>{@render summary(parent)}</div>{/if}
+        </div>
         {#if children}{@render body()}{/if}
     </div>
 {:else if children}
@@ -84,7 +88,7 @@ let headingBox = $state<DOMRectReadOnly>();
 
 <style>
 :global(:root) { --nest-row-gap: .45rem; }
-.branch, .ng {
+.branch, .ng, .heading:has(> [data-nest-summary]) {
     min-inline-size: 0;
     display: flex;
     flex-direction: column;
