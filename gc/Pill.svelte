@@ -887,8 +887,10 @@
     justify-content: flex-start;
     border: .075em solid color-mix(in srgb, var(--rt-fg) 30%, transparent);
     border-radius: inherit;
+    color: #fff;
     font-family: var(--rt-font-display);
     font-size: calc(1em * 4 / 3);
+    text-shadow: 0 1px 0 #000, 0 2px 2px #000;
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque-trigger:disabled > .plaque--steel { opacity: 1; }
 
@@ -899,7 +901,6 @@
 }
 .plaque-trigger:disabled > .mvc-steel {
     opacity: 1;
-    filter: brightness(.8);
 }
 
 /* A picker row is one line and short; Contacts' rows keep the pill's own height for their fields. */
