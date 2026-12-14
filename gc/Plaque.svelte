@@ -152,7 +152,6 @@ const {
 		white-space: nowrap;
 	}
 	.plaque-trigger:disabled .plaque {
-		opacity: 0.4;
 		cursor: default;
 	}
 	.plaque-trigger[aria-pressed="true"] .plaque--steel {
