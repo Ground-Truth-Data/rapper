@@ -141,7 +141,8 @@ let headingBox = $state<DOMRectReadOnly>();
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
-.ng:not(:has(> :not([data-nest-tracer]))) { display: none; }
+/* A nest with nothing drawn in it (a folded row leaves an empty wrapper) draws no tracer. */
+.ng:not(:has(> :not([data-nest-tracer]):not(:empty))) { display: none; }
 .ng--top {
     --tick-w: 30px;
     transition: translate 0.25s ease;
