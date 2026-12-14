@@ -1069,7 +1069,6 @@ type SteelAppearance = {
     variant: "steel";
     expandChevron: boolean;
     drawerChevron: boolean;
-    dotted?: boolean;
 };
 
 const STILL = Symbol("pill-still");
