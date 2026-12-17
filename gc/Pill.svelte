@@ -608,9 +608,13 @@
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
 :where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
+[data-pill-frame][data-pill-type="picked"] { --case: none; color: var(--rt-fg); }
+[data-pill-frame][data-pill-type="add"] { border-style: dashed; }
+:where([data-pill-frame])[data-pill-type="search"] { --r: 999px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; flex: 1; min-width: 0; }
 :where([data-pill-frame]).fill--none { background: none; color: var(--c); }
 :where([data-pill-frame]).fill--dark { background: linear-gradient(180deg, #2f2f2f 0%, #1c1c1c 100%); }
 :where([data-pill-frame]).fill--outline { background: none; color: var(--c); }
+:where([data-pill-frame]).fill--placard { background: var(--placard-bg); box-shadow: var(--placard-shadow); border-color: transparent; }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
 :where([data-pill-frame]).fill--solid {
     --fb-hi: color-mix(in srgb, var(--c) 85%, white);
