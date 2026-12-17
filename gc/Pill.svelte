@@ -136,6 +136,8 @@
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
 [data-mvc-bubble] {
 	position: fixed;
+	inset: auto;
+	margin: 0;
 	z-index: 30;
 	transform: translate(-50%, calc(-100% - 10px));
 	display: flex;
