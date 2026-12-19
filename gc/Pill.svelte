@@ -605,6 +605,24 @@
 :where([data-pill-frame]).pill:active { z-index: var(--pill-z-pressed); }
 :where([data-pill-frame]).dotted { border-style: dotted; }
 :where([data-pill-frame]).pill.square { --minw: var(--h); justify-content: center; }
+/* A pill and the element joined under it: one outline, two boxes. */
+[data-pill-joined] { display: flex; flex-direction: column; inline-size: 100%; }
+[data-pill-joined] > [data-pill-frame] { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; }
+[data-pill-foot] {
+	--sums-font: 400 0.95em/1 var(--rt-font-display);
+	--sums-sigma-font: 700 2em/1 var(--rt-font-display);
+	--sums-art: 0.9em;
+	box-sizing: border-box;
+	padding: 0 11px 8px;
+	border: 1.5px solid var(--c);
+	border-block-start: 0;
+	border-end-start-radius: var(--pill-corner-radius);
+	border-end-end-radius: var(--pill-corner-radius);
+	background: #1c1c1c;
+	font-size: 20px;
+}
+:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 18px; }
+[data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
 :where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
@@ -1111,6 +1129,7 @@ let {
     foot,
     topRight,
     bottomRight,
+    below,
     tickBox,
     ontick,
 }: {
@@ -1149,6 +1168,9 @@ let {
     foot?: Snippet;
     topRight?: Snippet;
     bottomRight?: Snippet;
+    /** A second element under the pill, joined so the two read as one. It grows on its own; the pill keeps its own
+     *  height, so its art and chevrons stay centred on the pill. */
+    below?: Snippet;
     /** Export mode: the tick box, in a column of its own at the left, while the pill slides right past the edge. */
     tickBox?: Snippet;
     ontick?: () => void;
@@ -1191,6 +1213,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     {:else}<button type="button" class="half {side}" disabled aria-hidden="true" tabindex="-1"></button>{/if}
 {/snippet}
 
+{#snippet frame()}
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
@@ -1242,3 +1265,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     </div>
     {/if}
 </svelte:element>
+{/snippet}
+{#if below}
+    <div data-pill-joined style:--c={borderColour}>
+        {@render frame()}
+        <div data-pill-foot data-foot-fill={steelRow ? "steel" : appearance?.fill}>{@render below()}</div>
+    </div>
+{:else}{@render frame()}{/if}
