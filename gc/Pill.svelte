@@ -610,8 +610,8 @@
 [data-pill-joined] > [data-pill-frame]:is([data-mvc-pill], .steel-row) { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; }
 [data-pill-foot] {
 	--sums-font: 400 1em/1 var(--rt-font-display);
-	--sums-sigma-font: 700 1.3em/1 var(--rt-font-display);
-	--sums-art: 1.05em;
+	--sums-sigma-font: 400 1em/1 var(--rt-font-display);
+	--sums-art: 1.35em;
 	--sums-rise: 0px;
 	--sums-pad: 2px;
 	box-sizing: border-box;
