@@ -1,6 +1,6 @@
 <style>
 :global {
-[data-pill-frame], [data-nesting] {
+[data-pill-frame], [data-nesting], [data-pill-foot] {
 	/* Chris: pill spacing */
 	--nest-inset: 16px;
 	--pill-title-left: 2.6em;
@@ -607,21 +607,23 @@
 :where([data-pill-frame]).pill.square { --minw: var(--h); justify-content: center; }
 /* A pill and the element joined under it: one outline, two boxes. */
 [data-pill-joined] { display: flex; flex-direction: column; inline-size: 100%; }
-[data-pill-joined] > [data-pill-frame] { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; }
+[data-pill-joined] > [data-pill-frame]:is([data-mvc-pill], .steel-row) { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; }
 [data-pill-foot] {
-	--sums-font: 400 0.95em/1 var(--rt-font-display);
-	--sums-sigma-font: 700 2em/1 var(--rt-font-display);
-	--sums-art: 0.9em;
+	--sums-font: 400 1em/1 var(--rt-font-display);
+	--sums-sigma-font: 700 1.3em/1 var(--rt-font-display);
+	--sums-art: 1.05em;
+	--sums-rise: 0px;
+	--sums-pad: 2px;
 	box-sizing: border-box;
-	padding: 0 11px 8px;
+	padding: 0 11px 2px;
 	border: 1.5px solid var(--c);
 	border-block-start: 0;
 	border-end-start-radius: var(--pill-corner-radius);
 	border-end-end-radius: var(--pill-corner-radius);
 	background: #1c1c1c;
-	font-size: 20px;
+	font-size: 14px;
 }
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 18px; }
+:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 13px; }
 [data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
