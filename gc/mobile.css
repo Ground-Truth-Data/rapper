@@ -185,6 +185,12 @@
 	--rt-btn-neutral-bg: linear-gradient(180deg, #555 0%, #424242 100%);
 	--rt-btn-neutral-bg-hover: linear-gradient(180deg, #5a5a5a 0%, #4a4a4a 100%);
 	--rt-btn-neutral-border: none;
+	--rt-btn-lit-bg: linear-gradient(#7a6a1f, #4a3f10);
+	--rt-btn-lit-border: 1px solid #6a5a18;
+	--rt-ghost-pad: 0.15rem 0.6rem;
+	--rt-dot-badge-pad: 0 3px;
+	--rt-dot-badge-radius: 6px;
+	--rt-dot-badge-bg: color-mix(in srgb, currentColor 18%, transparent);
 	--rt-btn-neutral-text: var(--rt-fg);
 
 	--rt-readout-bg: #262626;

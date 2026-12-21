@@ -26,6 +26,7 @@ const {
 	ariaLabel,
 	caret = false,
 	pressed,
+	look,
 	class: className = "",
 	children,
 	...rest
@@ -40,6 +41,8 @@ const {
 	caret?: boolean;
 	/** The one picked of a set: held down. */
 	pressed?: boolean;
+	/** plain: steel with no white ring, lit gold when pressed. ghost: a thin dark ring round a bare number. */
+	look?: "plain" | "ghost";
 	class?: string;
 	children: Snippet;
 } = $props();
@@ -56,7 +59,7 @@ const {
 	{...rest}
 >
 	<div
-		class="plaque {className} {empty ? 'plaque--empty' : ''} {buzz ? 'plaque--buzz' : ''}"
+		class="plaque {className} {look ? `plaque--${look}` : ''} {empty ? 'plaque--empty' : ''} {buzz ? 'plaque--buzz' : ''}"
 	>
 		{@render children()}
 		{#if caret}
@@ -156,6 +159,29 @@ const {
 	}
 	.plaque-trigger[aria-pressed="true"] .plaque--steel {
 		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+	}
+	/* An icon wider than the padding leaves overflows centred instead of squeezing. */
+	.plaque > :global(svg) {
+		flex: none;
+	}
+	.plaque--plain {
+		border: var(--rt-btn-neutral-border);
+		border-radius: var(--rt-btn-radius);
+	}
+	.plaque-trigger[aria-pressed="true"] .plaque--plain {
+		background: var(--rt-btn-lit-bg);
+		border: var(--rt-btn-lit-border);
+		box-shadow: var(--rt-shadow-btn);
+		color: var(--rt-yellow-bright);
+	}
+	.plaque.plaque--ghost {
+		min-height: 0;
+		gap: 0;
+		padding: var(--rt-ghost-pad);
+		background: transparent;
+		border: 1px solid var(--rt-bg-button);
+		border-radius: var(--rt-radius-pill);
+		box-shadow: none;
 	}
 
 	/* NameTag's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */
