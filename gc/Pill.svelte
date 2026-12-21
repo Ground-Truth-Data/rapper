@@ -774,7 +774,6 @@
     display: flex;
     align-items: center;
 }
-:where([data-pill-frame])[data-mvc-pill]:has(> .text),:where([data-pill-frame]).np:not(.np--steel, .np--sunken) { background: blue !important; }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
 :where([data-pill-frame][data-mvc-pill]) .icon {
