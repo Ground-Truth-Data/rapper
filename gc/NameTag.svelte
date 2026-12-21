@@ -31,8 +31,11 @@ const {
 	dataPlaque,
 	ariaLabel,
 	plain = false,
+	look,
 	children,
 }: {
+	/** Passed to the plaque: plain drops the white ring. */
+	look?: "plain";
 	/** An outline alone, no steel inside: a read-only drawer's title. */
 	plain?: boolean;
 	/** Hung under the name on a dashed line, after the meta line: the sheet's pills. */
@@ -77,7 +80,7 @@ function fit(el: HTMLElement, _label: string) {
 <div class="name-tag">
 	<div class="name-tag-row" class:name-tag-plain={plain}>
 	{#if art}<span class="name-tag-art">{@render art()}</span>{/if}
-	<SteelButton class="plaque--name-tag" {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
+	<SteelButton class="plaque--name-tag" {look} {onclick} {empty} {caret} {dataPlaque} {ariaLabel}>
 		{#if label}
 			<span class="name-tag-label" use:fit={label}>{label}</span>
 		{:else if placeholder}
