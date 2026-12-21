@@ -41,8 +41,8 @@ const {
 	caret?: boolean;
 	/** The one picked of a set: held down. */
 	pressed?: boolean;
-	/** plain: steel with no white ring, lit gold when pressed. ghost: a thin dark ring round a bare number. */
-	look?: "plain" | "ghost";
+	/** plain: steel with no white ring, lit gold when pressed. ghost: a thin dark ring round a bare number. chip: a small tile ringed and tinted in its own colour. */
+	look?: "plain" | "ghost" | "chip";
 	class?: string;
 	children: Snippet;
 } = $props();
@@ -182,6 +182,14 @@ const {
 		border: 1px solid var(--rt-bg-button);
 		border-radius: var(--rt-radius-pill);
 		box-shadow: none;
+	}
+	.plaque.plaque--chip {
+		min-height: 0;
+		padding: 0 var(--chip-pad-x);
+		border: 1px solid currentColor;
+		border-radius: var(--chip-radius);
+		background: var(--rt-chip-tint-bg);
+		box-shadow: var(--rt-chip-shadow);
 	}
 
 	/* NameTag's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */

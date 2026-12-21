@@ -191,6 +191,8 @@
 	--rt-dot-badge-pad: 0 3px;
 	--rt-dot-badge-radius: 6px;
 	--rt-dot-badge-bg: color-mix(in srgb, currentColor 18%, transparent);
+	--rt-chip-tint-bg: linear-gradient(color-mix(in srgb, currentColor 16%, transparent), color-mix(in srgb, currentColor 16%, transparent)), linear-gradient(#1b1c1f, #0e0f11);
+	--rt-chip-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.5);
 	--rt-btn-neutral-text: var(--rt-fg);
 
 	--rt-readout-bg: #262626;
@@ -1758,4 +1760,11 @@ body.map-only .mobile-map-fill .maplibregl-ctrl-bottom-right {
         width: 18px;
         height: 18px;
     }
+}
+
+/* CountBadge's dot look: tinted in the colour of the code it counts. */
+.count-dot {
+	padding: var(--rt-dot-badge-pad);
+	border-radius: var(--rt-dot-badge-radius);
+	background: var(--rt-dot-badge-bg);
 }
