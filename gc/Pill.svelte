@@ -133,6 +133,7 @@
 :where([data-pill-frame])[data-mvc-pill="filtericon"] { --h: 42px; --minw: 42px; --w: auto; --justify: center; --r: 14px; --bw: 1px; --gap: 4px; --pad-t: 2px; --pad-r: 7px; --pad-b: 2px; --pad-l: 7px; }
 :where([data-pill-frame])[data-mvc-pill="info"] { --h: 34px; --justify: space-around; --gap: 12px; --pad-t: 4px; --pad-b: 4px; --fs: 16px; }
 :where([data-pill-frame])[data-mvc-pill="carousel"] { --h: 0px; --gap: 0px; --pad-r: 0px; --pad-l: 0px; }
+:where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
 [data-mvc-bubble] {
