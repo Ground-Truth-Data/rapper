@@ -221,11 +221,14 @@ $effect(() => {
 	}
 	.rt-fmp {
 		--fmp-pad: 5px;
+		--fmp-pad-block: 8px;
+		--fmp-emoji: 28px;
+		--fmp-thumb-r: 4px;
 		--fmp-window-pad: 14px;
 		--fmp-window-bg: #0b0b0b;
 		--fmp-bronze: #b0835c;
 		position: relative;
-		padding: 8px var(--fmp-pad);
+		padding: var(--fmp-pad-block) var(--fmp-pad);
 		flex: none;
 		max-height: var(--fmp-max);
 		pointer-events: auto;
@@ -264,7 +267,7 @@ $effect(() => {
 		height: 36px;
 		width: auto;
 		object-fit: contain;
-		font-size: 28px;
+		font-size: var(--fmp-emoji);
 		line-height: 36px;
 	}
 	.rt-fmp-id {
@@ -294,8 +297,9 @@ $effect(() => {
 	.rt-fmp-body {
 		--nest-surface: var(--fmp-window-bg);
 		--nest-scroll-padding: var(--fmp-window-pad);
+		--wall: calc(2 * var(--fmp-pad));
 		margin-inline: calc(-1 * var(--fmp-pad));
-		padding: var(--fmp-window-pad) calc(2 * var(--fmp-pad));
+		padding: var(--fmp-window-pad) var(--wall);
 		border-block: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);
 		box-shadow:
@@ -322,7 +326,7 @@ $effect(() => {
 	}
 	.rt-fmp::-webkit-scrollbar-thumb {
 		background: var(--rt-border-active);
-		border-radius: 4px;
+		border-radius: var(--fmp-thumb-r);
 	}
 
 	/* The focused description expands and must float over the map, unclipped. */
