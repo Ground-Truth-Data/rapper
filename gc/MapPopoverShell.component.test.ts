@@ -45,6 +45,21 @@ describe("MapPopoverShell", () => {
 		expect(card.classList.contains("rt-fmp--locked")).toBe(false);
 	});
 
+	it("frames a thing: its name and buttons over the window, its title and rows inside it, its palette under it", () => {
+		const slot = (cls: string) => createRawSnippet(() => ({ render: () => `<i class="${cls}"></i>` }));
+		const { container } = render(MapPopoverShell, {
+			bbox, containerWidth: W, containerHeight: H, art: { emoji: "x" }, name: "cache.3", measure: "2.9 ha",
+			made: slot("made"), actions: slot("act"), title: slot("title"), footer: slot("palette"), children,
+		});
+		const [header, body, foot] = [".rt-fmp-hdr", ".rt-fmp-body", ".rt-fmp-foot"].map((s) => container.querySelector(s)!);
+		expect(header!.textContent).toContain("cache.3");
+		expect(header!.textContent).toContain("2.9 ha");
+		expect(header!.querySelector(".made")).not.toBeNull();
+		expect(header!.querySelector(".act")).not.toBeNull();
+		expect([...body!.children].map((el) => el.className)).toEqual(["title", "body"]);
+		expect(foot!.querySelector(".palette")).not.toBeNull();
+	});
+
 	// The idle Learn lesson finds an open sheet by this role; without it, it played over a fresh cache's sheet and closed it.
 	it("an open card is a dialog", () => {
 		const { getByRole } = render(MapPopoverShell, { bbox, containerWidth: W, containerHeight: H, isPoint: true, children });
