@@ -30,9 +30,9 @@ let {
     clobberBy = null,
 }: { who: Identity; editors?: readonly Identity[]; clobberBy?: Identity | null } = $props();
 
-// A nameless author is no one (a file the old map import signed with): no pill, no pen.
+// A nameless author is no one (a file the old map import signed with): no pill, no pen. You are always "you".
 const marks = $derived(
-    onePerPerson((clobberBy ? [clobberBy, ...editors] : editors).filter((e) => e.label)).sort((a, b) => Number(samePerson(b, who)) - Number(samePerson(a, who))),
+    onePerPerson((clobberBy ? [clobberBy, ...editors] : editors).filter((e) => e.self || e.label)).sort((a, b) => Number(samePerson(b, who)) - Number(samePerson(a, who))),
 );
 
 // A cut name reads whole on a tap, in place; the tap is the pill's, not the row's under it.
@@ -48,16 +48,16 @@ function read(e: MouseEvent, label: string) {
 <!-- Dashed = a colour handed out on arrival, still unstyled; filled = chosen
      on purpose. Only you wear a solid gold outline. The editor's half is their
      own pill untouched — only its left corners square off to join. -->
-{#snippet own(p: Identity, label = p.label)}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions --><span
+{#snippet own(p: Identity, label = p.self ? m.gc_you() : p.label)}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions --><span
     class="id-pill"
     class:id-pill--full={full.has(label)}
     onclick={still() ? undefined : (e) => read(e, label)}
     class:id-pill--picked={p.picked && !p.self}
     class:id-pill--self={p.self}
     style:--id-c={p.self ? SELF_GOLD : p.color || null}
-    title={p.label}>{full.has(label) ? label : nameCut(label)}</span
+    title={label}>{full.has(label) ? label : nameCut(label)}</span
 >{/snippet}
-{#if who.label && !marks.some((e) => samePerson(e, who))}{@render own(who)}{/if}
+{#if (who.self || who.label) && !marks.some((e) => samePerson(e, who))}{@render own(who)}{/if}
 {#each marks as e (e.key ?? e.label)}
     {@const hammer = !!clobberBy && samePerson(e, clobberBy)}
     <span class="id-mark" title={hammer ? m.gc_edit_replaced() : m.gc_edited_since_made()}
