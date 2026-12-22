@@ -1,6 +1,6 @@
 <style>
 :global {
-[data-pill-frame], [data-nesting] {
+[data-pill-frame], [data-nesting], [data-pill-foot] {
 	/* Chris: pill spacing */
 	--nest-inset: 16px;
 	--pill-title-left: 2.6em;
@@ -129,13 +129,17 @@
 }
 :where([data-pill-frame])[data-mvc-pill="steel"] { --h: 0px; --gap: 10px; --pad-r: 6px; --fs: 21px; }
 :where([data-pill-frame])[data-mvc-pill="filter"] { --h: 42px; --w: auto; --r: 14px; --bw: 1px; --gap: 4px; --pad-t: 2px; --pad-r: 10px; --pad-b: 2px; --pad-l: 7px; --weight: 700; --fs: 0.85rem; --case: uppercase; --lh: 1.15; }
+:where([data-pill-frame])[data-mvc-pill="option"] { --h: 34px; --w: auto; --r: 12px; --bw: 1px; --gap: 4px; --pad-t: 0px; --pad-r: 7px; --pad-b: 0px; --pad-l: 7px; --weight: 700; --fs: 0.8rem; --lh: 1.15; }
 :where([data-pill-frame])[data-mvc-pill="filtericon"] { --h: 42px; --minw: 42px; --w: auto; --justify: center; --r: 14px; --bw: 1px; --gap: 4px; --pad-t: 2px; --pad-r: 7px; --pad-b: 2px; --pad-l: 7px; }
 :where([data-pill-frame])[data-mvc-pill="info"] { --h: 34px; --justify: space-around; --gap: 12px; --pad-t: 4px; --pad-b: 4px; --fs: 16px; }
 :where([data-pill-frame])[data-mvc-pill="carousel"] { --h: 0px; --gap: 0px; --pad-r: 0px; --pad-l: 0px; }
+:where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
 [data-mvc-bubble] {
 	position: fixed;
+	inset: auto;
+	margin: 0;
 	z-index: 30;
 	transform: translate(-50%, calc(-100% - 10px));
 	display: flex;
@@ -602,11 +606,36 @@
 :where([data-pill-frame]).pill:active { z-index: var(--pill-z-pressed); }
 :where([data-pill-frame]).dotted { border-style: dotted; }
 :where([data-pill-frame]).pill.square { --minw: var(--h); justify-content: center; }
+/* A pill and the element joined under it: one outline, two boxes. */
+[data-pill-joined] { display: flex; flex-direction: column; inline-size: 100%; }
+[data-pill-joined] > [data-pill-frame]:is([data-mvc-pill], .steel-row) { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-width: 0; }
+[data-pill-foot] {
+	--sums-font: 400 1em/1 var(--rt-font-display);
+	--sums-sigma-font: 400 1em/1 var(--rt-font-display);
+	--sums-art: 1.35em;
+	--sums-rise: 0px;
+	--sums-pad: 2px;
+	box-sizing: border-box;
+	padding: 0 11px 2px;
+	border: 1.5px solid var(--c);
+	border-block-start: 0;
+	border-end-start-radius: var(--pill-corner-radius);
+	border-end-end-radius: var(--pill-corner-radius);
+	background: #1c1c1c;
+	font-size: 14px;
+}
+:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 13px; }
+[data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
+:where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
+[data-pill-frame][data-pill-type="picked"] { --case: none; color: var(--rt-fg); }
+[data-pill-frame][data-pill-type="add"] { border-style: dashed; }
+:where([data-pill-frame])[data-pill-type="search"] { --r: 999px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; flex: 1; min-width: 0; }
 :where([data-pill-frame]).fill--none { background: none; color: var(--c); }
 :where([data-pill-frame]).fill--dark { background: linear-gradient(180deg, #2f2f2f 0%, #1c1c1c 100%); }
 :where([data-pill-frame]).fill--outline { background: none; color: var(--c); }
+:where([data-pill-frame]).fill--placard { background: var(--placard-bg); box-shadow: var(--placard-shadow); border-color: transparent; }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
 :where([data-pill-frame]).fill--solid {
     --fb-hi: color-mix(in srgb, var(--c) 85%, white);
@@ -745,7 +774,6 @@
     display: flex;
     align-items: center;
 }
-:where([data-pill-frame])[data-mvc-pill]:has(> .text),:where([data-pill-frame]).np:not(.np--steel, .np--sunken) { background: blue !important; }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
 :where([data-pill-frame][data-mvc-pill]) .icon {
@@ -1103,6 +1131,7 @@ let {
     foot,
     topRight,
     bottomRight,
+    below,
     tickBox,
     ontick,
 }: {
@@ -1141,6 +1170,9 @@ let {
     foot?: Snippet;
     topRight?: Snippet;
     bottomRight?: Snippet;
+    /** A second element under the pill, joined so the two read as one. It grows on its own; the pill keeps its own
+     *  height, so its art and chevrons stay centred on the pill. */
+    below?: Snippet;
     /** Export mode: the tick box, in a column of its own at the left, while the pill slides right past the edge. */
     tickBox?: Snippet;
     ontick?: () => void;
@@ -1183,6 +1215,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     {:else}<button type="button" class="half {side}" disabled aria-hidden="true" tabindex="-1"></button>{/if}
 {/snippet}
 
+{#snippet frame()}
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
@@ -1234,3 +1267,10 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     </div>
     {/if}
 </svelte:element>
+{/snippet}
+{#if below}
+    <div data-pill-joined style:--c={borderColour}>
+        {@render frame()}
+        <div data-pill-foot data-foot-fill={steelRow ? "steel" : appearance?.fill}>{@render below()}</div>
+    </div>
+{:else}{@render frame()}{/if}
