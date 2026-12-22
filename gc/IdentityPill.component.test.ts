@@ -20,6 +20,16 @@ describe("IdentityPill", () => {
 		expect(self.className).not.toMatch(/id-pill--picked/);
 	});
 
+	// Chris, 20 Dec: "you" is you, for good, on every screen. Your username, profile name or someone's alias never shows.
+	it("your own pill reads \"you\" whatever name it carries, as owner and as editor", () => {
+		for (const label of ["Me", "GTUser", "Morgan", ""]) {
+			const c = render(IdentityPill, { who: { ...me, label }, editors: [pete] }).container;
+			expect([...c.querySelectorAll(".id-pill")].map((p) => p.textContent), label).toEqual(["you", "Pete"]);
+			const edited = render(IdentityPill, { who: pete, editors: [{ ...me, label }] }).container;
+			expect(edited.querySelector(".id-mark .id-pill--self")?.textContent, label).toBe("you");
+		}
+	});
+
 	it("draws you gold whatever colour your row holds: a merged contact's colour never reaches the you pill", () => {
 		const self = render(IdentityPill, { who: { ...me, color: "#e68a2e" } }).container.querySelector<HTMLElement>(".id-pill")!;
 		expect(self.style.getPropertyValue("--id-c")).toBe("#e8c53a");
@@ -39,7 +49,7 @@ describe("IdentityPill", () => {
 		expect(c.querySelector(".id-mark-half")).not.toBeNull();
 		expect(c.querySelector(".id-mark-half--hammer")).toBeNull();
 		expect(c.querySelectorAll(".id-pill")).toHaveLength(1);
-		expect(c.querySelector(".id-pill")!.textContent).toBe("Me");
+		expect(c.querySelector(".id-pill")!.textContent).toBe("you");
 	});
 
 	// Names repeat (twins, a shared alias); a list keyed on the name threw each_key_duplicate and blanked the screen.

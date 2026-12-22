@@ -11,9 +11,11 @@ let {
 	cardWidth = CARD_WIDTH,
 	fitContent = false,
 	padding,
-	sleeve = false,
 	scrollLocked = false,
 	art,
+	name,
+	measure,
+	made,
 	actions,
 	title,
 	footer,
@@ -26,14 +28,18 @@ let {
 	cardWidth?: number;
 	fitContent?: boolean;
 	padding?: number;
-	sleeve?: boolean;
 	/** ⚠️ Must stay frozen during edit-spotlight or the focused row slides out from under the scrim. */
 	scrollLocked?: boolean;
 	/** The thing's own art, top left: an image, or an emoji pin's character. */
 	art?: { src: string } | { emoji: string };
+	/** Beside the art: its name, or its size. */
+	name?: string;
+	measure?: string | null;
+	/** Under them: who made it and when. */
+	made?: Snippet;
 	/** Its buttons, top right. */
 	actions?: Snippet;
-	/** Its name, under the art; what scrolls below hangs under it. */
+	/** Its name's button, first in the window; what scrolls below hangs under it. */
 	title?: Snippet;
 	/** Held at the bottom while the rest scrolls. */
 	footer?: Snippet;
@@ -152,20 +158,23 @@ $effect(() => {
 		class="rt-fmp rt-popover-surface"
 		class:rt-fmp--locked={scrollLocked}
 		class:rt-fmp--fit={fitContent}
-		class:rt-fmp--framed={!!title}
-		class:rt-fmp--sleeve={sleeve}
+		class:rt-fmp--framed={!!art}
 		style:padding={padding === undefined ? undefined : `${padding}px`}
 		bind:offsetWidth={contentWidth}
 		bind:this={el}
 		role="dialog"
 	>
-		{#if title}
+		{#if art}
 			<div class="rt-pop-hdr rt-fmp-hdr">
-				{#if art && "src" in art}<img class="rt-fmp-art" src={art.src} alt="" />{:else if art}<span class="rt-fmp-art">{art.emoji}</span>{/if}
+				{#if "src" in art}<img class="rt-fmp-art" src={art.src} alt="" />{:else}<span class="rt-fmp-art">{art.emoji}</span>{/if}
+				<div class="rt-fmp-id">
+					{#if name}<span class="rt-fmp-name">{name}</span>{/if}
+					{#if measure}<span class="rt-fmp-measure">{measure}</span>{/if}
+					{@render made?.()}
+				</div>
 				<span class="rt-fmp-acts">{@render actions?.()}</span>
 			</div>
-			{@render title()}
-			<div class="rt-fmp-body">{@render children()}</div>
+			<div class="rt-fmp-body">{@render title?.()}{@render children()}</div>
 			{#if footer}<div class="rt-fmp-foot">{@render footer()}</div>{/if}
 		{:else}
 			{@render children()}
@@ -211,7 +220,15 @@ $effect(() => {
 		zoom: var(--popover-scale);
 	}
 	.rt-fmp {
+		--fmp-pad: 5px;
+		--fmp-pad-block: 8px;
+		--fmp-emoji: 28px;
+		--fmp-thumb-r: 4px;
+		--fmp-window-pad: 14px;
+		--fmp-window-bg: #0b0b0b;
+		--fmp-bronze: #b0835c;
 		position: relative;
+		padding: var(--fmp-pad-block) var(--fmp-pad);
 		flex: none;
 		max-height: var(--fmp-max);
 		pointer-events: auto;
@@ -221,7 +238,6 @@ $effect(() => {
 		overflow-x: hidden;
 		-webkit-overflow-scrolling: touch;
 	}
-	.rt-fmp:not(.rt-fmp--sleeve) { padding: 8px 5px; }
 	.rt-fmp--fit {
 		align-self: flex-start;
 		box-sizing: border-box;
@@ -251,15 +267,44 @@ $effect(() => {
 		height: 36px;
 		width: auto;
 		object-fit: contain;
-		font-size: 28px;
+		font-size: var(--fmp-emoji);
 		line-height: 36px;
+	}
+	.rt-fmp-id {
+		flex: 1 1 auto;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.rt-fmp-name {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--rt-yellow);
+		font: 26px var(--rt-font-display);
+	}
+	.rt-fmp-measure {
+		color: var(--rt-fg);
+		font: 700 0.95rem var(--rt-font-mono);
 	}
 	.rt-fmp-acts {
 		display: flex;
 		gap: var(--rt-space-2);
 		margin-left: auto;
 	}
+	/* The window: thin bronze lines top and bottom, sunk in its shadow. It runs to the frame and pads what it holds. */
 	.rt-fmp-body {
+		--nest-surface: var(--fmp-window-bg);
+		--nest-scroll-padding: var(--fmp-window-pad);
+		--wall: calc(2 * var(--fmp-pad));
+		margin-inline: calc(-1 * var(--fmp-pad));
+		padding: var(--fmp-window-pad) var(--wall);
+		border-block: 1.5px solid var(--fmp-bronze);
+		background: var(--fmp-window-bg);
+		box-shadow:
+			inset 0 10px 14px -8px rgba(0, 0, 0, 0.9),
+			inset 0 -10px 14px -8px rgba(0, 0, 0, 0.9);
 		flex: 1 1 auto;
 		min-height: 0;
 		display: flex;
@@ -281,7 +326,7 @@ $effect(() => {
 	}
 	.rt-fmp::-webkit-scrollbar-thumb {
 		background: var(--rt-border-active);
-		border-radius: 4px;
+		border-radius: var(--fmp-thumb-r);
 	}
 
 	/* The focused description expands and must float over the map, unclipped. */
