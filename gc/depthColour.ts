@@ -8,3 +8,5 @@ const DEPTH = Symbol("nest-depth");
 /** 0 outside any nest, 1 in the list, one more inside each nest under it. */
 export const listDepth = () => getContext<number>(DEPTH) ?? 0;
 export const setNestDepth = (d: number) => setContext(DEPTH, d);
+/** A pill's depth: its nest's, and 1 outside any nest. */
+export const pillDepth = () => Math.max(1, listDepth());
