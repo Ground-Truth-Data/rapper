@@ -80,7 +80,7 @@
 	--tile-spacing: 0.06em
 }
 
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) :where([data-pill-frame]) {
+:is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
 }
 :where([data-pill-frame])[data-mvc-pill] {
@@ -136,33 +136,6 @@
 :where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
-[data-mvc-bubble] {
-	position: fixed;
-	inset: auto;
-	margin: 0;
-	z-index: 30;
-	transform: translate(-50%, calc(-100% - 10px));
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 12px;
-	border: 1.5px solid var(--c);
-	border-radius: var(--rt-r);
-	background: var(--rt-bg);
-	color: var(--c);
-	font: 700 0.9rem var(--rt-font-display);
-	text-transform: uppercase;
-	white-space: nowrap;
-	pointer-events: none;
-}
-[data-mvc-bubble]::after {
-	content: "";
-	position: absolute;
-	inset: 100% auto auto 50%;
-	translate: -50% -1px;
-	border: 7px solid transparent;
-	border-top-color: var(--c);
-}
 :where([data-pill-frame])[data-mvc-pill] .badge {
 	position: absolute;
 	inset: -4px auto auto -4px;
@@ -624,7 +597,7 @@
 	background: #1c1c1c;
 	font-size: 14px;
 }
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 13px; }
+:is(.inbox, .rt-fmp) [data-pill-foot] { font-size: 13px; }
 [data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
@@ -715,6 +688,7 @@
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
 :where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
+:where([data-pill-frame]) .attribution + .second-slot { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy { flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); white-space: normal; overflow-wrap: anywhere; }
 :where([data-pill-frame][data-mvc-pill]) .slot-corner {
     --pill-corner-size: 1em;
