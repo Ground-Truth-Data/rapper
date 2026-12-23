@@ -715,6 +715,7 @@
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
 :where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
+:where([data-pill-frame]) .attribution + .second-slot { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy { flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); white-space: normal; overflow-wrap: anywhere; }
 :where([data-pill-frame][data-mvc-pill]) .slot-corner {
     --pill-corner-size: 1em;
