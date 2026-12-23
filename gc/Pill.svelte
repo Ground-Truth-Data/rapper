@@ -136,33 +136,6 @@
 :where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
-[data-mvc-bubble] {
-	position: fixed;
-	inset: auto;
-	margin: 0;
-	z-index: 30;
-	transform: translate(-50%, calc(-100% - 10px));
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 12px;
-	border: 1.5px solid var(--c);
-	border-radius: var(--rt-r);
-	background: var(--rt-bg);
-	color: var(--c);
-	font: 700 0.9rem var(--rt-font-display);
-	text-transform: uppercase;
-	white-space: nowrap;
-	pointer-events: none;
-}
-[data-mvc-bubble]::after {
-	content: "";
-	position: absolute;
-	inset: 100% auto auto 50%;
-	translate: -50% -1px;
-	border: 7px solid transparent;
-	border-top-color: var(--c);
-}
 :where([data-pill-frame])[data-mvc-pill] .badge {
 	position: absolute;
 	inset: -4px auto auto -4px;

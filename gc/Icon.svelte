@@ -28,6 +28,7 @@ const def = $derived(ICONS[name]);
 
 {#if "mask" in def}
 <span
+    data-icon={name}
     class={cls}
     style="display:inline-block;flex:none;width:{size}px;height:{size}px;background:currentColor;mask:url({def.mask}) center/contain no-repeat;-webkit-mask:url({def.mask}) center/contain no-repeat;{style}"
     role={ariaLabel ? "img" : undefined}
@@ -37,6 +38,7 @@ const def = $derived(ICONS[name]);
 {:else}
 <svg
     xmlns="http://www.w3.org/2000/svg"
+    data-icon={name}
     width={size}
     height={size}
     viewBox="0 0 24 24"
