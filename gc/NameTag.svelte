@@ -42,7 +42,7 @@ const {
 	name?: string;
 	/** Stands in for an absent label — a dash, so the slot asks to be filled. */
 	placeholder?: string;
-	/** Sits after the owner: the survey's shovel and planters. */
+	/** Sits after the owner: the survey's planters. */
 	chip?: Snippet;
 	/** Shared by link, as the inbox row shows it: right of the owner. */
 	shared?: { n: number } | { via: string } | null;
