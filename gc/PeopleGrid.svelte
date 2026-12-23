@@ -4,8 +4,8 @@
      A host sizes it with `--people-icon` and `--people-word` on a wrapper. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import contactGold from "./assets/contact_gold.webp";
-import shovelGold from "./assets/shovel_gold.webp";
+import planterGold from "./assets/contact_gold.webp";
+import hardHatGold from "./assets/hard_hat_gold.webp";
 import IdentityPill, { type Identity } from "./IdentityPill.svelte";
 
 let {
@@ -25,8 +25,8 @@ let {
 
 const distinct = (all: Identity[]) => [...new Map(all.map((w) => [w.key ?? w.label, w])).values()];
 const roles = $derived([
-    { role: "surveyor", art: contactGold, word: words.surveyor, all: distinct(surveyors) },
-    { role: "planter", art: shovelGold, word: words.planter, all: distinct(planters) },
+    { role: "surveyor", art: hardHatGold, word: words.surveyor, all: distinct(surveyors) },
+    { role: "planter", art: planterGold, word: words.planter, all: distinct(planters) },
 ]);
 </script>
 

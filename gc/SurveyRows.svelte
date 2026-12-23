@@ -36,7 +36,7 @@ function chips(faults: string[]) {
 
 <script lang="ts">
 import type { Snippet } from "svelte";
-import contactGold from "./assets/contact_gold.webp";
+import hardHatGold from "./assets/hard_hat_gold.webp";
 import { fitTitle } from "./fitLine";
 import treeWhite from "./assets/tree_white.webp";
 import IdentityPill, { onePerPerson } from "./IdentityPill.svelte";
@@ -85,7 +85,7 @@ const species = $derived(row.kind === "plot" ? (row.species ?? []) : []);
             {/snippet}
             <span class="nest-line" data-name title={row.name}>{row.name}</span>
             <span class="l2">
-                <span class="who" data-role="surveyor"><img src={contactGold} alt="" />{#each onePerPerson(row.surveyors) as w (w.key ?? w.label)}<IdentityPill who={w} />{/each}</span>
+                <span class="who" data-role="surveyor"><img src={hardHatGold} alt="" />{#each onePerPerson(row.surveyors) as w (w.key ?? w.label)}<IdentityPill who={w} />{/each}</span>
                 <PctChips density={row.density} quality={row.quality} {words} />
             </span>
             {#snippet corner()}{#if when}<span class="ago" data-when>{when}</span>{/if}{/snippet}
