@@ -80,7 +80,7 @@
 	--tile-spacing: 0.06em
 }
 
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) :where([data-pill-frame]) {
+:is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
 }
 :where([data-pill-frame])[data-mvc-pill] {
@@ -624,7 +624,7 @@
 	background: #1c1c1c;
 	font-size: 14px;
 }
-:is(.inbox, .rt-side:has(.inbox-head), .rt-fmp) [data-pill-foot] { font-size: 13px; }
+:is(.inbox, .rt-fmp) [data-pill-foot] { font-size: 13px; }
 [data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
