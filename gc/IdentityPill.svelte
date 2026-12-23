@@ -1,7 +1,9 @@
 <script lang="ts" module>
+import type { PersonName } from "./personName";
+
 /** A person as every surface draws them. `picked`: the book owner chose this
  *  colour (filled); otherwise it was handed out on arrival (dashed outline). */
-export type Identity = { label: string; color: string; self: boolean; picked: boolean; key?: string };
+export type Identity = { label: PersonName; color: string; self: boolean; picked: boolean; key?: string };
 
 /** You are always this gold, whatever your row holds. */
 export const SELF_GOLD = "#e8c53a";

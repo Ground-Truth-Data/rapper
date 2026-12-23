@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { personName } from "./personName";
 	import { untrack } from 'svelte';
 	import type { Model, PanelModel, Question } from 'survey-core';
 	import { type Definition, type El, FIX, type Fix, type Trigger } from './form';
@@ -211,7 +212,7 @@
 				<div class="people" data-people>
 					{#each people.filter((p) => !q || p.name.toLowerCase().includes(q)) as p (p.key)}
 						<button type="button" class="person" class:on={p.key === v.value} aria-pressed={p.key === v.value} onclick={() => set(v.q, p.key === v.value ? '' : p.key)} data-person={p.key}
-							><IdentityPill who={{ label: p.name, color: p.color, self: false, picked: p.picked }} /></button
+							><IdentityPill who={{ label: personName(p.name), color: p.color, self: false, picked: p.picked }} /></button
 						>
 					{/each}
 				</div>
