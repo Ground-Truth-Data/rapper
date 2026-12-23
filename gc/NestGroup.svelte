@@ -1,11 +1,18 @@
 <script module lang="ts">
 const headingWatches = new WeakMap<Element, { headings: Set<HTMLElement>; update(): void }>();
-const isPinned = (head: HTMLElement) =>
-    head.getBoundingClientRect().top > head.parentElement!.getBoundingClientRect().top + 0.5;
-/** Its top has gone under the frozen heading of the nest it sits in. */
-function isUnder(head: HTMLElement) {
-    const above = head.parentElement!.parentElement!.closest("[data-nest-branch]")?.firstElementChild;
-    return above != null && head.getBoundingClientRect().top < above.getBoundingClientRect().bottom - 0.5;
+
+/** Freeze, hide: a pill goes once all it holds is under the pill above; a plain row once its top slides under its own
+ *  frozen pill. A row taller than two pills stays and is cut straight, or it would leave a hole. */
+function mark(head: HTMLElement) {
+    const branch = head.parentElement!;
+    const own = head.getBoundingClientRect();
+    head.toggleAttribute("data-nest-pinned", own.top > branch.getBoundingClientRect().top + 0.5);
+    const above = branch.parentElement!.closest("[data-nest-branch]")?.firstElementChild;
+    head.toggleAttribute("data-nest-under", above != null && branch.getBoundingClientRect().bottom < above.getBoundingClientRect().bottom + 0.5);
+    for (const row of branch.querySelectorAll<HTMLElement>(":scope > .ng > :not([data-nest-tracer], [data-nest-branch], [data-nesting])")) {
+        const { top, height } = row.getBoundingClientRect();
+        row.toggleAttribute("data-nest-under", height <= 2 * own.height && top < own.bottom - 0.5);
+    }
 }
 
 function watchPinned(heading: HTMLElement) {
@@ -31,12 +38,14 @@ function monitorPinned(heading: HTMLElement) {
     let watch = headingWatches.get(viewport);
     if (!watch) {
         const headings = new Set<HTMLElement>();
+        // One pass a frame, however many scroll events land in it.
+        let frame = 0;
         const update = () => {
-            const read = Array.from(headings, (head) => ({ head, pinned: isPinned(head), under: isUnder(head) }));
-            for (const { head, pinned, under } of read) {
-                head.toggleAttribute("data-nest-pinned", pinned);
-                head.toggleAttribute("data-nest-under", under);
-            }
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                headings.forEach(mark);
+            });
         };
         watch = { headings, update };
         headingWatches.set(viewport, watch);
@@ -44,7 +53,7 @@ function monitorPinned(heading: HTMLElement) {
     }
     const { headings, update } = watch;
     headings.add(heading);
-    heading.toggleAttribute("data-nest-pinned", isPinned(heading));
+    mark(heading);
     return () => {
         headings.delete(heading);
         if (headings.size) return;
@@ -129,19 +138,6 @@ let headingBox = $state<DOMRectReadOnly>();
 .branch > .ng { isolation: isolate; }
 .after { min-inline-size: 0; }
 .after:empty { display: none; }
-/* The nest's line runs on through what follows it. */
-.nest:has(+ .after:not(:empty)) > [data-nest-tracer] {
-    inset-block-end: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
-}
-.nest + .after { --nest-line-on: 1.5px dashed var(--c); }
-.branch:has(> .after) > .heading::after {
-    content: "";
-    position: absolute;
-    inset-block: 0 calc(-1 * var(--nest-gap, var(--nest-row-gap)));
-    inset-inline-start: calc(var(--nest-inset) / 2);
-    border-inline-start: var(--nest-line-on, 0);
-    pointer-events: none;
-}
 .branch > .nest > [data-nest-tracer] {
     inset-block-start: calc(-1 * var(--nest-gap, var(--nest-row-gap)));
 }
@@ -168,8 +164,8 @@ let headingBox = $state<DOMRectReadOnly>();
     clip-path: inset(0 -100vmax);
 }
 /* A row is whole or gone, never a slice of text under a frozen one. */
-.heading { transition: opacity 0.12s; }
-.heading:global([data-nest-under]) { opacity: 0; pointer-events: none; }
+.heading, .ng > :global(*) { transition: opacity 0.12s; }
+.heading:global([data-nest-under]), .ng > :global([data-nest-under]) { opacity: 0; pointer-events: none; }
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
