@@ -141,13 +141,11 @@ holdChips();
 		font-family: var(--rt-font-display), sans-serif;
 	}
 
-	/* SteelButton (LAWS 4–6): its white border hugs the steel. */
 	.plaque--steel {
 		height: auto;
 		min-height: 40px;
 		gap: 8px;
 		padding: 0 14px;
-		border: 1.5px solid var(--rt-fg);
 		border-radius: var(--rt-r);
 		color: var(--rt-fg);
 		font: 18px var(--rt-font-display), sans-serif;
