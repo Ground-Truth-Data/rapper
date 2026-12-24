@@ -300,6 +300,7 @@ $effect(() => {
 		--wall: calc(2 * var(--fmp-pad));
 		margin-inline: calc(-1 * var(--fmp-pad));
 		padding: var(--fmp-window-pad) var(--wall);
+		scroll-padding-block-start: var(--fmp-window-pad);
 		border-block: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);
 		box-shadow:
