@@ -1,23 +1,8 @@
 <script module lang="ts">
 const headingWatches = new WeakMap<Element, { headings: Set<HTMLElement>; update(): void }>();
 
-/** Freeze, hide: a pill goes once all it holds is under the pill above; a plain row once its top slides under its own
- *  frozen pill. A row taller than two pills stays and is cut straight, or it would leave a hole. */
-function mark(head: HTMLElement) {
-    const branch = head.parentElement!;
-    const own = head.getBoundingClientRect();
-    head.toggleAttribute("data-nest-pinned", own.top > branch.getBoundingClientRect().top + 0.5);
-    const above = branch.parentElement!.closest("[data-nest-branch]")?.firstElementChild;
-    head.toggleAttribute("data-nest-under", above != null && branch.getBoundingClientRect().bottom < above.getBoundingClientRect().bottom + 0.5);
-    for (const row of [...branch.querySelectorAll(":scope > .ng > *")].flatMap(drawn)) {
-        const { top, height } = row.getBoundingClientRect();
-        row.toggleAttribute("data-nest-under", height <= 2 * own.height && top < own.bottom - 0.5);
-    }
-}
-
-/** The boxes a row draws: a display: contents wrapper has none, so what it holds is measured instead. */
-const drawn = (row: Element): Element[] => row.matches("[data-nest-tracer], [data-nest-branch], [data-nesting]") ? []
-    : row.getClientRects().length ? [row] : [...row.children].flatMap(drawn);
+const mark = (head: HTMLElement) =>
+    head.toggleAttribute("data-nest-pinned", head.getBoundingClientRect().top > head.parentElement!.getBoundingClientRect().top + 0.5);
 
 function watchPinned(heading: HTMLElement) {
     let disconnect: (() => void) | undefined;
@@ -167,9 +152,6 @@ let headingBox = $state<DOMRectReadOnly>();
     box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
     clip-path: inset(0 -100vmax);
 }
-/* A row is whole or gone, never a slice of text under a frozen one. */
-.heading, .ng :global([data-nest-under]) { transition: opacity 0.12s; }
-.heading:global([data-nest-under]), .ng :global([data-nest-under]) { opacity: 0; pointer-events: none; }
 .heading:has(:global(.rt-shared--own)) + .nest {
     --nest-tracer: var(--palette-sky);
 }
