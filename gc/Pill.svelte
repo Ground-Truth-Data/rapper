@@ -890,6 +890,9 @@
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque-trigger { border-radius: inherit; }
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque--steel {
     justify-content: flex-start;
+    /* Several names stay inside the button: they wrap, each no wider than it. */
+    flex-wrap: wrap;
+    min-inline-size: 0;
     border: .075em solid color-mix(in srgb, var(--rt-fg) 30%, transparent);
     border-radius: inherit;
     color: #fff;
@@ -898,6 +901,7 @@
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque-trigger:disabled > .plaque--steel { opacity: 1; }
+:where([data-pill-frame][data-variant="steel"]) .steel-value .plaque--steel > * { max-inline-size: 100%; }
 
 .plaque-trigger > .mvc-steel {
     --tree-count-width: 100%;
@@ -1081,6 +1085,8 @@ const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
  *  loses a job after mount moves its chips with it. */
 export const inPill = (): (() => boolean) => getContext<() => boolean>(STILL) ?? (() => false);
+/** A button holds its chips still: a tap anywhere on it is the button's. */
+export const holdChips = () => setContext(STILL, () => true);
 </script>
 
 <script lang="ts">

@@ -16,6 +16,7 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
 import type { HTMLButtonAttributes } from "svelte/elements";
+import { holdChips } from "./Pill.svelte";
 
 const {
 	onclick,
@@ -43,6 +44,7 @@ const {
 	class?: string;
 	children: Snippet;
 } = $props();
+holdChips();
 </script>
 
 <button
