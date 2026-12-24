@@ -893,7 +893,6 @@
     /* Several names stay inside the button: they wrap, each no wider than it. */
     flex-wrap: wrap;
     min-inline-size: 0;
-    border: .075em solid color-mix(in srgb, var(--rt-fg) 30%, transparent);
     border-radius: inherit;
     color: #fff;
     font-family: var(--rt-font-display);
