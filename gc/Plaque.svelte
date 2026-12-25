@@ -7,15 +7,12 @@
   Content goes in the default slot. Pass `class` to add a variant modifier
   (e.g. "plaque--header-price"). Variants: empty (dimmed), buzz (refusal).
 
-  NOTE: the Get Cache ROW plaques (boxTag/price/size in BagRowList) are
-  NOT migrated here — they're entangled with the GSAP insist/tour system
-  (data-plaque targeting, per-variant layout) and keep their own local text
-  styling. The shared text rules below are deliberately scoped to
-  header-price / input classes so they never leak onto the row plaques.
+  The box rows (BoxEditor) draw this too and set their own text sizes, so the
+  text rules below stay scoped to header-price and input classes.
 -->
 <script lang="ts">
 import type { Snippet } from "svelte";
-import type { HTMLButtonAttributes } from "svelte/elements";
+import type { ClassValue, HTMLButtonAttributes } from "svelte/elements";
 import { holdChips } from "./Pill.svelte";
 
 const {
@@ -27,7 +24,7 @@ const {
 	ariaLabel,
 	caret = false,
 	pressed,
-	class: className = "",
+	class: className,
 	children,
 	...rest
 }: Omit<HTMLButtonAttributes, "class" | "onclick" | "children"> & {
@@ -41,7 +38,7 @@ const {
 	caret?: boolean;
 	/** The one picked of a set: held down. */
 	pressed?: boolean;
-	class?: string;
+	class?: ClassValue;
 	children: Snippet;
 } = $props();
 holdChips();
@@ -57,9 +54,7 @@ holdChips();
 	{onclick}
 	{...rest}
 >
-	<div
-		class="plaque {className} {empty ? 'plaque--empty' : ''} {buzz ? 'plaque--buzz' : ''}"
-	>
+	<div class={["plaque", className, { "plaque--empty": empty, "plaque--buzz": buzz }]}>
 		{@render children()}
 		{#if caret}
 			<svg class="plaque-caret" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
