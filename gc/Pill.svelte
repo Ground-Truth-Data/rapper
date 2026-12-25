@@ -741,7 +741,9 @@
 }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 5 / 3); }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 5 / 3 * .85); }
-:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed { padding-inline-end: 3ch; }
+:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed:last-child { padding-inline-end: 3ch; }
+/* The time has the corner to itself: what trails the name stands clear of it. */
+:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .end { margin-inline-end: 2.6em; }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
     --filter-art: var(--pill-icon-size);
     position: absolute;
