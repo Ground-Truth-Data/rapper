@@ -359,6 +359,9 @@
 	}
 	.entry { display: flex; flex-direction: column; gap: 0.75rem; }
 	.summary { flex: 1 1 0; min-width: 0; text-align: right; color: var(--rt-fg-muted); font: 500 0.875rem var(--rt-font-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	/* The name keeps its width; the summary takes what is left. */
+	.entry :global(.np-face) { flex: none; }
+	.entry :global(.np-tail) { flex: 1 1 0; min-width: 0; }
 	.gem { flex: none; margin-left: auto; width: 1.125rem; height: 1.125rem; color: #ede7da; }
 	.inside { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0.875rem 0.875rem; }
 	.remove { align-self: flex-end; min-height: 2.75rem; padding: 0 0.75rem; color: var(--rt-fg-muted); }
