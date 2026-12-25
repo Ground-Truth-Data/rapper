@@ -2,7 +2,7 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"gc_people_or_orgs": "Personnes ou organisations",
 	"gc_people": "Personnes",
-	"gc_orgs": "Organisations",
+	"gc_orgs": "Orgs",
 	"gc_shared_count": "partagé · {n}",
 	"gc_shared_via": "Partagé avec {name}",
 	"gc_species": "Espèces",
