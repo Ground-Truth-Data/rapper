@@ -692,9 +692,6 @@
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
 :where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
 :where([data-pill-frame]) .attribution + .second-slot { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* A second line that can't be shortened keeps its width; the name before it shortens instead. */
-:where([data-pill-frame]) .attribution + .second-slot:has(> [data-keep-width]) { flex: 1 0 auto; }
-:where([data-pill-frame][data-mvc-pill]) .attribution:has(+ .second-slot > [data-keep-width]) { flex: 0 1 auto; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy { flex: 1; min-inline-size: 0; display: grid; row-gap: var(--pill-second-row-gap); white-space: normal; overflow-wrap: anywhere; }
 :where([data-pill-frame][data-mvc-pill]) .slot-corner {
     --pill-corner-size: 1em;
