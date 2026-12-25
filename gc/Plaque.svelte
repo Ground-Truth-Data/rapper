@@ -158,7 +158,7 @@ holdChips();
 		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
 	}
 
-	/* NameTag's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */
+	/* A name's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */
 	.plaque--name-tag {
 		height: auto;
 		min-height: 50px;
