@@ -253,8 +253,8 @@
     min-width: var(--rt-count-w);
     padding-inline: calc(12px * var(--pill-scale, 1));
 }
-/* Every board's steel draws its tree at 0.78em, smaller than a list row's; TreeCount's hero keeps its own fixed tree. */
-:where([data-pill-frame]).np .np-plac .tg:not(.hero > .tg) {
+/* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
+:where([data-pill-frame]).np .np-plac .tg {
     width: 0.55em;
     height: 0.78em;
 }
@@ -756,6 +756,8 @@
     display: flex;
     align-items: center;
 }
+/* Line art is a mask in the text colour: in a pill it wears the pill's own. */
+:where([data-pill-frame]:not(.fill--solid)) :is(.slot-art, .artwork) { color: var(--c); }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
 :where([data-pill-frame][data-mvc-pill]) .icon {
@@ -908,8 +910,6 @@
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque--steel > * { max-inline-size: 100%; }
 
 .plaque-trigger > .mvc-steel {
-    --tree-count-width: 100%;
-    --tree-count-digit-flex: 1 1 0;
     background: var(--rt-btn-neutral-bg) !important;
 }
 .plaque-trigger:disabled > .mvc-steel {
