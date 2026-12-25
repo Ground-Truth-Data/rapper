@@ -11,8 +11,9 @@ export function plotArea(radius: PlotRadius): number {
 	return Math.PI * radius * radius;
 }
 
+/** Plots of this size in a hectare: the guide's whole 200, not 199.94. */
 export function plotMultiplier(radius: PlotRadius): number {
-	return 10000 / plotArea(radius);
+	return Math.round(10000 / plotArea(radius));
 }
 
 export function maxSpots(density: number, radius: PlotRadius): number {
