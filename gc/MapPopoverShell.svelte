@@ -289,6 +289,7 @@ $effect(() => {
 		font: 700 0.95rem var(--rt-font-mono);
 	}
 	.rt-fmp-acts {
+		flex: none;
 		display: flex;
 		gap: var(--rt-space-2);
 		margin-left: auto;
