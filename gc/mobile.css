@@ -4,6 +4,7 @@
 
 :root {
 	/* Depth colours, read only through depthColour.ts: a pill's border, chevron and the dashed line under it. */
+	--row-track: #666;
 	--depth-1: #ffffff;
 	--depth-2: #ffd700;
 	--depth-3: #e99366;
