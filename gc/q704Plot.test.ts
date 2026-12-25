@@ -6,7 +6,7 @@ import { DEFAULT_DENSITY, PLOT_RADIUS, derivePlot, maxSpots, plotArea, plotMulti
 describe("plot arithmetic", () => {
 	it("a 3.99 m plot is about 50 m², a ×200 multiplier, 9 spots at 1800 sph", () => {
 		expect(plotArea(PLOT_RADIUS)).toBeCloseTo(50.01, 1);
-		expect(plotMultiplier(PLOT_RADIUS)).toBeCloseTo(199.95, 1);
+		expect(plotMultiplier(PLOT_RADIUS)).toBe(200);
 		expect(maxSpots(DEFAULT_DENSITY, PLOT_RADIUS)).toBe(9);
 	});
 

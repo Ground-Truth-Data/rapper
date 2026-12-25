@@ -11,8 +11,9 @@ export function plotArea(radius: PlotRadius): number {
 	return Math.PI * radius * radius;
 }
 
+/** Plots of this size in a hectare: the guide's whole 200, not 199.94. */
 export function plotMultiplier(radius: PlotRadius): number {
-	return 10000 / plotArea(radius);
+	return Math.round(10000 / plotArea(radius));
 }
 
 export function maxSpots(density: number, radius: PlotRadius): number {
@@ -49,4 +50,16 @@ export function derivePlot(row: PlotInputs, M: number): PlotDerived {
 		spots <= cap &&
 		satisfactory + unsat + excess === planted;
 	return { spots, excess, unsat, satisfactory, valid };
+}
+
+/** The share of full pay a quality % earns, before the charge for excess (BC FS 767, page 36). */
+export function payPct(pq: number): number {
+	const [earned, docked] = payTerms(pq);
+	return Math.max(0, Math.min(100, earned - docked));
+}
+
+/** Pay is the first less the second, held between 0 and 100. */
+export function payTerms(pq: number): [earned: number, docked: number] {
+	const earned = pq * 1.08;
+	return [earned, (100 - earned) ** 2 / 8];
 }

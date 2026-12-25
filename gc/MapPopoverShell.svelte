@@ -1,5 +1,6 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
+import type { Attachment } from "svelte/attachments";
 import { CARD_WIDTH, leaderLine, placePopover } from "./mapPopoverGeom";
 import { readFloorY, readTopBarH } from "./mapKeepOut";
 
@@ -11,6 +12,7 @@ let {
 	cardWidth = CARD_WIDTH,
 	fitContent = false,
 	fill = false,
+	attach,
 	padding,
 	scrollLocked = false,
 	art,
@@ -30,6 +32,8 @@ let {
 	fitContent?: boolean;
 	/** Takes all the room from its anchor to the floor. */
 	fill?: boolean;
+	/** The host hears the card's own events here. */
+	attach?: Attachment<HTMLElement>;
 	padding?: number;
 	/** ⚠️ Must stay frozen during edit-spotlight or the focused row slides out from under the scrim. */
 	scrollLocked?: boolean;
@@ -166,6 +170,7 @@ $effect(() => {
 		style:padding={padding === undefined ? undefined : `${padding}px`}
 		bind:offsetWidth={contentWidth}
 		bind:this={el}
+		{@attach attach}
 		role="dialog"
 	>
 		{#if art}
