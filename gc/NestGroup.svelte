@@ -50,13 +50,15 @@ import type { Snippet } from "svelte";
 import "./Pill.svelte";
 import { depthColour, listDepth, setNestDepth } from "./depthColour";
 
-let { children, header, summary, after, parentDepth }: {
+let { children, header, summary, after, parentDepth, flush = false }: {
     children?: Snippet<[number]>;
     header?: Snippet;
     summary?: Snippet<[number]>;
     /** What follows the nest at the header's own depth, still under its frozen header: a history. */
     after?: Snippet;
     parentDepth?: number;
+    /** Rows whose title is the box around them, a map popover: its level, with no line or inset. */
+    flush?: boolean;
 } = $props();
 
 // svelte-ignore state_referenced_locally
@@ -67,9 +69,9 @@ let headingBox = $state<DOMRectReadOnly>();
 </script>
 
 {#snippet body()}
-    <div class="ng" class:nest={parent > 0} class:ng--top={parent === 0} data-nesting data-nest-depth={depth}
+    <div class="ng" class:nest={parent > 0 && !flush} class:ng--top={parent === 0} data-nesting data-nest-depth={depth}
         style:--c={depthColour(parent)} style:--nested-colour={depthColour(depth)}>
-        {#if parent > 0}<span data-nest-tracer aria-hidden="true"></span>{/if}
+        {#if parent > 0 && !flush}<span data-nest-tracer aria-hidden="true"></span>{/if}
         {@render children?.(depth)}
     </div>
 {/snippet}
