@@ -53,7 +53,12 @@ export function derivePlot(row: PlotInputs, M: number): PlotDerived {
 
 /** The share of full pay a quality % earns, before the charge for excess (BC FS 767, page 36). */
 export function payPct(pq: number): number {
-	const a = pq * 1.08;
-	const pay = a - (100 - a) ** 2 / 8;
-	return Math.max(0, Math.min(100, pay));
+	const [earned, docked] = payTerms(pq);
+	return Math.max(0, Math.min(100, earned - docked));
+}
+
+/** Pay is the first less the second, held between 0 and 100. */
+export function payTerms(pq: number): [earned: number, docked: number] {
+	const earned = pq * 1.08;
+	return [earned, (100 - earned) ** 2 / 8];
 }
