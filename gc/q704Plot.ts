@@ -50,3 +50,10 @@ export function derivePlot(row: PlotInputs, M: number): PlotDerived {
 		satisfactory + unsat + excess === planted;
 	return { spots, excess, unsat, satisfactory, valid };
 }
+
+/** The share of full pay a quality % earns, before the charge for excess (BC FS 767, page 36). */
+export function payPct(pq: number): number {
+	const a = pq * 1.08;
+	const pay = a - (100 - a) ** 2 / 8;
+	return Math.max(0, Math.min(100, pay));
+}
