@@ -1,53 +1,46 @@
 <script module lang="ts">
-const headingWatches = new WeakMap<Element, { headings: Set<HTMLElement>; update(): void }>();
+type Watch = { nests: IntersectionObserver; shown: Set<HTMLElement> };
+const watches = new WeakMap<Element, Watch>();
 
-const mark = (head: HTMLElement) =>
-    head.toggleAttribute("data-nest-pinned", head.getBoundingClientRect().top > head.parentElement!.getBoundingClientRect().top + 0.5);
+/** Marks the headings held at the top while their nest scrolls under them. Only a nest on screen can hold one, and every
+ *  heading is read before any is marked: a list of thousands costs a scroll what its screen does. */
+function watchNests(scroller: HTMLElement | null): Watch {
+    const shown = new Set<HTMLElement>();
+    let frame = 0;
+    // One pass a frame, however many scroll events land in it.
+    const update = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            const pinned = [...shown].map((head) => [head, head.getBoundingClientRect().top > head.parentElement!.getBoundingClientRect().top + 0.5] as const);
+            for (const [head, held] of pinned) head.toggleAttribute("data-nest-pinned", held);
+        });
+    };
+    (scroller ?? window).addEventListener("scroll", update, { passive: true });
+    const nests = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting } of entries) shown[isIntersecting ? "add" : "delete"](target.firstElementChild as HTMLElement);
+        update();
+    }, { root: scroller });
+    return { nests, shown };
+}
 
 function watchPinned(heading: HTMLElement) {
-    let disconnect: (() => void) | undefined;
+    const nest = heading.parentElement!;
+    let watch: Watch | undefined;
     const frame = requestAnimationFrame(() => {
-        disconnect = monitorPinned(heading);
+        let scroller: HTMLElement | null = nest;
+        while (scroller && !/^(auto|scroll|hidden)$/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+        const viewport = scroller ?? document.documentElement;
+        watch = watches.get(viewport) ?? watchNests(scroller);
+        watches.set(viewport, watch);
+        watch.nests.observe(nest);
     });
     return {
         destroy() {
             cancelAnimationFrame(frame);
-            disconnect?.();
+            watch?.nests.unobserve(nest);
+            watch?.shown.delete(heading);
         },
-    };
-}
-
-function monitorPinned(heading: HTMLElement) {
-    let scroller = heading.parentElement;
-    while (scroller && !/^(auto|scroll|hidden)$/.test(getComputedStyle(scroller).overflowY)) {
-        scroller = scroller.parentElement;
-    }
-    const viewport = scroller ?? document.documentElement;
-    const target = scroller ?? window;
-    let watch = headingWatches.get(viewport);
-    if (!watch) {
-        const headings = new Set<HTMLElement>();
-        // One pass a frame, however many scroll events land in it.
-        let frame = 0;
-        const update = () => {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                headings.forEach(mark);
-            });
-        };
-        watch = { headings, update };
-        headingWatches.set(viewport, watch);
-        target.addEventListener("scroll", update, { passive: true });
-    }
-    const { headings, update } = watch;
-    headings.add(heading);
-    mark(heading);
-    return () => {
-        headings.delete(heading);
-        if (headings.size) return;
-        target.removeEventListener("scroll", update);
-        headingWatches.delete(viewport);
     };
 }
 </script>
