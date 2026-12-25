@@ -744,7 +744,7 @@
 }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 5 / 3); }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 5 / 3 * .85); }
-:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed:last-child { padding-inline-end: var(--pill-time-room); }
+:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed:is(:last-child, :has(+ .half)) { padding-inline-end: var(--pill-time-room); }
 /* The time has the corner to itself: what trails the name stands clear of it. */
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .end { margin-inline-end: var(--pill-time-room); }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
