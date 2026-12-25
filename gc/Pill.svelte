@@ -106,6 +106,8 @@
 }
 :where([data-pill-frame]) .mvc-title-line {
 	display: block;
+	/* A blank title holds its line, so the line under it stays second. */
+	min-block-size: 1lh;
 	inline-size: 100%;
 	min-inline-size: 0;
 	box-sizing: border-box;
