@@ -1,5 +1,10 @@
 /* Shared by BagRowList + SwipePill — do not re-declare these selectors in a scoped <style>. */
-/* Geometry is load-bearing: track overhang + the card's margins/width:calc seat the pill; the container needs ≥0.7rem left / 0.5rem right padding or the overhang clips. */
+/* The track is $gc/Pill's swipe row; only its colour while a finger moves it is here. */
+
+/* What the track keeps free at its right end, for the grip. */
+:root {
+	--swipe-end: 22px;
+}
 
 .row-drag-surface {
 	padding: 0;
@@ -12,43 +17,16 @@
 	box-sizing: border-box;
 }
 
-.row-wrapper {
-	position: relative;
-	overflow: visible;
-	outline: none;
-	border: none;
-	box-shadow: none;
-	/* flow-root = BFC — fixes the "track lost its 4px groove" bug (without it, the pill's margins collapse through the wrapper). Get Cache's row gets this for free as a flex item; here it's explicit. */
-	display: flow-root;
-	padding: 0;
-	margin: 0;
-	width: 100%;
-}
-
-.row-track {
-	position: absolute;
-	top: -2px;
-	bottom: -2px;
-	left: -0.6rem;
-	right: -0.4rem;
-	border-radius: 1.4rem;
-	background: var(--row-track);
-	border: 2px solid var(--nested-colour, var(--row-track));
-	pointer-events: none;
-	z-index: 0;
-}
-
-/* The reorder grip. Its dots centre on the track's right nub — card edge
-   (wrapper right − 0.6rem − 6px) to track edge (+0.4rem) — and the padding
-   stretches the grab area back over the card. */
+/* The reorder grip: its dots centre between the card and the track's edge, and the padding stretches the grab area
+   back over the card. */
 .row-grip {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	right: -0.4rem;
+	right: 0;
 	z-index: 4;
 	box-sizing: border-box;
-	width: calc(1.6rem + 6px);
+	width: calc(var(--swipe-end) + 0.6rem);
 	padding-left: 0.6rem;
 	display: grid;
 	grid-template-columns: 4px 4px;
@@ -75,24 +53,22 @@
 
 /* Swipe colours: bagging=GOLD (right, unbagged), unbagging=ORANGE (left, bagged), wrong-way=RED, bagged-rest=GOLD tint. The drag-surface gold wash is separate — always gold, not the directional signal. */
 
-.row-track--bagged {
+[data-swipe="rest"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.35);
-	border-color: var(--nested-colour, rgba(255, 215, 0, 0.5));
-	box-shadow: none;
+	--row-track: rgba(255, 215, 0, 0.5);
 }
 
-.row-track--swiping-unbundle {
+[data-swipe="left"] > .swipe-row {
 	background: color-mix(in srgb, var(--rust) 50%, transparent);
 	border-color: var(--rust);
 }
 
-.row-track--swiping-bundle {
+[data-swipe="right"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.5);
 	border-color: rgba(255, 215, 0, 0.7);
 }
 
-.row-track--invalid-right,
-.row-track--invalid-left {
+[data-swipe="refused"] > .swipe-row {
 	background: rgba(80, 20, 20, 0.6);
 	border-color: rgba(150, 40, 40, 0.5);
 }
@@ -103,8 +79,8 @@
 	z-index: 1;
 	border-radius: var(--rt-r);
 	padding: 0.45rem 0.15rem 0.45rem 0.25rem;
-	margin: 0 2px 0 calc(-0.6rem + 4px);
-	width: calc(100% - 10px);
+	box-sizing: border-box;
+	width: 100%;
 	background: var(--rt-bg-card);
 	box-shadow:
 		inset 0 0 0 1px var(--rt-highlight),
@@ -158,14 +134,13 @@
 }
 
 /* Unbagging: ring goes ORANGE not gold — higher specificity here beats the plain .row-card--glow. */
-.row-wrapper .row-track--swiping-unbundle + .row-card--glow {
+[data-swipe="left"] .row-card--glow {
 	box-shadow:
 		0 0 0 2px var(--rust),
 		0 0 8px color-mix(in srgb, var(--rust) 40%, transparent),
 		0 8px 28px rgba(0, 0, 0, 0.7),
 		0 3px 8px rgba(0, 0, 0, 0.5);
 }
-
 
 /* SwipePill's reveal panels: they sit under the card, outside the sliding wrapper, so they stay put. Hidden at rest
    so they can't peek through the track's rounded corners. */
@@ -188,14 +163,14 @@
 	pointer-events: auto;
 }
 .row-reveal--left {
-	left: -0.6rem;
+	left: 0;
 	justify-content: flex-start;
 	padding-left: 0.6rem;
 	border-radius: 1.25rem 0.4rem 0.4rem 1.25rem;
 	background: rgba(255, 215, 0, 0.16);
 }
 .row-reveal--right {
-	right: -0.4rem;
+	right: 0;
 	justify-content: flex-end;
 	padding-right: 0.6rem;
 	border-radius: 0.4rem 1.25rem 1.25rem 0.4rem;

@@ -800,21 +800,31 @@
 :where([data-pill-frame][data-variant="steel"]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-variant="steel"]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-variant="steel"]) .attribution:empty { display: none; }
-:where([data-pill-frame]).steel-row {
+:where([data-pill-frame]):is(.steel-row, .swipe-row) {
     --steel-edge: calc(1em / 12);
+    position: relative;
+    inline-size: 100%;
+    box-sizing: border-box;
+    border: var(--steel-edge) solid var(--c);
+    border-radius: var(--pill-outer-radius);
+}
+/* The card sits in a groove, and the track's right end holds the grip. */
+:where([data-pill-frame]).swipe-row {
+    --steel-edge: 1px;
+    --swipe-groove: 4px;
+    --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
+    padding: calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-end) - var(--steel-edge)) calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-groove) - var(--steel-edge));
+    background: var(--row-track);
+}
+:where([data-pill-frame]).steel-row {
     --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
     --pill-outer-radius: var(--pill-corner-radius);
     --mvc-content-top: .4em;
-    position: relative;
     display: flex;
     align-items: center;
-    inline-size: 100%;
     min-block-size: calc(var(--h) * var(--pill-scale, 1));
-    box-sizing: border-box;
     padding-block: var(--mvc-content-top);
     padding-inline: var(--pill-active-title-left) var(--pill-title-right);
-    border: var(--steel-edge) solid var(--c);
-    border-radius: var(--pill-outer-radius);
     background: #252525;
     color: #fff;
     font: var(--mvc-pill-meta-size)/normal var(--rt-font-meta);
@@ -1082,6 +1092,8 @@ type SteelAppearance = {
     expandChevron: boolean;
     drawerChevron: boolean;
 };
+/** A track for a card that slides in it, in its nest's colour; outside a nest, plain grey. */
+type SwipeAppearance = { variant: "swipe" };
 
 const STILL = Symbol("pill-still");
 /** Inside a pill a chip is a plain span: its tap belongs to the button around it. A getter, so a pill that gains or
@@ -1120,7 +1132,7 @@ let {
     tickBox,
     ontick,
 }: {
-    appearance?: PillAppearance | SteelAppearance;
+    appearance?: PillAppearance | SteelAppearance | SwipeAppearance;
     major?: boolean;
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
@@ -1163,11 +1175,12 @@ let {
     ontick?: () => void;
 } = $props();
 
-const appearance = $derived(presentation?.variant === "steel" ? undefined : presentation);
+const swipe = $derived(presentation?.variant === "swipe");
+const appearance = $derived(presentation?.variant === "steel" || presentation?.variant === "swipe" ? undefined : presentation);
 const steelRow = $derived(presentation?.variant === "steel" ? presentation : undefined);
 const depth = listDepth();
 const nestColour = depthColour(Math.max(1, depth));
-const borderColour = $derived(appearance ? appearance.color : steelRow ? `var(--nested-colour, ${nestColour})` : depthColour(depth));
+const borderColour = $derived(swipe ? "var(--nested-colour, var(--row-track))" : appearance ? appearance.color : steelRow ? `var(--nested-colour, ${nestColour})` : depthColour(depth));
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
 const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
@@ -1204,12 +1217,13 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
-    class={steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
+    class={swipe ? "swipe-row" : steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
-    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow ? undefined : height}
-    style:--np-in={appearance || steelRow ? undefined : depth - 1}>
-    {#if steelRow}
+    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
+    style:--np-in={appearance || steelRow || swipe ? undefined : depth - 1}>
+    {#if swipe}{@render children()}
+    {:else if steelRow}
         {#if steelRow.expandChevron}
             <span class="left-slot" data-steel-chevron="left">{@render configuredChevron("M9 5l7 7-7 7", true)}</span>
         {/if}
