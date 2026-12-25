@@ -119,6 +119,25 @@
 	-webkit-touch-callout: none;
 }
 
+/* The header band over a table of rows; each column's title is named by its data-head. */
+.box-band {
+	background: var(--rt-bg-input-alt);
+	border-bottom: var(--rule-edge);
+}
+.box-band [data-head] {
+	color: var(--rt-yellow);
+	font: 600 var(--box-font-1)/1 var(--rt-font-display);
+	letter-spacing: 0.03em;
+	text-transform: lowercase;
+}
+.box-band [data-head="units"] {
+	font-size: var(--box-font-2);
+}
+.box-band [data-head="count"] {
+	font-size: var(--box-font-3);
+	line-height: 1.1;
+}
+
 /* A layer only while a finger moves it: a resting one keeps the raster of wherever the row first stood, so its
    digits land a pixel off after a sheet slides in or the shell zooms. */
 .row-card--swiping {
