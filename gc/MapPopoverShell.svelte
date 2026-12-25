@@ -10,6 +10,7 @@ let {
 	isPoint = false,
 	cardWidth = CARD_WIDTH,
 	fitContent = false,
+	fill = false,
 	padding,
 	scrollLocked = false,
 	art,
@@ -27,6 +28,8 @@ let {
 	isPoint?: boolean;
 	cardWidth?: number;
 	fitContent?: boolean;
+	/** Takes all the room from its anchor to the floor. */
+	fill?: boolean;
 	padding?: number;
 	/** ⚠️ Must stay frozen during edit-spotlight or the focused row slides out from under the scrim. */
 	scrollLocked?: boolean;
@@ -96,7 +99,7 @@ const geom = $derived(fitContent && contentWidth ? placePopover({
 // shape's gap gives way, so a card taller than its side slides over the shape; a pin's never does, so it never covers the pin.
 const gap = $derived(geom.side === "below" ? geom.edge - geom.laneTop : geom.laneBottom - geom.edge);
 const laneStyle = $derived(
-	`left:${geom.left}px;top:${geom.laneTop}px;height:${geom.laneBottom - geom.laneTop}px;width:${bounds.width}px;--fmp-max:${geom.cardMax}px`,
+	`left:${geom.left}px;top:${geom.laneTop}px;height:${geom.laneBottom - geom.laneTop}px;width:${bounds.width}px;--fmp-max:${fill ? geom.maxH / scale : geom.cardMax}px`,
 );
 const gapStyle = $derived(`flex:0 ${isPoint ? 0 : 1} ${gap}px`);
 
@@ -158,6 +161,7 @@ $effect(() => {
 		class="rt-fmp rt-popover-surface"
 		class:rt-fmp--locked={scrollLocked}
 		class:rt-fmp--fit={fitContent}
+		class:rt-fmp--fill={fill}
 		class:rt-fmp--framed={!!art}
 		style:padding={padding === undefined ? undefined : `${padding}px`}
 		bind:offsetWidth={contentWidth}
@@ -238,6 +242,9 @@ $effect(() => {
 		overflow-x: hidden;
 		-webkit-overflow-scrolling: touch;
 	}
+	.rt-fmp--fill {
+		height: var(--fmp-max);
+	}
 	.rt-fmp--fit {
 		align-self: flex-start;
 		box-sizing: border-box;
@@ -298,6 +305,7 @@ $effect(() => {
 	.rt-fmp-body {
 		--nest-surface: var(--fmp-window-bg);
 		--nest-scroll-padding: var(--fmp-window-pad);
+		--nest-scroll-edge: var(--fmp-window-pad);
 		--wall: calc(2 * var(--fmp-pad));
 		margin-inline: calc(-1 * var(--fmp-pad));
 		padding: var(--fmp-window-pad) var(--wall);
