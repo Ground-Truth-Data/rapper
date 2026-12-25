@@ -1073,7 +1073,8 @@ export type PillAppearance = {
     square?: boolean;
     dotted?: boolean;
     ticks?: boolean;
-    expand?: PillAction & { open: boolean };
+    /** Open `null`: a left half that opens something and folds nothing, so it draws no chevron. */
+    expand?: PillAction & { open: boolean | null };
     go?: PillAction;
 };
 
@@ -1194,7 +1195,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     </span>
 {/snippet}
 <!-- A half with nothing to do is still there, disabled, so the other is never wider. -->
-{#snippet half(side: "left" | "right", t: PillAction | undefined, open?: boolean)}
+{#snippet half(side: "left" | "right", t: PillAction | undefined, open?: boolean | null)}
     {#if t?.href}<a class="half {side}" href={t.href} aria-label={t.label} aria-expanded={open}></a>
     {:else if t}<button type="button" class="half {side}" aria-label={t.label} aria-expanded={open} onclick={t.onclick}></button>
     {:else}<button type="button" class="half {side}" disabled aria-hidden="true" tabindex="-1"></button>{/if}
@@ -1218,7 +1219,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
             {@render drawerChevron(true)}
         {/if}
     {:else if appearance}
-        {#if appearance.expand}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
+        {#if appearance.expand && appearance.expand.open !== null}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
         {@render children()}
         {#if appearance.go}{@render drawerChevron()}{/if}
         {#if split}{@render half("left", appearance.expand, appearance.expand?.open)}{@render half("right", appearance.go)}{/if}
