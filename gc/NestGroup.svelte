@@ -137,7 +137,8 @@ let headingBox = $state<DOMRectReadOnly>();
 .heading::before {
     content: "";
     position: absolute;
-    inset: 0;
+    /* A heading can hold the gap under it, so its rows never slide up against it. */
+    inset: 0 0 calc(-1 * var(--nest-heading-gap, 0px));
     background: var(--nest-surface, var(--rt-bg));
     pointer-events: none;
     z-index: -1;
