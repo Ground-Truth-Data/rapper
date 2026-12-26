@@ -668,7 +668,7 @@
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
 /* In the row, so a long line stops at it, and out to the pill's own corner. */
 :where([data-pill-frame][data-mvc-pill]) .bottom-corner { flex: none; align-self: flex-end; margin: 0 calc(var(--pill-title-right) * -1) calc(var(--mvc-content-top) * -1) 0; }
-:where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
+:where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: last baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
 :where([data-pill-frame]) .second-slot { flex: 1; min-inline-size: 0; color: var(--rust); }
