@@ -5,6 +5,7 @@
 	--nest-inset: 16px;
 	--pill-title-left: 2.6em;
 	--pill-title-gap: .25em;
+	--pill-art-gap: .567em;
 	--pill-chevron-left: .25em;
 	--pill-glyph-left: 0em;
 	--pill-glyph-off-title-left: 1em;
@@ -15,20 +16,17 @@
 	--pill-chevron-ink-height: calc(var(--pill-chevron-size) * 17 / 24);
 	--pill-corner-chevron-gap: .16em;
 	--pill-icon-size: 34px;
-	--pill-badge-offset: 3.15em;
 	--pill-corner-radius: 16px;
 	--pill-placard-gap: 1em;
 
 	--pill-leading-space: .75em;
 	--pill-glyph-start: calc(var(--pill-leading-space) + var(--pill-glyph-left));
-	--pill-badge-right-edge: calc(var(--pill-leading-space) + var(--pill-badge-offset));
 	--pill-content-min: 2em;
-	--pill-standard-title-left: max(var(--pill-title-left), calc(max(var(--pill-glyph-start) + var(--pill-icon-size), var(--pill-badge-right-edge)) + var(--pill-title-gap)));
+	--pill-standard-title-left: max(var(--pill-title-left), calc(var(--pill-glyph-start) + var(--pill-icon-size) + var(--pill-art-gap)));
 	--pill-active-title-left: var(--pill-standard-title-left);
 	--pill-active-placard-gap: var(--pill-placard-gap);
 	--mvc-pill-meta-size: .75rem;
 	--mvc-pill-time-top: .15em;
-	--mvc-pill-badge-drop: .15em;
 	--mvc-pill-time-drop: .5em;
 
 	--pill-glow-mix: 21%;
@@ -676,15 +674,6 @@
     text-transform: none;
 }
 
-:where([data-pill-frame][data-mvc-pill]) .badge-slot {
-    --count-badge-top: 0em;
-    --count-badge-end: 0em;
-    position: absolute;
-    display: flex;
-    inset-block-start: calc(var(--mvc-pill-time-top) - var(--mvc-content-top) + var(--mvc-pill-badge-drop));
-    inset-inline-start: calc(var(--pill-badge-right-edge) - var(--pill-glyph-start));
-    inline-size: 0;
-}
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
 :where([data-pill-frame][data-mvc-pill]) .bottom-corner { position: absolute; inset: auto .833em .5em auto; }
 :where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
@@ -786,15 +775,6 @@
     line-height: var(--pill-stack-lh);
 }
 
-:where([data-pill-frame][data-variant="steel"]) .badge-slot {
-    --count-badge-top: 0em;
-    --count-badge-end: 0em;
-    position: absolute;
-    display: flex;
-    inset-block-start: calc(var(--mvc-pill-time-top) - var(--mvc-content-top) + var(--mvc-pill-badge-drop));
-    inset-inline-start: calc(var(--pill-badge-right-edge) - var(--pill-glyph-start));
-    inline-size: 0;
-}
 :where([data-pill-frame][data-variant="steel"]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
 :where([data-pill-frame][data-variant="steel"]) .bottom-corner { position: absolute; inset: auto .833em .5em auto; }
 :where([data-pill-frame][data-variant="steel"]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }

@@ -261,27 +261,6 @@ u {
 	min-width: var(--rt-count-w);
 }
 
-/* Item count on a row's type glyph (its parent is position:relative). Counts never sit on the meta line
-   as text; the ring in the row surface cuts the badge out of the icon stroke. */
-.rt-count-badge {
-	position: absolute;
-	top: -8px;
-	right: -10px;
-	min-width: 20px;
-	height: 20px;
-	padding: 0 3px;
-	border-radius: 999px;
-	background: var(--rust);
-	color: var(--rt-gold-ink);
-	border: 2px solid var(--rt-surface);
-	display: grid;
-	place-items: center;
-	font: 800 11px/1 var(--rt-font-body);
-	/* Digits have no descenders: trim the line box to the digit's ink so it centres, not the font's em box. */
-	text-box: trim-both cap alphabetic;
-	pointer-events: none;
-}
-
 .rt-text-title {
 	font-family: var(--rt-font-display);
 	font-size: var(--rt-fs-title);
