@@ -137,19 +137,6 @@
 :where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
-:where([data-pill-frame])[data-mvc-pill] .badge {
-	position: absolute;
-	inset: -4px auto auto -4px;
-	display: grid;
-	place-items: center;
-	min-inline-size: 18px;
-	block-size: 18px;
-	border-radius: 9px;
-	background: var(--pill-corner-ink);
-	color: #1c0d04;
-	font-size: 12px;
-}
-
 /* Export mode: the list makes room for the tick column (NestGroup), and each tick reaches back past its pill's
    indent to that column, centred on its own row. */
 :where([data-pill-frame]:is(.np,.pill)) .np-tick {
@@ -202,13 +189,6 @@
 }
 :where([data-pill-frame]).np--stack {
     min-height: calc(62px * var(--pill-scale, 1));
-}
-/* Board "B · sunken": the live pills stand up from the drawer, the past is pressed into it. */
-:where([data-pill-frame]).np--sunken {
-    --bw: 1px;
-    border-color: color-mix(in srgb, var(--c) 20%, transparent);
-    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--c) 30%, #000) 45%, #121212), #121212);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 :where([data-pill-frame]).np--steel {
     min-height: calc(52px * var(--pill-scale, 1));
@@ -601,6 +581,17 @@
 :is(.inbox, .rt-fmp) [data-pill-foot] { font-size: 13px; }
 [data-pill-foot][data-foot-fill="steel"] { background: #262626; }
 :where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
+/* The past, pressed into the drawer below the live pills: History's heading, which has no art, and its taller rows. */
+[data-pill-frame][data-mvc-pill].fill--sunken {
+    --rim: 50%;
+    min-block-size: 42px;
+    border-color: color-mix(in srgb, var(--c) var(--rim), transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--c) 30%, #000) 45%, #121212), #121212);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+[data-pill-frame][data-mvc-pill].fill--sunken:has(> .slot-copy:not(.glyph-off)) { --rim: 24%; --pill-leading-space: 5.5px; min-block-size: 63px; }
+.fill--sunken > .slot-copy.glyph-off .mvc-title-line { font-size: 24px; line-height: 1; color: #d5cbb8; }
+.fill--sunken .slot-art { opacity: 0.7; filter: saturate(0.45); }
 :where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
 :where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
 [data-pill-frame][data-pill-type="picked"] { --case: none; color: var(--rt-fg); }
@@ -675,7 +666,8 @@
 }
 
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
-:where([data-pill-frame][data-mvc-pill]) .bottom-corner { position: absolute; inset: auto .833em .5em auto; }
+/* In the row, so a long line stops at it, and out to the pill's own corner. */
+:where([data-pill-frame][data-mvc-pill]) .bottom-corner { flex: none; align-self: flex-end; margin: 0 calc(var(--pill-title-right) * -1) calc(var(--mvc-content-top) * -1) 0; }
 :where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
@@ -776,7 +768,6 @@
 }
 
 :where([data-pill-frame][data-variant="steel"]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
-:where([data-pill-frame][data-variant="steel"]) .bottom-corner { position: absolute; inset: auto .833em .5em auto; }
 :where([data-pill-frame][data-variant="steel"]) .meta-line { display: flex; align-items: baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-variant="steel"]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-variant="steel"]) .attribution:empty { display: none; }
@@ -1097,7 +1088,6 @@ let {
     detail = false,
     dotted = false,
     steel = false,
-    sunken = false,
     bare = false,
     stack,
     glyph,
@@ -1130,8 +1120,6 @@ let {
      *  buttons the caller puts in it (`button.np-plac`; a display-only value is a span) and, with `ontoggle`, its
      *  left half, which folds it. */
     steel?: boolean;
-    /** The past, pressed into the drawer below the live pills: History's header and rows. */
-    sunken?: boolean;
     /** A right half with no ">": its mark sits in `values` (a star). */
     bare?: boolean;
     /** The label is several rows, centred on the pill. */
@@ -1200,7 +1188,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     class={swipe ? "swipe-row" : steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
-    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--sunken={sunken} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
+    class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
     style:--np-in={appearance || steelRow || swipe ? undefined : depth - 1}>
     {#if swipe}{@render children()}
     {:else if steelRow}
