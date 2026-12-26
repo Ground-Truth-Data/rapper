@@ -15,7 +15,8 @@ let { count, children }: { count: number | undefined; children: Snippet } = $pro
 {/if}
 
 <style>
-.counted { position: relative; display: inline-flex; flex: none; }
+/* A picture has no size of its own: it stops at the slot around it, badge or none. */
+.counted { position: relative; display: inline-flex; flex: none; max-inline-size: 100%; }
 /* With no art to sit on, it keeps the art's place. */
 .counted:has(> .count:only-child) { inline-size: var(--pill-icon-size); block-size: var(--pill-icon-size); }
 .count {
