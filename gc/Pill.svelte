@@ -61,8 +61,6 @@
 	--placard-pad: 12px;
 	--placard-r: 8px;
 	--placard-size: 21.4px;
-	--placard-tree-w: 0.55em;
-	--placard-tree-h: 0.78em;
 	--placard-bg: var(--rt-btn-neutral-bg);
 	--placard-shadow: 0 2px 0 #111, 0 3px 8px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.12);
 	--placard-ink-shadow: none;
@@ -230,11 +228,6 @@
 :where([data-pill-frame]).np .np-plac.rt-count {
     min-width: var(--rt-count-w);
     padding-inline: calc(12px * var(--pill-scale, 1));
-}
-/* Every board's steel draws its tree at 0.78em, smaller than a list row's. */
-:where([data-pill-frame]).np .np-plac .tg {
-    width: 0.55em;
-    height: 0.78em;
 }
 :where([data-pill-frame]:is(.np,.pill)) .np-btn {
     grid-row: 1;
@@ -984,9 +977,8 @@
 .np-tail > .tc[data-quantity] {
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     align-content: center;
-    gap: 6px;
     inline-size: var(--rt-count-w);
     block-size: calc(42px * var(--pill-scale, 1));
     margin-block: var(--pill-legacy-placard-gap);
@@ -998,11 +990,6 @@
     font-size: calc(24px * var(--pill-scale, 1));
     line-height: 1;
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
-}
-.np-tail > .tc[data-quantity] .tg {
-    width: 16px;
-    height: 22px;
-    margin: 0;
 }
 .np-tail > .tc[data-quantity] .tc-n {
     flex: 1;
