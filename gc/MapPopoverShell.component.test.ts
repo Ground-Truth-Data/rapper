@@ -45,18 +45,15 @@ describe("MapPopoverShell", () => {
 		expect(card.classList.contains("rt-fmp--locked")).toBe(false);
 	});
 
-	it("frames a thing: its name and buttons over the window, its title and rows inside it, its palette under it", () => {
+	it("frames a thing: its buttons over the window, its rows inside it, its palette under it", () => {
 		const slot = (cls: string) => createRawSnippet(() => ({ render: () => `<i class="${cls}"></i>` }));
 		const { container } = render(MapPopoverShell, {
-			bbox, containerWidth: W, containerHeight: H, art: { emoji: "x" }, name: "cache.3", measure: "2.9 ha",
-			made: slot("made"), actions: slot("act"), title: slot("title"), footer: slot("palette"), children,
+			bbox, containerWidth: W, containerHeight: H, art: { emoji: "x" },
+			actions: slot("act"), footer: slot("palette"), children,
 		});
 		const [header, body, foot] = [".rt-fmp-hdr", ".rt-fmp-body", ".rt-fmp-foot"].map((s) => container.querySelector(s)!);
-		expect(header!.textContent).toContain("cache.3");
-		expect(header!.textContent).toContain("2.9 ha");
-		expect(header!.querySelector(".made")).not.toBeNull();
 		expect(header!.querySelector(".act")).not.toBeNull();
-		expect([...body!.children].map((el) => el.className)).toEqual(["title", "body"]);
+		expect([...body!.children].map((el) => el.className)).toEqual(["body"]);
 		expect(foot!.querySelector(".palette")).not.toBeNull();
 	});
 
