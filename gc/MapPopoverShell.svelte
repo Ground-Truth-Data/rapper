@@ -37,17 +37,18 @@ let {
 	art?: { src: string } | { emoji: string };
 	/** Its buttons, top right. */
 	actions?: Snippet;
-	/** Across the whole map, along its floor: the card stays clear of it. */
+	/** Across the whole map, touching the card's bottom edge; along the floor when the card is above its anchor. */
 	dock?: Snippet;
 	children: Snippet;
 } = $props();
 
 const TOP_RESERVE = 150;
 const FLOOR_GAP = 8;
-/** A picked pin pops this far over the dock's edge, and the card clears that. */
+/** A picked pin pops this far over the dock's edge. */
 const DOCK_GAP = 24;
 
 let contentWidth = $state(0);
+let cardHeight = $state(0);
 let scale = $state(1);
 let dockHeight = $state(0);
 let el = $state<HTMLDivElement | null>(null);
@@ -103,6 +104,8 @@ const laneStyle = $derived(
 	`left:${geom.left}px;top:${geom.laneTop}px;height:${geom.laneBottom - geom.laneTop}px;width:${bounds.width}px;--fmp-max:${fill ? geom.maxH / scale : geom.cardMax}px`,
 );
 const gapStyle = $derived(`flex:0 ${isPoint ? 0 : 1} ${gap}px`);
+
+const dockPlace = $derived(geom.side === "below" ? `top:${geom.edge + cardHeight * scale}px` : `bottom:${floor}px`);
 
 const leader = $derived(isPoint ? leaderLine(bbox, geom) : null);
 
@@ -165,7 +168,9 @@ $effect(() => {
 		class:rt-fmp--fill={fill}
 		class:rt-fmp--framed={!!art}
 		style:padding={padding === undefined ? undefined : `${padding}px`}
+		style:--fmp-under={dock && geom.side === "below" ? `${DOCK_GAP / scale}px` : undefined}
 		bind:offsetWidth={contentWidth}
+		bind:offsetHeight={cardHeight}
 		bind:this={el}
 		{@attach attach}
 		role="dialog"
@@ -181,7 +186,7 @@ $effect(() => {
 		{/if}
 	</div>
 </div>
-{#if dock}<div class="rt-fmp-dock" style:bottom="{floor}px" bind:offsetHeight={dockHeight}>{@render dock()}</div>{/if}
+{#if dock}<div class="rt-fmp-dock" style={dockPlace} bind:offsetHeight={dockHeight}>{@render dock()}</div>{/if}
 
 <style>
 	@keyframes rt-fmp-in {
@@ -292,7 +297,7 @@ $effect(() => {
 		--nest-scroll-edge: var(--fmp-window-pad);
 		--wall: calc(2 * var(--fmp-pad));
 		margin-inline: calc(-1 * var(--fmp-pad));
-		padding: var(--fmp-window-pad) var(--wall);
+		padding: var(--fmp-window-pad) var(--wall) calc(var(--fmp-window-pad) + var(--fmp-under, 0px));
 		scroll-padding-block-start: var(--fmp-window-pad);
 		border-block: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);

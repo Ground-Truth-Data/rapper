@@ -58,6 +58,19 @@ describe("MapPopoverShell", () => {
 		expect(foot!.closest(".rt-fmp")).toBeNull();
 	});
 
+	it("the dock hangs off a card below its pin, and stays on the floor when the card is above it", async () => {
+		const dock = createRawSnippet(() => ({ render: () => "<i></i>" }));
+		const at = (y: number) => ({ minX: 190, minY: y, maxX: 210, maxY: y + 20 });
+		const { container, rerender } = render(MapPopoverShell, { bbox: at(100), containerWidth: W, containerHeight: H, isPoint: true, dock, children });
+		const style = () => container.querySelector<HTMLElement>(".rt-fmp-dock")!.style;
+		const top = parseFloat(style().top);
+		expect([top > 120, style().bottom]).toEqual([true, ""]);
+		await rerender({ bbox: at(130) });
+		expect(parseFloat(style().top), "it moves with the card").toBe(top + 30);
+		await rerender({ bbox: at(700) });
+		expect([style().top, style().bottom]).toEqual(["", "8px"]);
+	});
+
 	// The idle Learn lesson finds an open sheet by this role; without it, it played over a fresh cache's sheet and closed it.
 	it("an open card is a dialog", () => {
 		const { getByRole } = render(MapPopoverShell, { bbox, containerWidth: W, containerHeight: H, isPoint: true, children });
