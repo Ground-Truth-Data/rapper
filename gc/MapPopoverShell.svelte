@@ -45,7 +45,7 @@ let {
 const TOP_RESERVE = 150;
 const FLOOR_GAP = 8;
 /** A picked pin pops this far over the dock's edge. */
-const DOCK_GAP = 24;
+const DOCK_GAP = 32;
 
 let contentWidth = $state(0);
 let cardHeight = $state(0);
