@@ -16,6 +16,9 @@ export const onePerPerson = (ws: readonly Identity[]): Identity[] => ws.filter((
 
 /** THE cut of a person's name, everywhere one is drawn: over 12 characters, its first 12 and an ellipsis. */
 export const nameCut = (name: string) => (name.length > 12 ? `${name.slice(0, 12)}…` : name);
+
+/** A long name's letters shrink along it, 14 px down to 9, so it fits its tile. */
+const taperOf = (name: string) => [...name].map((letter, i, all) => ({ letter, size: 14 - (5 * i) / (all.length - 1) }));
 </script>
 
 <script lang="ts">
@@ -30,7 +33,8 @@ let {
     who,
     editors = [],
     clobberBy = null,
-}: { who: Identity; editors?: readonly Identity[]; clobberBy?: Identity | null } = $props();
+    taper = false,
+}: { who: Identity; editors?: readonly Identity[]; clobberBy?: Identity | null; taper?: boolean } = $props();
 
 // A nameless author is no one (a file the old map import signed with): no pill, no pen. You are always "you".
 const marks = $derived(
@@ -58,7 +62,7 @@ function read(e: MouseEvent, label: string) {
     class:id-pill--picked={p.picked && !p.self}
     class:id-pill--self={p.self}
     style:--id-c={p.self ? SELF_GOLD : p.color || null}
-    title={label}>{full.has(label) ? label : nameCut(label)}</span
+    title={label}>{#if full.has(label)}{label}{:else if taper && label.length > 6}{#each taperOf(nameCut(label)) as { letter, size }, i (i)}<span style:font-size="{size}px">{letter}</span>{/each}{:else}{nameCut(label)}{/if}</span
 >{/snippet}
 {#if (who.self || who.label) && !marks.some((e) => samePerson(e, who))}{@render own(who)}{/if}
 {#each marks as e (e.key ?? e.label)}
