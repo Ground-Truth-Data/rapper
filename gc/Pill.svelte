@@ -17,6 +17,7 @@
 	--pill-corner-chevron-gap: .16em;
 	--pill-icon-size: 34px;
 	--pill-corner-radius: 16px;
+	--pill-edge: 1.5px;
 	--pill-placard-gap: 1em;
 
 	--pill-leading-space: .75em;
@@ -87,7 +88,7 @@
 	--w: 100%;
 	--justify: flex-start;
 	--r: var(--pill-corner-radius);
-	--bw: 1.5px;
+	--bw: var(--pill-edge);
 	--gap: 9px;
 	--pad-t: 0px;
 	--pad-r: 12px;
@@ -162,7 +163,7 @@
     box-sizing: border-box;
     width: 100%;
     --r: var(--pill-corner-radius);
-    --bw: 1.5px;
+    --bw: var(--pill-edge);
     --pill-legacy-placard-gap: calc(5px * var(--pill-scale, 1));
     --pill-inner-inset: calc(var(--pill-legacy-placard-gap) + var(--bw));
     min-height: calc(var(--h) * var(--pill-scale, 1));
@@ -560,11 +561,10 @@
 	--sums-font: 400 1em/1 var(--rt-font-display);
 	--sums-sigma-font: 400 1em/1 var(--rt-font-display);
 	--sums-art: 1.35em;
-	--sums-rise: 0px;
 	--sums-pad: 2px;
 	box-sizing: border-box;
 	padding: 0 11px 2px;
-	border: 1.5px solid var(--c);
+	border: var(--pill-edge) solid var(--c);
 	border-block-start: 0;
 	border-end-start-radius: var(--pill-corner-radius);
 	border-end-end-radius: var(--pill-corner-radius);
