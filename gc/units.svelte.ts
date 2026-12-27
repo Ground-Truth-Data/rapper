@@ -58,7 +58,7 @@ export const areaLabel = (): AreaUnit => area;
 export const areaOf = (ha: number) => (area === "ac" ? ha * AC_PER_HA : ha);
 export const haOf = (typed: number) => (area === "ac" ? typed / AC_PER_HA : typed);
 /** A per-hectare count (trees/ha), per the area unit, whole. */
-export const perArea = (perHa: number) => (area === "ac" ? Math.round(perHa / AC_PER_HA) : perHa);
+export const perArea = (perHa: number) => Math.round(area === "ac" ? perHa / AC_PER_HA : perHa);
 export const perHaOf = (typed: number) => (area === "ac" ? Math.round(typed * AC_PER_HA) : typed);
 
 /** A block's hectares in the area unit, the number only: "3.1", "1,029". */
