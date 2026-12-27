@@ -875,6 +875,11 @@
     border-radius: max(0em, calc(var(--pill-outer-radius) - var(--pill-inner-inset)));
 }
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque-trigger { border-radius: inherit; }
+/* No title: the button takes the row beside the art, as tall as its words, and the art stands level with their first line. */
+[data-pill-frame].steel-row > .steel-copy.untitled { display: none; }
+[data-pill-frame].steel-row > .steel-copy.untitled ~ .steel-value { flex: 1; min-inline-size: 0; margin-inline-start: var(--pill-active-title-left); }
+[data-pill-frame].steel-row > .steel-copy.untitled ~ .steel-value .plaque--steel { padding-block: .6em; }
+[data-pill-frame].steel-row:has(> .steel-copy.untitled) > .artwork { align-items: flex-start; }
 :where([data-pill-frame][data-variant="steel"]) .steel-value .plaque--steel {
     justify-content: flex-start;
     /* Several names stay inside the button: they wrap, each no wider than it. */
