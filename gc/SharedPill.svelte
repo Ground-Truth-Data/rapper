@@ -9,7 +9,9 @@
 	const label = $derived(
 		"n" in shared ? m.gc_shared_count({ n: shared.n > 99 ? "99+" : String(shared.n) }) : m.gc_shared_via({ name: shared.via }),
 	);
-	const still = inPill();
+	// Its own job is never the pill's: a tap on the cloud must not open the row under it.
+	const held = inPill();
+	const still = () => held() && onclick === undefined;
 	const tap = (e: Event) => {
 		e.stopPropagation();
 		onclick?.();
