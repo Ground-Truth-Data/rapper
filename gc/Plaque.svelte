@@ -147,6 +147,18 @@ holdChips();
 		font: 18px var(--rt-font-display), sans-serif;
 		white-space: nowrap;
 	}
+	/* Words alone, or in a span beside an icon, end in "…". A number is a piece or a table's cell, so it is never cut. */
+	.plaque--steel:not(:has(*)) {
+		display: block;
+		line-height: 40px;
+		text-align: center;
+	}
+	.plaque--steel:not(:has(*)),
+	.plaque-trigger:not([data-cell]) > .plaque--steel > :global(span:not(:has(*))) {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 	.plaque-trigger:disabled .plaque {
 		cursor: default;
 	}

@@ -730,6 +730,8 @@
 /* Line art is a mask in the text colour: in a pill it wears the pill's own. */
 :where([data-pill-frame]:not(.fill--solid)) :is(.slot-art, .artwork) { color: var(--c); }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
+/* Trailing words end in "…", and leave the title its room. */
+:where([data-pill-frame][data-mvc-pill]) .end:not(:has(*)) { display: block; max-inline-size: 65%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
 :where([data-pill-frame][data-mvc-pill]) .icon {
     flex: none;
