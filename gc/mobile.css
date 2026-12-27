@@ -656,7 +656,8 @@ u {
 			.np-btn,
 			.np--steel *,
 			.pr *,
-			.tf-band
+			.tf-band,
+			.names .item
 		):hover {
 		background-color: color-mix(in srgb, var(--rt-yellow) 30%, transparent);
 		outline: 3px solid color-mix(in srgb, currentColor 9%, transparent);
