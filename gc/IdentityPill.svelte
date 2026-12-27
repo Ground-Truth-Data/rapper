@@ -52,6 +52,7 @@ function read(e: MouseEvent, label: string) {
      own pill untouched — only its left corners square off to join. -->
 {#snippet own(p: Identity, label = p.self ? m.gc_you() : p.label)}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions --><span
     class="id-pill"
+    data-person={p.self ? "you" : p.key}
     class:id-pill--full={full.has(label)}
     onclick={still() ? undefined : (e) => read(e, label)}
     class:id-pill--picked={p.picked && !p.self}
