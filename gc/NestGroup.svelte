@@ -108,7 +108,7 @@ let headingBox = $state<DOMRectReadOnly>();
     position: absolute;
     inset-block: 0;
     inset-inline-start: calc(var(--nest-inset) / 2);
-    border-inline-start: 1.5px dashed var(--nest-tracer, var(--c));
+    border-inline-start: 1.5px dashed var(--c);
     pointer-events: none;
     /* Over the frozen rows inside its nest, whose surface runs the full width. */
     z-index: 2;
@@ -146,8 +146,8 @@ let headingBox = $state<DOMRectReadOnly>();
     box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
     clip-path: inset(0 -100vmax);
 }
-.heading:has(:global(.rt-shared--own)) + .nest {
-    --nest-tracer: var(--palette-sky);
+.heading:has(:global(.rt-shared--own)) + .nest > [data-nest-tracer] {
+    border-inline-start: 1.5px solid var(--palette-sky);
 }
 .ng:not(:has(> :not([data-nest-tracer]))) { display: none; }
 .ng--top {
