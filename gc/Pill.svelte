@@ -1,5 +1,10 @@
 <style>
 :global {
+/* On the page, not the pill: a wheel wears them outside a nest too. */
+:root {
+	--pill-corner-radius: 16px;
+	--pill-edge: 1.5px;
+}
 [data-pill-frame], [data-nesting], [data-pill-foot] {
 	/* Chris: pill spacing */
 	--nest-inset: 16px;
@@ -16,8 +21,6 @@
 	--pill-chevron-ink-height: calc(var(--pill-chevron-size) * 17 / 24);
 	--pill-corner-chevron-gap: .16em;
 	--pill-icon-size: 34px;
-	--pill-corner-radius: 16px;
-	--pill-edge: 1.5px;
 	--pill-placard-gap: 1em;
 
 	--pill-leading-space: .75em;

@@ -17,7 +17,7 @@ let {
 	scrollLocked = false,
 	art,
 	actions,
-	footer,
+	dock,
 	children,
 }: {
 	bbox: { minX: number; minY: number; maxX: number; maxY: number };
@@ -37,16 +37,19 @@ let {
 	art?: { src: string } | { emoji: string };
 	/** Its buttons, top right. */
 	actions?: Snippet;
-	/** Held at the bottom while the rest scrolls. */
-	footer?: Snippet;
+	/** Across the whole map, along its floor: the card stays clear of it. */
+	dock?: Snippet;
 	children: Snippet;
 } = $props();
 
 const TOP_RESERVE = 150;
 const FLOOR_GAP = 8;
+/** A picked pin pops this far over the dock's edge, and the card clears that. */
+const DOCK_GAP = 24;
 
 let contentWidth = $state(0);
 let scale = $state(1);
+let dockHeight = $state(0);
 let el = $state<HTMLDivElement | null>(null);
 
 // No map canvas (the v2preview page stages the shell alone) means no tab bar to clear.
@@ -70,6 +73,11 @@ function crowExclusion(): { left: number; top: number; bottom: number } | null {
 	return { left: (cr.left - hr.left) * s, top: (cr.top - hr.top) * s, bottom: (cr.bottom - hr.top) * s };
 }
 
+// Read again as the map moves: the shovel can still be sliding in when the card opens.
+const floor = $derived.by(() => {
+	void bbox;
+	return floorReserve();
+});
 const placement = $derived({
 	bbox,
 	containerWidth,
@@ -79,7 +87,7 @@ const placement = $derived({
 	cardWidth: cardWidth * scale,
 	topReserve: TOP_RESERVE,
 	topWall: readTopBarH() + FLOOR_GAP,
-	bottomReserve: floorReserve(),
+	bottomReserve: floor + (dock ? dockHeight + DOCK_GAP : 0),
 	crow: crowExclusion(),
 });
 const bounds = $derived(placePopover(placement));
@@ -168,12 +176,12 @@ $effect(() => {
 				<span class="rt-fmp-acts">{@render actions?.()}</span>
 			</div>
 			<div class="rt-fmp-body">{@render children()}</div>
-			{#if footer}<div class="rt-fmp-foot">{@render footer()}</div>{/if}
 		{:else}
 			{@render children()}
 		{/if}
 	</div>
 </div>
+{#if dock}<div class="rt-fmp-dock" style:bottom="{floor}px" bind:offsetHeight={dockHeight}>{@render dock()}</div>{/if}
 
 <style>
 	@keyframes rt-fmp-in {
@@ -204,6 +212,12 @@ $effect(() => {
 		display: flex;
 		flex-direction: column;
 		pointer-events: none;
+	}
+	.rt-fmp-dock {
+		position: absolute;
+		inset-inline: 4px;
+		z-index: 18;
+		animation: rt-fmp-in 0.15s ease-out;
 	}
 	.rt-fmp-lane--above {
 		flex-direction: column-reverse;
@@ -248,15 +262,14 @@ $effect(() => {
 		gap: var(--rt-space-2);
 		margin-right: calc(var(--rt-space-2) - 5px);
 	}
-	/* Framed: only the middle scrolls, between the header and the footer. */
+	/* Framed: only what is under the header scrolls. */
 	.rt-fmp--framed {
 		display: flex;
 		flex-direction: column;
 		gap: var(--rt-space-2);
 		overflow: hidden;
 	}
-	.rt-fmp-hdr,
-	.rt-fmp-foot {
+	.rt-fmp-hdr {
 		flex: none;
 	}
 	.rt-fmp-art {

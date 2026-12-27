@@ -45,16 +45,17 @@ describe("MapPopoverShell", () => {
 		expect(card.classList.contains("rt-fmp--locked")).toBe(false);
 	});
 
-	it("frames a thing: its buttons over the window, its rows inside it, its palette under it", () => {
+	it("frames a thing: its buttons over the window, its rows inside it, its palette on the map's floor, clear of the card", () => {
 		const slot = (cls: string) => createRawSnippet(() => ({ render: () => `<i class="${cls}"></i>` }));
 		const { container } = render(MapPopoverShell, {
 			bbox, containerWidth: W, containerHeight: H, art: { emoji: "x" },
-			actions: slot("act"), footer: slot("palette"), children,
+			actions: slot("act"), dock: slot("palette"), children,
 		});
-		const [header, body, foot] = [".rt-fmp-hdr", ".rt-fmp-body", ".rt-fmp-foot"].map((s) => container.querySelector(s)!);
+		const [header, body, foot] = [".rt-fmp-hdr", ".rt-fmp-body", ".rt-fmp-dock"].map((s) => container.querySelector(s)!);
 		expect(header!.querySelector(".act")).not.toBeNull();
 		expect([...body!.children].map((el) => el.className)).toEqual(["body"]);
 		expect(foot!.querySelector(".palette")).not.toBeNull();
+		expect(foot!.closest(".rt-fmp")).toBeNull();
 	});
 
 	// The idle Learn lesson finds an open sheet by this role; without it, it played over a fresh cache's sheet and closed it.
