@@ -1,4 +1,5 @@
-<!-- The one count badge: one size everywhere, its centre on the top right corner of what it wraps. -->
+<!-- The one count badge: one size everywhere, on the top right corner of what it wraps. A wide count grows in over the
+     art, never out over the title beside it. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
 
@@ -21,9 +22,9 @@ let { count, children }: { count: number | undefined; children: Snippet } = $pro
 .counted:has(> .count:only-child) { inline-size: var(--pill-icon-size); block-size: var(--pill-icon-size); }
 .count {
 	position: absolute;
-	inset: 0 0 auto auto;
+	inset: 0 -8px auto auto;
 	z-index: 1;
-	translate: 50% -50%;
+	translate: 0 -50%;
 	display: grid;
 	place-items: center;
 	min-inline-size: 16px;
