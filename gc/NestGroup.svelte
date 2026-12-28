@@ -114,10 +114,10 @@ let headingBox = $state<DOMRectReadOnly>();
     z-index: 2;
 }
 .branch > .ng, .after {
-    --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-heading-height));
+    --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-rise) + var(--nest-heading-height));
     --nest-scroll-padding: 0px;
 }
-.branch > .ng { isolation: isolate; }
+.branch > .ng { isolation: isolate; padding-block-start: var(--nest-drop); }
 .after { min-inline-size: 0; }
 .after:empty { display: none; }
 .branch > .nest > [data-nest-tracer] {
@@ -125,10 +125,13 @@ let headingBox = $state<DOMRectReadOnly>();
 }
 .branch {
     --nest-parent-offset: var(--nest-sticky-offset, 0px);
+    /* How far a heading's art stands over its top edge, and its words hang under its bottom one: a heading that does sets them. */
+    --nest-rise: 0px;
+    --nest-drop: 0px;
 }
 .heading {
     position: sticky;
-    inset-block-start: var(--nest-parent-offset);
+    inset-block-start: calc(var(--nest-parent-offset) + var(--nest-rise));
     z-index: 1;
     min-inline-size: 0;
 }
@@ -142,7 +145,7 @@ let headingBox = $state<DOMRectReadOnly>();
     z-index: -1;
 }
 .heading:global([data-nest-pinned])::before {
-    inset-block-start: calc(-1 * var(--nest-scroll-padding, 0px));
+    inset-block-start: calc(-1 * (var(--nest-scroll-padding, 0px) + var(--nest-rise)));
     box-shadow: 0 0 0 100vmax var(--nest-surface, var(--rt-bg));
     clip-path: inset(0 -100vmax);
 }
