@@ -1080,6 +1080,7 @@ import type { Snippet } from "svelte";
 
 let {
     appearance: presentation,
+    depth = listDepth(),
     major = false,
     open,
     ontoggle,
@@ -1104,6 +1105,8 @@ let {
     ontick,
 }: {
     appearance?: PillAppearance | SteelAppearance | SwipeAppearance;
+    /** Told to a nest's heading, which stands one level above the list it is drawn from. */
+    depth?: number;
     major?: boolean;
     /** Set on a pill with children: draws the left chevron. `null` keeps the chevron's space, empty, so a
      *  childless pill lines up with its folding siblings. */
@@ -1147,12 +1150,11 @@ let {
 const swipe = $derived(presentation?.variant === "swipe");
 const appearance = $derived(presentation?.variant === "steel" || presentation?.variant === "swipe" ? undefined : presentation);
 const steelRow = $derived(presentation?.variant === "steel" ? presentation : undefined);
-const depth = listDepth();
-const nestColour = depthColour(Math.max(1, depth));
+const nestColour = $derived(depthColour(Math.max(1, depth)));
 const borderColour = $derived(swipe ? "var(--nested-colour, var(--row-track))" : appearance ? appearance.color : steelRow ? `var(--nested-colour, ${nestColour})` : depthColour(depth));
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
-const height = `${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`;
+const height = $derived(`${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`);
 const chevron = $derived(!!ongo && !steel && !bare);
 const id = $props.id();
 const split = $derived(!!(appearance?.expand || appearance?.go));
