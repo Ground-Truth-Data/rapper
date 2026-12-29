@@ -1,6 +1,6 @@
 // Two sites share one server; this is the only place that says which is which. `pages` are public URLs (the sitemap); `app` is served but never advertised.
 
-import rtLogo from "$rt/assets/ReTreever_logo_sm.webp";
+import rtLogo from "$rt/assets/ReTreever_favicon_64.png";
 
 export type SiteId = "retreever" | "admin";
 

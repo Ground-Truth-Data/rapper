@@ -26,6 +26,7 @@ let {
 	purposes = {},
 	onPickTable,
 	seats,
+	full: startFull = true,
 }: {
 	tables: TableFill[];
 	links: SchemaLink[];
@@ -36,6 +37,8 @@ let {
 	onPickTable?: (model: string) => void;
 	/** A fixed seating plan: column title → its tables, top to bottom. */
 	seats?: Readonly<Record<string, readonly string[]>>;
+	/** Opens filling the window; false opens inside its parent, full screen one press away. */
+	full?: boolean;
 } = $props();
 
 // Fixed sizes in sheet units; the sheet scales as a whole so rendering never
@@ -287,7 +290,8 @@ $effect(() => {
 
 // Fills the window, not the screen: the Fullscreen API refuses without a click,
 // and the map opening whole is the point of the page.
-let full = $state(true);
+// svelte-ignore state_referenced_locally
+let full = $state(startFull);
 // The ResizeObserver fits only once, so entering and leaving re-fit here.
 function toggleFull() {
 	full = !full;

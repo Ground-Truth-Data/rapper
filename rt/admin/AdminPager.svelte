@@ -25,6 +25,8 @@ type Props = {
 	rowsOnPage: number;
 	/** Total rows in the table, when known. */
 	total?: number | null;
+	/** The total is the planner's estimate, not a count: shown as "about", with an "estimate" tag. */
+	totalIsEstimate?: boolean;
 	/** Whether a further page exists. */
 	hasMore: boolean;
 	/** Builds the href for a page index — the caller owns its URL shape. */
@@ -41,6 +43,7 @@ let {
 	pageSize,
 	rowsOnPage,
 	total,
+	totalIsEstimate = false,
 	hasMore,
 	href,
 	onPageSize,
@@ -92,10 +95,10 @@ const atStart = $derived(page === 0);
 					aria-label="Rows per page"
 					onblur={commitSize}
 					onkeydown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-				/>{#if total != null}&nbsp;of {total.toLocaleString()}{/if}
+				/>{#if total != null}&nbsp;of {totalIsEstimate ? "about " : ""}{total.toLocaleString()}{/if}{#if totalIsEstimate}<span class="pg-estimate">estimate</span>{/if}
 			{:else}
 				<!-- `&nbsp;`, not a plain space: Svelte trims whitespace at a block start, so a newline after {#if} runs the words together. -->
-				rows {first.toLocaleString()}–{last.toLocaleString()}{#if total != null}&nbsp;of {total.toLocaleString()}{/if}
+				rows {first.toLocaleString()}–{last.toLocaleString()}{#if total != null}&nbsp;of {totalIsEstimate ? "about " : ""}{total.toLocaleString()}{/if}{#if totalIsEstimate}<span class="pg-estimate">estimate</span>{/if}
 			{/if}
 		</span>
 
@@ -167,6 +170,14 @@ const atStart = $derived(page === 0);
 	.pagesize:focus-visible {
 		outline: 1px solid var(--at-gold, #eab627);
 		outline-offset: 1px;
+	}
+	.pg-estimate {
+		margin-left: 6px;
+		padding: 1px 6px;
+		border: 1px solid var(--at-line-strong, rgba(255, 255, 255, 0.2));
+		border-radius: 999px;
+		font-size: 11px;
+		font-style: italic;
 	}
 	.pg-meta {
 		font-size: 12.5px;

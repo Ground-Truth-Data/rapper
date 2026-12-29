@@ -301,6 +301,7 @@ export const RETREEVER_ENTITIES = [
 	"ObservationTable",
 	"FoundrRunTable",
 	"ScoreRunTable",
+	"ScoreSnapshotTable",
 	"DriftEventTable",
 ] as const;
 
