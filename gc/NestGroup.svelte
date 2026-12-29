@@ -107,13 +107,15 @@ let headingBox = $state<DOMRectReadOnly>();
 }
 .nest > [data-nest-tracer] {
     position: absolute;
-    inset-block: calc(-1 * var(--nest-gap, var(--nest-row-gap))) 0;
+    inset-block: calc(-1 * var(--nest-gap, var(--nest-row-gap))) calc(-1 * var(--nest-tail, 0px));
     inset-inline-start: calc(var(--nest-inset) / 2);
     border-inline-start: 1.5px dashed var(--c);
     pointer-events: none;
     /* Over the frozen rows inside its nest, whose surface runs the full width. */
     z-index: 2;
 }
+/* Only the outermost line runs on. */
+.nest > :not([data-nest-tracer]) { --nest-tail: 0px; }
 .branch > .ng, .after {
     --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-rise) + var(--nest-heading-height));
     --nest-scroll-padding: 0px;

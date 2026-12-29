@@ -44,7 +44,7 @@ let {
 
 const TOP_RESERVE = 150;
 const FLOOR_GAP = 8;
-/** A picked pin pops this far over the dock's edge. */
+/** A picked pin pops this far over the dock's edge, onto the card under its bottom bronze line. */
 const DOCK_GAP = 32;
 
 let contentWidth = $state(0);
@@ -240,7 +240,7 @@ $effect(() => {
 		--fmp-window-bg: #0b0b0b;
 		--fmp-bronze: #b0835c;
 		position: relative;
-		padding: var(--fmp-pad-block) var(--fmp-pad);
+		padding: var(--fmp-pad-block) var(--fmp-pad) calc(var(--fmp-pad-block) + var(--fmp-under, 0px));
 		flex: none;
 		max-height: var(--fmp-max);
 		pointer-events: auto;
@@ -297,7 +297,9 @@ $effect(() => {
 		--nest-scroll-padding: var(--fmp-window-pad);
 		--nest-scroll-edge: var(--fmp-window-pad);
 		margin-inline: calc(-1 * var(--fmp-pad));
-		padding: var(--fmp-window-pad) 0 calc(var(--fmp-window-pad) + var(--fmp-under, 0px));
+		padding: var(--fmp-window-pad) 0 0;
+		/* The sleeve's own padding is the gap under its last row; the dotted line runs through it to the bronze one. */
+		--nest-tail: var(--sleeve-inset);
 		scroll-padding-block-start: var(--fmp-window-pad);
 		border-block: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);
