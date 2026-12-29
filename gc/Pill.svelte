@@ -3,7 +3,8 @@
 /* On the page, not the pill: a wheel wears them outside a nest too. */
 :root {
 	--pill-corner-radius: 16px;
-	--pill-edge: 1.5px;
+	/* Every row pill's border. No kind of pill sets its own. */
+	--pill-edge: 2px;
 }
 [data-pill-frame], [data-nesting], [data-pill-foot] {
 	/* Chris: pill spacing */
@@ -83,7 +84,7 @@
 :is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
 }
-/* Every pill's inside: its level's colour, as its border is. No kind of pill sets its own. */
+/* Every pill's inside: its level's colour, as its border is. Only a swipe row differs: a dark card on a track of its level's colour. */
 :where([data-pill-frame], [data-pinrow], [data-pill-foot]) {
     --pill-floor: #1c1c1c;
     --pill-inside: linear-gradient(180deg, color-mix(in srgb, var(--c) 35%, var(--pill-floor)), var(--pill-floor));
@@ -272,7 +273,6 @@
 /* Selection paint stays inside the pill; the export checkbox stays in the outer rail. */
 :where([data-pill-frame]).np--glow {
     --r: 20px;
-    --bw: 2px;
 }
 :where([data-pill-frame]).np--glow:not(.np--tick) {
     overflow: hidden;
@@ -773,23 +773,21 @@
 :where([data-pill-frame][data-variant="steel"]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-variant="steel"]) .attribution:empty { display: none; }
 :where([data-pill-frame]):is(.steel-row, .swipe-row) {
-    --steel-edge: calc(1em / 12);
     position: relative;
     inline-size: 100%;
     box-sizing: border-box;
-    border: var(--steel-edge) solid var(--c);
+    border: var(--pill-edge) solid var(--c);
     border-radius: var(--pill-outer-radius);
 }
-/* The card sits in a groove, and the track's right end holds the grip. In a nest its edge is every pill's; Bags keeps its own. */
+/* The card sits in a groove, and the track's right end holds the grip. The track is solid in its level's colour. */
 :where([data-pill-frame]).swipe-row {
-    --steel-edge: 1px;
+    background: var(--c);
     --swipe-groove: 4px;
     --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
-    padding: calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-end) - var(--steel-edge)) calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-groove) - var(--steel-edge));
+    padding: calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-end) - var(--pill-edge)) calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-groove) - var(--pill-edge));
 }
-:where([data-nesting] [data-pill-frame]).swipe-row { --steel-edge: var(--pill-edge); }
 :where([data-pill-frame]).steel-row {
-    --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
+    --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--pill-edge));
     --pill-outer-radius: var(--pill-corner-radius);
     --mvc-content-top: .4em;
     display: flex;

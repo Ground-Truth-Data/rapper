@@ -6,7 +6,9 @@
 	--swipe-end: 22px;
 }
 
+/* A page's own list, Bags' or Quality's: its rows hang from no pill, so their track is grey. */
 .row-drag-surface {
+	--nested-colour: #666;
 	padding: 0;
 	margin: 0;
 	pointer-events: auto;
@@ -48,17 +50,13 @@
 	width: 4px;
 	height: 4px;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--c) 60%, transparent);
+	background: rgba(0, 0, 0, 0.35);
 }
 
 /* Swipe colours: bagging=GOLD (right, unbagged), unbagging=ORANGE (left, bagged), wrong-way=RED, bagged-rest=GOLD tint. The drag-surface gold wash is separate — always gold, not the directional signal. */
 
 [data-swipe="rest"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.35);
-}
-
-/* A delivered box in a cache keeps its level's edge; a bagged or finished row is gold all round. */
-.row-drag-surface [data-swipe="rest"] > .swipe-row {
 	border-color: rgba(255, 215, 0, 0.5);
 }
 
@@ -85,7 +83,7 @@
 	padding: 0.45rem 0.15rem 0.45rem 0.25rem;
 	box-sizing: border-box;
 	width: 100%;
-	background: var(--pill-inside);
+	background: var(--rt-bg-card);
 	box-shadow:
 		inset 0 0 0 1px var(--rt-highlight),
 		0 0 3px rgba(0, 0, 0, 0.35);
@@ -116,6 +114,11 @@
 .box-band [data-head="count"] {
 	font-size: var(--box-font-3);
 	line-height: 1.1;
+}
+
+/* Bagged, delivered or filed. */
+.row-card--bagged {
+	background: #2e2e2e;
 }
 
 /* A layer only while a finger moves it: a resting one keeps the raster of wherever the row first stood, so its
