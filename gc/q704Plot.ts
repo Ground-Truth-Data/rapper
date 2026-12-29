@@ -7,6 +7,9 @@ export const PLOT_RADIUS: PlotRadius = 3.99;
 /** The target density (stems/ha) when a block or survey names none. */
 export const DEFAULT_DENSITY = 1800;
 
+/** The density to judge by: the stored target, or the default when none is stored (0 and null both mean none). */
+export const targetDensity = (stored: number | null | undefined): number => stored || DEFAULT_DENSITY;
+
 export function plotArea(radius: PlotRadius): number {
 	return Math.PI * radius * radius;
 }
