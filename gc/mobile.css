@@ -317,9 +317,9 @@ u {
 }
 
 /* Reuse .rt-popover-surface for every card — don't duplicate this CSS per popover. */
-/* Where a scrolling list is cut off inside a drawer or a sheet. */
-.cut-top {
-	border-top: 1px solid color-mix(in srgb, var(--rt-bronze) 55%, transparent);
+/* A list that scrolls inside a drawer or a sheet: the lines it is cut off at. */
+.cut-list {
+	border-block: 1px solid color-mix(in srgb, var(--rt-bronze) 55%, transparent);
 }
 
 .rt-popover-surface {
