@@ -780,13 +780,14 @@
     border: var(--steel-edge) solid var(--c);
     border-radius: var(--pill-outer-radius);
 }
-/* The card sits in a groove, and the track's right end holds the grip. */
+/* The card sits in a groove, and the track's right end holds the grip. In a nest its edge is every pill's; Bags keeps its own. */
 :where([data-pill-frame]).swipe-row {
     --steel-edge: 1px;
     --swipe-groove: 4px;
     --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
     padding: calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-end) - var(--steel-edge)) calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-groove) - var(--steel-edge));
 }
+:where([data-nesting] [data-pill-frame]).swipe-row { --steel-edge: var(--pill-edge); }
 :where([data-pill-frame]).steel-row {
     --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
     --pill-outer-radius: var(--pill-corner-radius);
