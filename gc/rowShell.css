@@ -55,7 +55,11 @@
 
 [data-swipe="rest"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.35);
-	--row-track: rgba(255, 215, 0, 0.5);
+}
+
+/* A delivered box in a cache keeps its level's edge; a bagged or finished row is gold all round. */
+.row-drag-surface [data-swipe="rest"] > .swipe-row {
+	border-color: rgba(255, 215, 0, 0.5);
 }
 
 [data-swipe="left"] > .swipe-row {

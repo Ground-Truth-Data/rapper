@@ -258,7 +258,7 @@
 					{@const shown = isOpen(entry, i, v.panels.length)}
 					{@const name = `${v.title} ${i + 1}`}
 					<div class="entry" data-entry={i + 1}>
-						<HollowPill open={shown} ontoggle={() => (open[entry.p.id] = !shown)}>
+						<HollowPill depth={1} open={shown} ontoggle={() => (open[entry.p.id] = !shown)}>
 							{name}
 							{#snippet values()}
 								<span class="summary" data-summary>{summary(entry.items)}</span>

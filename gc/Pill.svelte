@@ -1060,7 +1060,7 @@ type SteelAppearance = {
     expandChevron: boolean;
     drawerChevron: boolean;
 };
-/** A track for a card that slides in it, in its nest's colour; outside a nest, plain grey. */
+/** A track for a card that slides in it, in its nest's colour. */
 type SwipeAppearance = { variant: "swipe" };
 
 const STILL = Symbol("pill-still");
@@ -1146,8 +1146,7 @@ let {
 const swipe = $derived(presentation?.variant === "swipe");
 const appearance = $derived(presentation?.variant === "steel" || presentation?.variant === "swipe" ? undefined : presentation);
 const steelRow = $derived(presentation?.variant === "steel" ? presentation : undefined);
-const nestColour = $derived(depthColour(Math.max(1, depth)));
-const borderColour = $derived(swipe ? "var(--nested-colour, var(--row-track))" : appearance ? appearance.color : steelRow ? `var(--nested-colour, ${nestColour})` : depthColour(depth));
+const borderColour = $derived(swipe || steelRow ? "var(--nested-colour)" : appearance ? appearance.color : depthColour(depth));
 const glow = $derived(!steel && !!(ontoggle || ongo));
 // Shorter a level down, ending on 42.
 const height = $derived(`${[54, 48, 42][Math.min(Math.max(depth, 1), 3) - 1]}px`);
