@@ -44,7 +44,7 @@ let {
 
 const TOP_RESERVE = 150;
 const FLOOR_GAP = 8;
-/** A picked pin pops this far over the dock's edge, onto the card under its bottom bronze line. */
+/** A picked pin pops this far over the dock's edge, onto the card's corner. */
 const DOCK_GAP = 32;
 
 let contentWidth = $state(0);
@@ -168,7 +168,6 @@ $effect(() => {
 		class:rt-fmp--fill={fill}
 		class:rt-fmp--framed={!!art}
 		style:padding={padding === undefined ? undefined : `${padding}px`}
-		style:--fmp-under={dock && geom.side === "below" ? `${DOCK_GAP / scale}px` : undefined}
 		bind:offsetWidth={contentWidth}
 		bind:offsetHeight={cardHeight}
 		bind:this={el}
@@ -236,11 +235,10 @@ $effect(() => {
 		--fmp-pad-block: 8px;
 		--fmp-emoji: 28px;
 		--fmp-thumb-r: 4px;
-		--fmp-window-pad: 14px;
 		--fmp-window-bg: #0b0b0b;
 		--fmp-bronze: #b0835c;
 		position: relative;
-		padding: var(--fmp-pad-block) var(--fmp-pad) calc(var(--fmp-pad-block) + var(--fmp-under, 0px));
+		padding: var(--fmp-pad-block) var(--fmp-pad);
 		flex: none;
 		max-height: var(--fmp-max);
 		pointer-events: auto;
@@ -272,6 +270,7 @@ $effect(() => {
 		display: flex;
 		flex-direction: column;
 		gap: var(--rt-space-2);
+		padding-block-end: 0;
 		overflow: hidden;
 	}
 	.rt-fmp-hdr {
@@ -290,18 +289,13 @@ $effect(() => {
 		gap: var(--rt-space-2);
 		margin-left: auto;
 	}
-	/* The window: thin bronze lines top and bottom, sunk in its shadow. It runs to the frame; the
-	   sleeve it holds brings its own side padding. */
+	/* The window: a thin bronze line on top, the card's own gold edge below. The sleeve it holds brings its own padding. */
 	.rt-fmp-body {
 		--nest-surface: var(--fmp-window-bg);
-		--nest-scroll-padding: var(--fmp-window-pad);
-		--nest-scroll-edge: var(--fmp-window-pad);
 		margin-inline: calc(-1 * var(--fmp-pad));
-		padding: var(--fmp-window-pad) 0 0;
-		/* The sleeve's own padding is the gap under its last row; the dotted line runs through it to the bronze one. */
+		/* The sleeve's own padding is the gap under its last row; the dotted line runs through it to the gold edge. */
 		--nest-tail: var(--sleeve-inset);
-		scroll-padding-block-start: var(--fmp-window-pad);
-		border-block: 1.5px solid var(--fmp-bronze);
+		border-block-start: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);
 		box-shadow:
 			inset 0 10px 14px -8px rgba(0, 0, 0, 0.9),
