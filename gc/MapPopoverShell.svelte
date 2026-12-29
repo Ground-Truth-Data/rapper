@@ -37,7 +37,7 @@ let {
 	art?: { src: string } | { emoji: string };
 	/** Its buttons, top right. */
 	actions?: Snippet;
-	/** Across the whole map, touching the card's bottom edge; along the floor when the card is above its anchor. */
+	/** Across the whole map, a row's gap under the card; along the floor when the card is above its anchor. */
 	dock?: Snippet;
 	children: Snippet;
 } = $props();
@@ -105,7 +105,7 @@ const laneStyle = $derived(
 );
 const gapStyle = $derived(`flex:0 ${isPoint ? 0 : 1} ${gap}px`);
 
-const dockPlace = $derived(geom.side === "below" ? `top:${geom.edge + cardHeight * scale}px` : `bottom:${floor}px`);
+const dockPlace = $derived(geom.side === "below" ? `top:${geom.edge + cardHeight * scale}px;margin-block-start:var(--nest-row-gap)` : `bottom:${floor}px`);
 
 const leader = $derived(isPoint ? leaderLine(bbox, geom) : null);
 
