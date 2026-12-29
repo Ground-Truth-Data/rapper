@@ -4,11 +4,12 @@
 /* What the track keeps free at its right end, for the grip. */
 :root {
 	--swipe-end: 22px;
+	--swipe-track: #666;
 }
 
-/* A page's own list, Bags' or Quality's: its rows hang from no pill, so their track is grey. */
+/* A page's own list, Bags' or Quality's: its rows hang from no pill, so their edge is the track's grey, gold once swiped. */
 .row-drag-surface {
-	--nested-colour: #666;
+	--nested-colour: var(--swipe-track);
 	padding: 0;
 	margin: 0;
 	pointer-events: auto;
@@ -57,17 +58,18 @@
 
 [data-swipe="rest"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.35);
-	border-color: rgba(255, 215, 0, 0.5);
 }
 
 [data-swipe="left"] > .swipe-row {
 	background: color-mix(in srgb, var(--rust) 50%, transparent);
-	border-color: var(--rust);
 }
 
 [data-swipe="right"] > .swipe-row {
 	background: rgba(255, 215, 0, 0.5);
-	border-color: rgba(255, 215, 0, 0.7);
+}
+
+.row-drag-surface :is([data-swipe="rest"], [data-swipe="right"]) > .swipe-row {
+	border-color: rgba(255, 215, 0, 0.5);
 }
 
 [data-swipe="refused"] > .swipe-row {

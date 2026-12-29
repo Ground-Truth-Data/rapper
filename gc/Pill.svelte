@@ -84,7 +84,7 @@
 :is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
 }
-/* Every pill's inside: its level's colour, as its border is. Only a swipe row differs: a dark card on a track of its level's colour. */
+/* Every pill's inside: its level's colour, as its border is. Only a swipe row differs: a dark card on a grey track, gold once swiped. */
 :where([data-pill-frame], [data-pinrow], [data-pill-foot]) {
     --pill-floor: #1c1c1c;
     --pill-inside: linear-gradient(180deg, color-mix(in srgb, var(--c) 35%, var(--pill-floor)), var(--pill-floor));
@@ -779,9 +779,9 @@
     border: var(--pill-edge) solid var(--c);
     border-radius: var(--pill-outer-radius);
 }
-/* The card sits in a groove, and the track's right end holds the grip. The track is solid in its level's colour. */
+/* The card sits in a groove, and the track's right end holds the grip. The edge is its level's colour. */
 :where([data-pill-frame]).swipe-row {
-    background: var(--c);
+    background: var(--swipe-track);
     --swipe-groove: 4px;
     --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
     padding: calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-end) - var(--pill-edge)) calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-groove) - var(--pill-edge));
