@@ -290,14 +290,14 @@ $effect(() => {
 		gap: var(--rt-space-2);
 		margin-left: auto;
 	}
-	/* The window: thin bronze lines top and bottom, sunk in its shadow. It runs to the frame and pads what it holds. */
+	/* The window: thin bronze lines top and bottom, sunk in its shadow. It runs to the frame; the
+	   sleeve it holds brings its own side padding. */
 	.rt-fmp-body {
 		--nest-surface: var(--fmp-window-bg);
 		--nest-scroll-padding: var(--fmp-window-pad);
 		--nest-scroll-edge: var(--fmp-window-pad);
-		--wall: calc(2 * var(--fmp-pad));
 		margin-inline: calc(-1 * var(--fmp-pad));
-		padding: var(--fmp-window-pad) var(--wall) calc(var(--fmp-window-pad) + var(--fmp-under, 0px));
+		padding: var(--fmp-window-pad) 0 calc(var(--fmp-window-pad) + var(--fmp-under, 0px));
 		scroll-padding-block-start: var(--fmp-window-pad);
 		border-block: 1.5px solid var(--fmp-bronze);
 		background: var(--fmp-window-bg);
