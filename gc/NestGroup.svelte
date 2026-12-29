@@ -59,8 +59,8 @@ type Hung = {
     after?: Snippet;
     parentDepth?: number;
 };
-/** A list at the top of its screen hangs from nothing and has no line. */
-type Top = { top: true; header?: never; children: Snippet<[number]>; after?: never; parentDepth?: never };
+/** A list at the top of its screen hangs from nothing and has no line. Nor does one told its level, inside the nest that has it. */
+type Top = { top: true; header?: never; children: Snippet<[number]>; after?: never; parentDepth?: number };
 
 let { children, header, after, parentDepth }: Hung | Top = $props();
 
