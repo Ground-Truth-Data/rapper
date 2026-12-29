@@ -48,7 +48,7 @@
 	width: 4px;
 	height: 4px;
 	border-radius: 50%;
-	background: rgba(0, 0, 0, 0.35);
+	background: color-mix(in srgb, var(--c) 60%, transparent);
 }
 
 /* Swipe colours: bagging=GOLD (right, unbagged), unbagging=ORANGE (left, bagged), wrong-way=RED, bagged-rest=GOLD tint. The drag-surface gold wash is separate — always gold, not the directional signal. */
@@ -81,7 +81,7 @@
 	padding: 0.45rem 0.15rem 0.45rem 0.25rem;
 	box-sizing: border-box;
 	width: 100%;
-	background: var(--rt-bg-card);
+	background: var(--pill-inside);
 	box-shadow:
 		inset 0 0 0 1px var(--rt-highlight),
 		0 0 3px rgba(0, 0, 0, 0.35);
@@ -118,10 +118,6 @@
    digits land a pixel off after a sheet slides in or the shell zooms. */
 .row-card--swiping {
 	will-change: transform;
-}
-
-.row-card--bagged {
-	background: #2e2e2e;
 }
 
 /* Gold ring + lift — swipe/bag flourish, expressed as box-shadow so it never shifts layout. */

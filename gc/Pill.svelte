@@ -33,7 +33,6 @@
 	--mvc-pill-time-top: .15em;
 	--mvc-pill-time-drop: .5em;
 
-	--pill-glow-mix: 21%;
 	--pill-active-chevron-left: var(--pill-chevron-left);
 	--pill-tick-w: 1px;
 	--pill-tick-h: .4em;
@@ -83,6 +82,12 @@
 
 :is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
+}
+/* Every pill's inside: its level's colour, as its border is. No kind of pill sets its own. */
+:where([data-pill-frame], [data-pinrow], [data-pill-foot]) {
+    --pill-floor: #1c1c1c;
+    --pill-inside: linear-gradient(180deg, color-mix(in srgb, var(--c) 35%, var(--pill-floor)), var(--pill-floor));
+    background: var(--pill-inside);
 }
 :where([data-pill-frame])[data-mvc-pill] {
 	--display: flex;
@@ -172,7 +177,6 @@
     min-height: calc(var(--h) * var(--pill-scale, 1));
     border: var(--bw) solid var(--c);
     border-radius: var(--r);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, #000), #1c1c1c);
     color: var(--rt-fg);
     font-family: var(--rt-font-display);
     font-size: calc(20px * var(--pill-scale, 1));
@@ -194,7 +198,6 @@
 }
 :where([data-pill-frame]).np--steel {
     min-height: calc(52px * var(--pill-scale, 1));
-    background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%);
     font-size: calc(21px * var(--pill-scale, 1));
 }
 :where([data-pill-frame]).np--steel .np-label {
@@ -571,12 +574,10 @@
 	border-block-start: 0;
 	border-end-start-radius: var(--pill-corner-radius);
 	border-end-end-radius: var(--pill-corner-radius);
-	background: #1c1c1c;
+	background: var(--pill-floor);
 	font-size: 14px;
 }
 :is(.inbox, .rt-fmp) [data-pill-foot] { font-size: 13px; }
-[data-pill-foot][data-foot-fill="steel"] { background: #262626; }
-:where([data-pill-frame]).fill--glow { background: linear-gradient(180deg, color-mix(in srgb, var(--c) var(--pill-glow-mix), #1c1c1c), #1c1c1c); }
 /* The past, pressed into the drawer below the live pills: History's heading, which has no art, and its taller rows. */
 [data-pill-frame][data-mvc-pill].fill--sunken {
     --rim: 50%;
@@ -588,14 +589,12 @@
 [data-pill-frame][data-mvc-pill].fill--sunken:has(> .slot-copy:not(.glyph-off)) { --rim: 24%; --pill-leading-space: 5.5px; min-block-size: 63px; }
 .fill--sunken > .slot-copy.glyph-off .mvc-title-line { font-size: 24px; line-height: 1; color: #d5cbb8; }
 .fill--sunken .slot-art { opacity: 0.7; filter: saturate(0.45); }
-:where([data-pill-frame]).fill--steel { background: linear-gradient(180deg, #2f2f2f 0%, #262626 100%); }
 :where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
 [data-pill-frame][data-pill-type="picked"] { --case: none; color: var(--rt-fg); }
 [data-pill-frame][data-pill-type="add"] { border-style: dashed; }
 :where([data-pill-frame])[data-pill-type="search"] { --r: 999px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; flex: 1; min-width: 0; }
 :where([data-pill-frame]).fill--none { background: none; color: var(--c); }
-:where([data-pill-frame]).fill--dark { background: linear-gradient(180deg, #2f2f2f 0%, #1c1c1c 100%); }
-:where([data-pill-frame]).fill--outline { background: none; color: var(--c); }
+:where([data-pill-frame]).fill--reading { color: var(--c); }
 :where([data-pill-frame]).fill--placard { background: var(--placard-bg); box-shadow: var(--placard-shadow); border-color: transparent; }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
 :where([data-pill-frame]).fill--solid {
@@ -787,7 +786,6 @@
     --swipe-groove: 4px;
     --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
     padding: calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-end) - var(--steel-edge)) calc(var(--swipe-groove) / 2 - var(--steel-edge)) calc(var(--swipe-groove) - var(--steel-edge));
-    background: var(--row-track);
 }
 :where([data-pill-frame]).steel-row {
     --pill-inner-inset: calc(var(--pill-active-placard-gap) + var(--steel-edge));
@@ -798,7 +796,6 @@
     min-block-size: calc(var(--h) * var(--pill-scale, 1));
     padding-block: var(--mvc-content-top);
     padding-inline: var(--pill-active-title-left) var(--pill-title-right);
-    background: #252525;
     color: #fff;
     font: var(--mvc-pill-meta-size)/normal var(--rt-font-meta);
 }
@@ -983,7 +980,6 @@
 
 .rt-side__backdrop .rt-side__lift > .np {
         transform: translate(4px, -3px) scale(1.03);
-        background: #1b1b1b;
         box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85);
     }
 
@@ -1241,6 +1237,6 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 {#if below}
     <div data-pill-joined style:--c={borderColour}>
         {@render frame()}
-        <div data-pill-foot data-foot-fill={steelRow ? "steel" : appearance?.fill}>{@render below()}</div>
+        <div data-pill-foot>{@render below()}</div>
     </div>
 {:else}{@render frame()}{/if}
