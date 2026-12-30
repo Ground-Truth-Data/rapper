@@ -163,6 +163,9 @@ let handleDragged = false;
 function swallow(e: Event) {
 	e.stopPropagation();
 }
+
+/** The handle says OK, or only closes while OK is off. */
+const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
 </script>
 
 <div
@@ -251,11 +254,11 @@ function swallow(e: Event) {
                     handleDragged = Math.abs(dy) >= 6;
                     // A finger that moved gets no click, so a swipe up closes here. A tap waits for its click: closed on
                     // pointerup, that click lands on whatever the drawer uncovered.
-                    if (dy > 20) (onConfirm ?? onClose)();
+                    if (dy > 20) putAway();
                 }}
                 onclick={(e) => {
                     e.stopPropagation();
-                    if (!handleDragged) (onConfirm ?? onClose)();
+                    if (!handleDragged) putAway();
                 }}
             ></button>
         {/if}

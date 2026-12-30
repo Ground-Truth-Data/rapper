@@ -725,8 +725,8 @@
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line { font-family: var(--rt-font-display); font-size: calc(1em * 5 / 3); }
 :where([data-pill-frame][data-mvc-pill]) .mvc-title-line[data-title-fit] { font-size: calc(1em * 5 / 3 * .85); }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed:is(:last-child, :has(+ .half)) { padding-inline-end: var(--pill-time-room); }
-/* French says "maint." for now. */
-:where(html:lang(fr) [data-pill-frame]) { --pill-time-room: 3.8em; }
+/* French says "maint." for now. No :where: it has to beat the room every pill starts with. */
+html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
 /* The time has the corner to itself: what trails the name stands clear of it. */
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .end { margin-inline-end: var(--pill-time-room); }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
