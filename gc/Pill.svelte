@@ -5,6 +5,11 @@
 	--pill-corner-radius: 16px;
 	/* Every row pill's border. No kind of pill sets its own. */
 	--pill-edge: 2px;
+	/* The paper look: the 704 form's own white and black, in the fonts it is typed in. */
+	--pill-paper: #ffffff;
+	--pill-paper-ink: #1a1a1a;
+	--pill-paper-label: 700 12px/14px Arial, Helvetica, sans-serif;
+	--pill-paper-number: 700 21px/25px "Courier New", Courier, monospace;
 }
 [data-pill-frame], [data-nesting], [data-pill-foot] {
 	/* Chris: pill spacing */
@@ -578,6 +583,15 @@
 [data-pill-frame][data-mvc-pill].fill--sunken:has(> .slot-copy:not(.glyph-off)) { --rim: 24%; --pill-leading-space: 5.5px; min-block-size: 63px; }
 .fill--sunken > .slot-copy.glyph-off .mvc-title-line { font-size: 24px; line-height: 1; color: #d5cbb8; }
 .fill--sunken .slot-art { opacity: 0.7; filter: saturate(0.45); }
+[data-pill-frame].fill--paper { --pill-fold-ink: var(--pill-paper-ink); background: var(--pill-paper); color: var(--pill-paper-ink); }
+.fill--paper .mvc-title-line, .fill--paper .mvc-title-line[data-title-fit] { font: var(--pill-paper-label); white-space: normal; }
+.fill--paper > .end { font: var(--pill-paper-number); }
+.fill--paper > .artwork { color: var(--pill-paper-ink); }
+/* What is written goes under its label, the pill's full width. */
+.steel-row.fill--paper { flex-wrap: wrap; row-gap: var(--pill-second-row-gap); padding: var(--pill-active-placard-gap); }
+.steel-row.fill--paper > .steel-copy { flex: 1 0 60%; min-block-size: var(--pill-icon-size); align-content: center; }
+.steel-row.fill--paper > .steel-value { flex: 1 0 100%; margin-inline-start: 0; }
+.steel-row.fill--paper > .artwork { inset-block: var(--pill-active-placard-gap) auto; block-size: var(--pill-icon-size); }
 :where([data-pill-frame])[data-mvc-pill="option"] { color: var(--c); }
 [data-pill-frame][data-pill-type="picked"] { --case: none; color: var(--rt-fg); }
 [data-pill-frame][data-pill-type="add"] { border-style: dashed; }
@@ -1010,6 +1024,7 @@ type SteelAppearance = {
     variant: "steel";
     expandChevron: boolean;
     drawerChevron: boolean;
+    fill?: string;
 };
 /** A track for a card that slides in it, in its nest's colour. */
 type SwipeAppearance = { variant: "swipe" };
@@ -1134,7 +1149,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 <svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
-    class={swipe ? "swipe-row" : steelRow ? "steel-row" : appearance ? "pill fill--" + appearance.fill : "np"}
+    class={swipe ? "swipe-row" : steelRow ? ["steel-row", steelRow.fill && "fill--" + steelRow.fill] : appearance ? "pill fill--" + appearance.fill : "np"}
     class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
     class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
