@@ -3,7 +3,7 @@
 // gets a dotted leader, and a gesture that starts outside the card passes
 // through to the map until every finger lifts.
 import { render } from "@testing-library/svelte";
-import { createRawSnippet } from "svelte";
+import { createRawSnippet, tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import MapPopoverShell from "./MapPopoverShell.svelte";
 import { CARD_WIDTH, placePopover } from "./mapPopoverGeom";
@@ -43,6 +43,16 @@ describe("MapPopoverShell", () => {
 		expect(svg.getAttribute("viewBox")).toBe(`0 0 ${W} ${H}`);
 		expect(svg.querySelector("line")).not.toBeNull();
 		expect(card.classList.contains("rt-fmp--locked")).toBe(false);
+	});
+
+	it("the card's drawn height is its whole share of the map, whatever it is scaled to", async () => {
+		const scaled = document.body.appendChild(document.createElement("style"));
+		scaled.textContent = ".rt-fmp { --popover-scale: 0.8; }";
+		const { container } = render(MapPopoverShell, { bbox, containerWidth: W, containerHeight: H, isPoint: true, children });
+		await tick();
+		const lane = container.querySelector<HTMLElement>(".rt-fmp-lane")!;
+		const { cardMax } = placePopover({ bbox, containerWidth: W, containerHeight: H, isPoint: true, cardWidth: CARD_WIDTH * 0.8, topReserve: 150, topWall: 72, bottomReserve: 8, crow: null });
+		expect(parseFloat(lane.style.getPropertyValue("--fmp-max")) * 0.8).toBeCloseTo(cardMax);
 	});
 
 	it("frames a thing: its buttons over the window, its rows inside it, its palette on the map's floor, clear of the card", () => {

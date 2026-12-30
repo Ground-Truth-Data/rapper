@@ -101,7 +101,7 @@ const geom = $derived(fitContent && contentWidth ? placePopover({
 // shape's gap gives way, so a card taller than its side slides over the shape; a pin's never does, so it never covers the pin.
 const gap = $derived(geom.side === "below" ? geom.edge - geom.laneTop : geom.laneBottom - geom.edge);
 const laneStyle = $derived(
-	`left:${geom.left}px;top:${geom.laneTop}px;height:${geom.laneBottom - geom.laneTop}px;width:${bounds.width}px;--fmp-max:${fill ? geom.maxH / scale : geom.cardMax}px`,
+	`left:${geom.left}px;top:${geom.laneTop}px;height:${geom.laneBottom - geom.laneTop}px;width:${bounds.width}px;--fmp-max:${(fill ? geom.maxH : geom.cardMax) / scale}px`,
 );
 const gapStyle = $derived(`flex:0 ${isPoint ? 0 : 1} ${gap}px`);
 
