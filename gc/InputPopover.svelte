@@ -5,6 +5,7 @@ import { fade, fly, type FadeParams } from "svelte/transition";
 import type { Snippet } from "svelte";
 import { m } from "$parent/src/lib/paraglide/messages";
 import Icon from "$gc/Icon.svelte";
+import Plaque from "$gc/Plaque.svelte";
 import { overlayPortal } from "./overlayPortal";
 import { Z_OVER_HANDS } from "$gc/zTiers";
 
@@ -39,6 +40,8 @@ type Props = {
 	title?: string;
 	// An image drawn before the title.
 	titleSrc?: string;
+	// The title, its picture with it, is a steel button that does this.
+	onTitle?: () => void;
 	// A dim second line under the title (inline header only).
 	subtitle?: string;
 	// A sheet's own big title, with more room above it (inline header only).
@@ -84,6 +87,7 @@ let {
 	children,
 	title,
 	titleSrc,
+	onTitle,
 	subtitle,
 	big,
 	kicker,
@@ -189,7 +193,9 @@ function swallow(e: Event) {
         <div class="cache-popover-scroll rt-scroll-inset">
         {#if confirmLabel}
             <div class="cache-popover-header" class:cache-popover-header--big={big} class:cache-popover-header--action={headerAction}>
-                {#if title}
+                {#if title && onTitle}
+                    <Plaque class="plaque--steel" style="font: inherit" onclick={onTitle}><span class="cache-popover-title cache-popover-title--inline">{#if titleSrc}<img class="cache-popover-title-glyph" src={titleSrc} alt="" />{/if}{title}</span></Plaque>
+                {:else if title}
                     <span class="cache-popover-title cache-popover-title--inline">{#if titleSrc}<img class="cache-popover-title-glyph" src={titleSrc} alt="" />{/if}{#if subtitle}<span class="cache-popover-title-stack">{title}<small>{subtitle}</small></span>{:else}{title}{/if}</span>
                 {:else if kicker}
                     <span class="cache-popover-kicker">{kicker}</span>
@@ -514,6 +520,10 @@ function swallow(e: Event) {
         white-space: nowrap;
         margin-bottom: 0;
         padding-right: 0;
+    }
+    :global(.plaque-trigger) .cache-popover-title {
+        font-size: 1.2rem;
+        padding-left: 0;
     }
     .cache-popover-title-stack {
         display: flex;

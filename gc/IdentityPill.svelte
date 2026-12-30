@@ -42,7 +42,7 @@ const marks = $derived(
 const full = new SvelteSet<string>();
 const still = inPill();
 function read(e: MouseEvent, label: string) {
-    if (nameCut(label) === label) return;
+    if (whole || nameCut(label) === label) return;
     e.stopPropagation();
     if (!full.delete(label)) full.add(label);
 }
