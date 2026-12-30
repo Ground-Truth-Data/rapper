@@ -12,9 +12,9 @@ let props: HTMLAttributes<HTMLElement> = $props();
 <style>
     .tg {
         display: inline-block;
-        width: var(--thing-w, 0.62em);
-        height: 0.95em;
-        margin-right: 0.18em;
+        width: var(--thing-w, 0.63em);
+        height: 0.9em;
+        margin-right: 0.04em;
         flex: none;
         background: currentColor;
         /* Drawn from the box's bottom edge, which is the text baseline: the tree stands on the line. */

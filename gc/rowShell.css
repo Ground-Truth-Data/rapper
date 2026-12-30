@@ -4,6 +4,7 @@
 /* What the track keeps free at its right end, for the grip. */
 :root {
 	--swipe-end: 22px;
+	--swipe-groove: 4px;
 	--swipe-track: #666;
 }
 
@@ -111,12 +112,9 @@
 }
 .box-band [data-head] {
 	color: var(--rt-yellow);
-	font: 600 var(--box-font-1)/1 var(--rt-font-display);
+	font: 600 var(--box-font-2)/1 var(--rt-font-display);
 	letter-spacing: 0.03em;
 	text-transform: lowercase;
-}
-.box-band [data-head="units"] {
-	font-size: var(--box-font-2);
 }
 .box-band [data-head="count"] {
 	font-size: var(--box-font-3);

@@ -226,12 +226,6 @@
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
     white-space: nowrap;
 }
-/* A count is as wide as its block's others, wider only for a longer number (mobile.css .rt-count), with the same
-   inset, so every tree in a block stands on one line. */
-:where([data-pill-frame]).np .np-plac.rt-count {
-    min-width: var(--rt-count-w);
-    padding-inline: calc(12px * var(--pill-scale, 1));
-}
 :where([data-pill-frame]:is(.np,.pill)) .np-btn {
     grid-row: 1;
     z-index: 0;
@@ -783,7 +777,6 @@
 /* The card sits in a groove, and the track's right end holds the grip. The edge is its level's colour. */
 :where([data-pill-frame]).swipe-row {
     background: var(--swipe-track);
-    --swipe-groove: 4px;
     --pill-outer-radius: calc(var(--rt-r) + var(--swipe-groove));
     padding: calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-end) - var(--pill-edge)) calc(var(--swipe-groove) / 2 - var(--pill-edge)) calc(var(--swipe-groove) - var(--pill-edge));
 }
@@ -951,9 +944,8 @@
 /* A bare count in a nest's value slot is its steel readout. */
 .np-tail > .tc[data-quantity] {
     box-sizing: border-box;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: center;
+    align-items: center;
+    justify-content: center;
     inline-size: var(--rt-count-w);
     block-size: calc(42px * var(--pill-scale, 1));
     margin-block: var(--pill-legacy-placard-gap);
@@ -965,12 +957,6 @@
     font-size: calc(24px * var(--pill-scale, 1));
     line-height: 1;
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
-}
-.np-tail > .tc[data-quantity] .tc-n {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-align: right;
 }
 
 /* The rim is the only border drawn, so the two can never sit side by side. */

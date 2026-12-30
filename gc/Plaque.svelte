@@ -137,7 +137,6 @@ holdChips();
 	}
 
 	.plaque--steel {
-		--tree-count-width: 100%;
 		height: auto;
 		min-height: 40px;
 		gap: 8px;
