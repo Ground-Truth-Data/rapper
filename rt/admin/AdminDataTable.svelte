@@ -27,6 +27,7 @@ import {
 } from "./columnPrefs";
 import { frozenLeft } from "./frozenLeft";
 import SegmentedControl from "./SegmentedControl.svelte";
+import { ENGLISH, type TableWords } from "./tableWords";
 
 type Props = {
 	/** Column keys, in display order. */
@@ -75,6 +76,7 @@ type Props = {
 	openKey?: string | null;
 	/** A click or Enter on the row, not on a control inside it — that one is the control's. */
 	onRowClick?: (row: Record<string, unknown>) => void;
+	words?: TableWords;
 };
 let {
 	columns,
@@ -102,6 +104,7 @@ let {
 	detail,
 	openKey = null,
 	onRowClick,
+	words = ENGLISH,
 }: Props = $props();
 
 const CONTROL = "form, button, a, input, select, textarea, label";
@@ -115,11 +118,11 @@ $effect(() => {
 	mode = fitMode(saved);
 });
 
-const MODES = [
-	{ value: "comfort", label: "Comfort" },
-	{ value: "fit", label: "Fit" },
-	{ value: "full", label: "Full" },
-];
+const MODES = $derived([
+	{ value: "comfort", label: words.comfort },
+	{ value: "fit", label: words.fit },
+	{ value: "full", label: words.full },
+]);
 
 let dragCol = $state<string | null>(null);
 let dragOverCol = $state<string | null>(null);
@@ -471,7 +474,7 @@ const numCols = $derived(
 	<SegmentedControl
 		options={MODES}
 		bind:value={mode}
-		label="Table width"
+		label={words.width}
 		name="adt-fit-{prefsKey ?? 'table'}"
 		onchange={() => commitPrefs({ ...colPrefs, fit: mode })}
 	/>

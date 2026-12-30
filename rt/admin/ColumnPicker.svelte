@@ -19,15 +19,17 @@
 import { cubicOut } from "svelte/easing";
 import { fade } from "svelte/transition";
 import { toggleColumn } from "./columnPrefs";
+import { ENGLISH, type TableWords } from "./tableWords";
 
 interface Props {
 	columns: string[];
 	jsonColumns?: string[];
 	hidden: string[];
 	onchange: (hidden: string[]) => void;
+	words?: TableWords;
 }
 
-let { columns, jsonColumns = [], hidden, onchange }: Props = $props();
+let { columns, jsonColumns = [], hidden, onchange, words = ENGLISH }: Props = $props();
 
 let open = $state(false);
 const hiddenSet = $derived(new Set(hidden));
@@ -81,7 +83,7 @@ const hinge = (_node: Element) => ({
 		aria-expanded={open}
 		onclick={() => (open = !open)}
 	>
-		Columns <span class="count">{shownCount}/{columns.length}</span>
+		{words.columns} <span class="count">{shownCount}/{columns.length}</span>
 	</button>
 
 	{#if open}
@@ -96,12 +98,12 @@ const hinge = (_node: Element) => ({
 		<div class="colpick-menu" transition:hinge>
 			<div class="colpick-head">
 				<button type="button" onclick={flipAll}>
-					{allShown ? "Show none" : "Show all"}
+					{allShown ? words.showNone : words.showAll}
 				</button>
 				<!-- The choice is in the address bar, so this is what turns a
 				     view into something you can send. -->
 				<button type="button" class="copy" onclick={copyLink}>
-					{copied ? "Copied ✓" : "Copy link"}
+					{copied ? words.linkCopied : words.copyLink}
 				</button>
 			</div>
 			<ul>
@@ -118,7 +120,7 @@ const hinge = (_node: Element) => ({
 						<!-- Building a two-column report out of thirty-two by
 						     unticking thirty of them is the tedious path nobody
 						     takes twice. -->
-						<button type="button" class="only" onclick={() => only(c)}>only</button>
+						<button type="button" class="only" onclick={() => only(c)}>{words.only}</button>
 					</li>
 				{/each}
 			</ul>

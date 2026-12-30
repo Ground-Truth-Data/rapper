@@ -13,6 +13,7 @@ import {
     rowsToMarkdown,
     type Row,
 } from "./exportRows";
+import { ENGLISH, type TableWords } from "./tableWords";
 
 let {
     columns,
@@ -20,12 +21,14 @@ let {
     selectedRows,
     tableName,
     onClearSelection,
+    words = ENGLISH,
 }: {
     columns: string[];
     filteredRows: Row[];
     selectedRows: Row[];
     tableName: string;
     onClearSelection?: () => void;
+    words?: TableWords;
 } = $props();
 
 let targetRows = $derived(selectedRows.length > 0 ? selectedRows : filteredRows);
@@ -56,7 +59,7 @@ async function doCopy(fmt: "json" | "csv" | "md") {
               ? rowsToCsv(columns, targetRows)
               : rowsToMarkdown(columns, targetRows);
     const ok = await copyText(text);
-    flashLabel(ok ? `✓ copied ${targetRows.length}` : "✗ copy failed");
+    flashLabel(ok ? words.copied(targetRows.length) : words.copyFailed);
     closeMenu();
 }
 
@@ -64,7 +67,7 @@ function doExport(fmt: "csv" | "json") {
     const base = `${tableName || "table"}-${targetRows.length}rows`;
     if (fmt === "csv") downloadText(`${base}.csv`, rowsToCsv(columns, targetRows), "text/csv");
     else downloadText(`${base}.json`, rowsToJson(columns, targetRows), "application/json");
-    flashLabel(`⬇ ${targetRows.length} rows`);
+    flashLabel(words.exported(targetRows.length));
     closeMenu();
 }
 
@@ -82,7 +85,7 @@ const hinge = (_node: Element) => ({
 
 <svelte:window onclick={closeMenu} />
 
-<div class="tt" role="group" aria-label="Copy and export selected rows">
+<div class="tt" role="group" aria-label={words.tools}>
     <div class="tt-btnwrap">
         <button
             type="button"
@@ -90,13 +93,13 @@ const hinge = (_node: Element) => ({
             class:open={openMenu === "copy"}
             onclick={(e) => { e.stopPropagation(); toggle("copy"); }}
         >
-            Copy <span class="caret">▾</span>
+            {words.copy} <span class="caret">▾</span>
         </button>
         {#if openMenu === "copy"}
             <div class="tt-menu" role="menu" transition:hinge>
-                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("json"); }}>Copy as JSON</button>
-                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("csv"); }}>Copy as CSV</button>
-                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("md"); }}>Copy as Markdown</button>
+                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("json"); }}>{words.copyAs("JSON")}</button>
+                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("csv"); }}>{words.copyAs("CSV")}</button>
+                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doCopy("md"); }}>{words.copyAs("Markdown")}</button>
             </div>
         {/if}
     </div>
@@ -108,12 +111,12 @@ const hinge = (_node: Element) => ({
             class:open={openMenu === "export"}
             onclick={(e) => { e.stopPropagation(); toggle("export"); }}
         >
-            Export <span class="caret">▾</span>
+            {words.export} <span class="caret">▾</span>
         </button>
         {#if openMenu === "export"}
             <div class="tt-menu" role="menu" transition:hinge>
-                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doExport("csv"); }}>Export CSV</button>
-                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doExport("json"); }}>Export JSON</button>
+                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doExport("csv"); }}>{words.exportAs("CSV")}</button>
+                <button type="button" role="menuitem" onclick={(e) => { e.stopPropagation(); doExport("json"); }}>{words.exportAs("JSON")}</button>
             </div>
         {/if}
     </div>
@@ -125,7 +128,7 @@ const hinge = (_node: Element) => ({
                 <button type="button" class="tt-clear" onclick={(e) => { e.stopPropagation(); onClearSelection?.(); }}>clear</button>
             {/if}
         {:else}
-            all {filteredRows.length} rows
+            {words.allRows(filteredRows.length)}
         {/if}
     </span>
 
