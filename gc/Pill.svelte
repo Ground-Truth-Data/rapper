@@ -599,6 +599,7 @@
 :where([data-pill-frame]).fill--none { background: none; color: var(--c); }
 :where([data-pill-frame]).fill--reading { color: var(--c); }
 :where([data-pill-frame]).fill--placard { background: var(--rt-btn-neutral-bg); box-shadow: var(--rt-shadow-btn); border-color: transparent; }
+:where([data-pill-frame]).fill--steel { background: var(--rt-btn-neutral-bg); box-shadow: var(--rt-shadow-btn); }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
 :where([data-pill-frame]).fill--solid {
     --fb-hi: color-mix(in srgb, var(--c) 85%, white);
@@ -610,6 +611,7 @@
 }
 /* No glow, in any state: the fancy button's white letterpress haloes every letter on a white pill. */
 :where([data-pill-frame]).fill--solid, :where([data-pill-frame]).fill--solid * { text-shadow: none; }
+[data-pill-frame].fill--solid :is(.second-slot, .relative-time) { color: inherit; }
 :where([data-pill-frame]).pill:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 :where([data-pill-frame]) .chev {
     display: flex;
