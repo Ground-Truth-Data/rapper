@@ -87,6 +87,7 @@ function handleClear() {
 
     .rt-search__input {
         flex: 1;
+        min-width: 0;
         background: transparent;
         border: none;
         outline: none;

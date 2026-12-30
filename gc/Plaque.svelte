@@ -153,7 +153,7 @@ holdChips();
 		text-align: center;
 	}
 	.plaque--steel:not(:has(*)),
-	.plaque-trigger:not([data-cell]) > .plaque--steel > :global(span:not(:has(*))) {
+	.plaque-trigger:not([data-cell]) > .plaque--steel > :global(span:not(:has(*), .display-num)) {
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
