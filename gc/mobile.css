@@ -323,6 +323,13 @@ u {
 .cut-list {
 	border-block: 1px solid color-mix(in srgb, var(--rt-bronze) 55%, transparent);
 }
+/* Its line runs to the walls while its rows stay put. A drawer centres its body, so the wall is half of what is left
+   over, and cqi is drawn at the drawer's own zoom, hence the division; a sheet with a plain padding sets --wall to that. */
+.cut-list--walls {
+	--wall: calc(50cqi / var(--shell-zoom, 1) - 50%);
+	margin-inline: calc(-1 * var(--wall));
+	padding: 6px var(--wall);
+}
 
 .rt-popover-surface {
 	background: var(--rt-popover-glass);
