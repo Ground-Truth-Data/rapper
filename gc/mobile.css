@@ -183,7 +183,7 @@
 
 	--rt-btn-radius: 0.75rem;
 	/* The gold a control turns under the mouse. */
-	--rt-gold-wash: color-mix(in srgb, var(--rt-yellow) 30%, transparent);
+	--rt-gold-wash: color-mix(in srgb, var(--rt-yellow) 15%, transparent);
 	--rt-btn-neutral-bg: linear-gradient(180deg, #606060 0%, #434343 100%);
 	--rt-btn-neutral-bg-hover: linear-gradient(180deg, #6a6a6a 0%, #4d4d4d 100%);
 	--rt-btn-neutral-border: none;
@@ -659,6 +659,7 @@ u {
 			.bags-img-label,
 			.hrow,
 			.glow,
+			.gold-lit,
 			.np-btn,
 			.np--steel *,
 			.pr *,
