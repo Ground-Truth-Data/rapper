@@ -854,7 +854,8 @@ html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
     line-height: 1;
 }
 :where([data-pill-frame]) .right-corner.top { grid-row: 1; }
-:where([data-pill-frame]) .right-corner.bottom { grid-row: 3; }
+/* What stands under the arrow never makes its row taller. */
+:where([data-pill-frame]) .right-corner.bottom { grid-row: 3; block-size: 0; }
 :where([data-pill-frame]) .right-corner .time-before { margin-block-start: 0; }
 :where([data-pill-frame][data-variant="steel"]) > .right-slot {
     margin-inline-start: var(--pill-title-gap);
