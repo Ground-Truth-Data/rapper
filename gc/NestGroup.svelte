@@ -117,8 +117,9 @@ let headingBox = $state<DOMRectReadOnly>();
 /* Only the outermost line runs on. */
 .nest > :not([data-nest-tracer]) { --nest-tail: 0px; }
 .branch > .ng, .after {
-    --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-rise) + var(--nest-heading-height));
-    --nest-scroll-padding: 0px;
+    --nest-sticky-offset: calc(var(--nest-parent-offset) + var(--nest-heading-room));
+    /* The gap over a frozen row, which it covers: the rows it passed never show there. */
+    --nest-scroll-padding: calc(var(--nest-drop) + var(--nest-gap, var(--nest-row-gap)));
 }
 .branch > .ng { isolation: isolate; padding-block-start: var(--nest-drop); }
 .after { min-inline-size: 0; }
@@ -128,6 +129,8 @@ let headingBox = $state<DOMRectReadOnly>();
     /* How far a heading's art stands over its top edge, and its words hang under its bottom one: a heading that does sets them. */
     --nest-rise: 0px;
     --nest-drop: 0px;
+    /* What a frozen heading holds over its rows, the gap under it included. One that doesn't freeze sets it to nothing. */
+    --nest-heading-room: calc(var(--nest-rise) + var(--nest-heading-height) + var(--nest-drop) + var(--nest-gap, var(--nest-row-gap)));
 }
 .heading {
     position: sticky;
