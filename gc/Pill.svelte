@@ -65,8 +65,6 @@
 	--placard-pad: 12px;
 	--placard-r: 8px;
 	--placard-size: 21.4px;
-	--placard-bg: var(--rt-btn-neutral-bg);
-	--placard-shadow: 0 2px 0 #111, 0 3px 8px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.12);
 	--placard-ink-shadow: none;
 	--carousel-plac-h: 34px;
 	--carousel-plac-minw: 49px;
@@ -84,10 +82,10 @@
 :is(.inbox, .rt-fmp) :where([data-pill-frame]) {
     --pill-scale: 0.9;
 }
-/* Every pill's inside: its level's colour, as its border is. Only a swipe row differs: a dark card on a grey track, gold once swiped. */
+/* Every pill's inside: a tint of its level's colour at the top, then near black, so white words stand out. Only a swipe row differs: a dark card on a grey track, gold once swiped. */
 :where([data-pill-frame], [data-pinrow], [data-pill-foot]) {
-    --pill-floor: #1c1c1c;
-    --pill-inside: linear-gradient(180deg, color-mix(in srgb, var(--c) 35%, var(--pill-floor)), var(--pill-floor));
+    --pill-floor: #131313;
+    --pill-inside: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, var(--pill-floor)) 0%, color-mix(in srgb, var(--c) 4%, var(--pill-floor)) 34%, var(--pill-floor) 100%);
     background: var(--pill-inside);
 }
 :where([data-pill-frame])[data-mvc-pill] {
@@ -201,9 +199,6 @@
     min-height: calc(52px * var(--pill-scale, 1));
     font-size: calc(21px * var(--pill-scale, 1));
 }
-:where([data-pill-frame]).np--steel .np-label {
-    color: var(--c);
-}
 :where([data-pill-frame]).np--steel :where(button) {
     margin: 0;
     border: 0;
@@ -225,7 +220,7 @@
     padding: 0 calc(14px * var(--pill-scale, 1));
     border-radius: max(0px, calc(var(--r) - var(--pill-inner-inset)));
     background: var(--rt-btn-neutral-bg);
-    box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: var(--rt-shadow-btn);
     color: #fff;
     font-size: calc(24px * var(--pill-scale, 1));
     text-shadow: 0 1px 0 #000, 0 2px 2px #000;
@@ -595,7 +590,7 @@
 :where([data-pill-frame])[data-pill-type="search"] { --r: 999px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; flex: 1; min-width: 0; }
 :where([data-pill-frame]).fill--none { background: none; color: var(--c); }
 :where([data-pill-frame]).fill--reading { color: var(--c); }
-:where([data-pill-frame]).fill--placard { background: var(--placard-bg); box-shadow: var(--placard-shadow); border-color: transparent; }
+:where([data-pill-frame]).fill--placard { background: var(--rt-btn-neutral-bg); box-shadow: var(--rt-shadow-btn); border-color: transparent; }
 :where([data-pill-frame]).fill--tile { background: rgb(17 17 17 / .92); }
 :where([data-pill-frame]).fill--solid {
     --fb-hi: color-mix(in srgb, var(--c) 85%, white);
@@ -733,6 +728,8 @@
 /* Line art is a mask in the text colour: in a pill it wears the pill's own. */
 :where([data-pill-frame]:not(.fill--solid)) :is(.slot-art, .artwork) { color: var(--c); }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
+/* An area or a place: a steel count's size, ending where its number ends, and cut before it reaches the label. */
+:where([data-pill-frame][data-mvc-pill]) .end:has(> :is([data-area], .one-line)) { --tree-count-title-size: 18px; flex: 0 1 auto; min-inline-size: 0; margin-inline-end: calc(var(--pill-placard-gap) / 2 + 14px - var(--pill-title-right)); }
 /* Several people take as many lines as they need, beside a title that keeps its own room. */
 :where([data-pill-frame][data-mvc-pill]) .end:has(> .id-pill ~ .id-pill) { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .id-pill ~ .id-pill) { flex: none; }
@@ -994,7 +991,7 @@
     padding-inline: calc(12px * var(--pill-scale, 1));
     border-radius: max(0px, calc(var(--r) - var(--pill-inner-inset)));
     background: var(--rt-btn-neutral-bg);
-    box-shadow: 0 2px 0 #111, 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: var(--rt-shadow-btn);
     color: #fff;
     font-size: calc(24px * var(--pill-scale, 1));
     line-height: 1;
