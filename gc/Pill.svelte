@@ -611,7 +611,8 @@
 }
 /* No glow, in any state: the fancy button's white letterpress haloes every letter on a white pill. */
 :where([data-pill-frame]).fill--solid, :where([data-pill-frame]).fill--solid * { text-shadow: none; }
-[data-pill-frame].fill--solid :is(.second-slot, .relative-time) { color: inherit; }
+[data-pill-frame].fill--solid :is(.second-slot, .relative-time, .nest-time) { color: inherit; }
+[data-pill-frame].np.fill--solid { padding: 0; }
 :where([data-pill-frame]).pill:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
 :where([data-pill-frame]) .chev {
     display: flex;
@@ -1055,6 +1056,7 @@ let {
     dotted = false,
     steel = false,
     bare = false,
+    picked = false,
     stack,
     glyph,
     children,
@@ -1090,6 +1092,8 @@ let {
     steel?: boolean;
     /** A right half with no ">": its mark sits in `values` (a star). */
     bare?: boolean;
+    /** Filled with its own colour, its writing black. */
+    picked?: boolean;
     /** The label is several rows, centred on the pill. */
     stack?: "middle";
     glyph?: Snippet;
@@ -1152,7 +1156,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={swipe ? "swipe-row" : steelRow ? ["steel-row", steelRow.fill && "fill--" + steelRow.fill] : appearance ? "pill fill--" + appearance.fill : "np"}
-    class:rt-fancy-btn={appearance?.fill === "solid"} class:dotted={appearance?.dotted}
+    class:rt-fancy-btn={picked || appearance?.fill === "solid"} class:fill--solid={picked || appearance?.fill === "solid"} class:dotted={appearance?.dotted}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
     class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
     style:--np-in={appearance || steelRow || swipe ? undefined : depth - 1}>
