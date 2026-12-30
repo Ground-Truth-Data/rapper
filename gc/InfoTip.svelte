@@ -1,8 +1,11 @@
 <!-- ⓘ beside a heading: a tap opens a short note under it, a tap anywhere else shuts it.
   `text` is paragraphs; *word* is gold, [label](href) a link. The note spans the
-  nearest positioned ancestor, so this wrapper stays unpositioned. With `href` it is a link instead. -->
+  nearest positioned ancestor, so this wrapper stays unpositioned. With `href` it is a link instead.
+  `children` are the button's own face in place of the ⓘ, dressed by `class`. -->
 <script lang="ts">
-let { label, text = [], href }: { label: string; text?: string[]; href?: string } = $props();
+import type { Snippet } from "svelte";
+
+let { label, text = [], href, children, class: face }: { label: string; text?: string[]; href?: string; children?: Snippet; class?: string } = $props();
 
 let open = $state(false);
 let btn = $state<HTMLButtonElement>();
@@ -15,11 +18,11 @@ function toggle() {
 }
 </script>
 
-<svelte:window onpointerdown={(e) => { if (open && !(e.target as Element).closest?.(".info-tip, .info-btn")) open = false; }} />
+<svelte:window onpointerdown={(e) => { if (open && !btn?.contains(e.target as Node) && !(e.target as Element).closest?.(".info-tip")) open = false; }} />
 
 {#snippet i()}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.5" r="0.6" fill="currentColor" /></svg>{/snippet}
 {#if href}<a class="info-btn" {href} aria-label={label}>{@render i()}</a>
-{:else}<button bind:this={btn} type="button" class="info-btn" aria-label={label} aria-expanded={open} onclick={toggle}>{@render i()}</button>{/if}
+{:else}<button bind:this={btn} type="button" class={children ? ["face", face] : "info-btn"} aria-label={label} aria-expanded={open} onclick={toggle}>{@render (children ?? i)()}</button>{/if}
 {#if open}
 	<div class="info-tip" role="dialog" aria-label={label} style:top="{at.top}px" style:--arrow="{at.arrow}px">
 		{#each text as p, i (i)}
@@ -42,6 +45,7 @@ function toggle() {
 		justify-content: center;
 		color: var(--rt-sage);
 	}
+	.face { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 	.info-tip {
 		position: absolute;
 		left: 16px;
@@ -51,7 +55,7 @@ function toggle() {
 		flex-direction: column;
 		gap: 8px;
 		padding: 14px 16px;
-		background: rgba(0, 0, 0, 0.88);
+		background: rgba(0, 0, 0, 0.96);
 		border: 1.5px solid rgba(255, 215, 0, 0.55);
 		border-radius: 14px;
 		box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);

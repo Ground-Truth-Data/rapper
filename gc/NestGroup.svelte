@@ -135,6 +135,8 @@ let headingBox = $state<DOMRectReadOnly>();
     z-index: 1;
     min-inline-size: 0;
 }
+/* An open note hangs out of its heading, over the next one. */
+.heading:has(:global(.info-tip)) { z-index: 2; }
 .heading::before {
     content: "";
     position: absolute;
