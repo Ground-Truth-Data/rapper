@@ -345,7 +345,8 @@ function swallow(e: Event) {
         border-radius: 0 0 34px 34px;
         padding-bottom: 10px;
         /* Opaque — the sheet lies directly over the app header, which bled through glass. */
-        background: #070707;
+        --nest-surface: #070707;
+        background: var(--nest-surface);
         box-shadow:
             0 20px 50px rgba(0, 0, 0, 0.7),
             0 8px 30px color-mix(in srgb, var(--rt-yellow) 14%, transparent);
