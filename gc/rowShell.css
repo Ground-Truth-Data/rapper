@@ -169,10 +169,6 @@
 }
 .row-reveal--left {
 	left: 0;
-	justify-content: flex-start;
-	padding-left: 0.6rem;
-	border-radius: 1.25rem 0.4rem 0.4rem 1.25rem;
-	background: rgba(255, 215, 0, 0.16);
 }
 .row-reveal--right {
 	right: 0;
