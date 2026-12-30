@@ -733,6 +733,8 @@
 /* Several people take as many lines as they need, beside a title that keeps its own room. */
 :where([data-pill-frame][data-mvc-pill]) .end:has(> .id-pill ~ .id-pill) { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .id-pill ~ .id-pill) { flex: none; }
+/* What a fact is called stays whole; its long value is what gets cut. */
+:where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .one-line.hero) { flex: none; }
 /* Trailing words end in "…", and leave the title its room. */
 :where([data-pill-frame][data-mvc-pill]) .end:not(:has(*)) { display: block; max-inline-size: 65%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
