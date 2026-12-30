@@ -688,24 +688,14 @@ u {
 	filter: none;
 }
 
-/* A link that lights gold: under the mouse and the finger, and for the beat before it goes (lightThenGo). */
+/* A link that lights gold: under the mouse and the finger, for the beat before it goes (lightThenGo), and while what
+   it opened is open. The gold is a layer of its own, so --lit-radius rounds it and the link's corners still take taps. */
+.gold-lit { position: relative; isolation: isolate; -webkit-touch-callout: none; }
+.gold-lit::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--lit-radius, inherit); }
 @media (hover: hover) and (pointer: fine) {
-	.gold-lit:hover { background-image: linear-gradient(var(--rt-gold-wash) 0 0); }
+	.gold-lit:hover::before { background: var(--rt-gold-wash); }
 }
-.gold-lit:is(:active, .lit) { background-image: linear-gradient(var(--rt-gold-wash) 0 0); }
-
-/* A steel tile that opens something: gold under the mouse and the finger, and while what it opened is open. */
-.steel-tile {
-	background: linear-gradient(var(--wash, transparent) 0 0), var(--rt-btn-neutral-bg);
-	box-shadow: var(--rt-shadow-btn);
-}
-@media (hover: hover) and (pointer: fine) {
-	.steel-tile:hover { --wash: var(--rt-gold-wash); }
-}
-.steel-tile:is(:active, [aria-current="true"]) {
-	--wash: var(--rt-gold-wash);
-	box-shadow: var(--rt-shadow-btn-press);
-}
+.gold-lit:is(:active, .lit, [aria-current="true"])::before { background: var(--rt-gold-wash); }
 
 /* ONE cursor only: a two-variant version flickered on GPU texture swaps during screen recording. */
 body.mobile-app,
