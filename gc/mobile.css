@@ -688,6 +688,12 @@ u {
 	filter: none;
 }
 
+/* A link that lights gold: under the mouse and the finger, and for the beat before it goes (lightThenGo). */
+@media (hover: hover) and (pointer: fine) {
+	.gold-lit:hover { background-image: linear-gradient(var(--rt-gold-wash) 0 0); }
+}
+.gold-lit:is(:active, .lit) { background-image: linear-gradient(var(--rt-gold-wash) 0 0); }
+
 /* A steel tile that opens something: gold under the mouse and the finger, and while what it opened is open. */
 .steel-tile {
 	background: linear-gradient(var(--wash, transparent) 0 0), var(--rt-btn-neutral-bg);
