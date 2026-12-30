@@ -17,6 +17,8 @@
 	--palette-red: #e2553f;
 	/* Shared: what other people can see. Used nowhere else, so it never reads as private. */
 	--palette-sky: #6fc3e8;
+	/* Somebody was standing there: the location diamond. */
+	--palette-ice: #bee8ff;
 	--palette-sky-dim: #4a8aa8;
 	--palette-sky-ink: #14202a;
 

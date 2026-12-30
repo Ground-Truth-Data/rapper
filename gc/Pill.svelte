@@ -667,8 +667,7 @@
 }
 
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
-/* In the row, so a long line stops at it, and out to the pill's own corner. */
-:where([data-pill-frame][data-mvc-pill]) .bottom-corner { flex: none; align-self: flex-end; margin: 0 calc(var(--pill-title-right) * -1) calc(var(--mvc-content-top) * -1) 0; }
+:where([data-pill-frame][data-mvc-pill]) .bottom-corner { display: flex; position: absolute; inset: auto .833em calc(var(--mvc-pill-time-top) + var(--mvc-pill-time-drop)) auto; }
 :where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: last baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
@@ -750,6 +749,8 @@ html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .one-line.hero) { flex: none; }
 /* Trailing words end in "…", and leave the title its room. */
 :where([data-pill-frame][data-mvc-pill]) .end:not(:has(*)) { display: block; max-inline-size: 65%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* A version's Restore stands in the row, so a long line stops at it, and reaches the pill's bottom. */
+:where([data-pill-frame][data-mvc-pill]) .slot-copy + .end:has(> [data-restore]) { flex: none; align-self: flex-end; margin: 0 calc(var(--pill-title-right) * -1) calc(var(--mvc-content-top) * -1) 0; }
 :where([data-pill-frame][data-mvc-pill]) .meta { display: flex; align-items: center; gap: var(--pill-meta-gap); }
 :where([data-pill-frame][data-mvc-pill]) .icon {
     flex: none;

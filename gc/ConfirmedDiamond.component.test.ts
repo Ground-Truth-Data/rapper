@@ -14,7 +14,7 @@ it("shows the confirmed diamond, and the muted one once the delivery is done", (
 });
 
 it("fill paints the art's shape; far and plain draw their own art", () => {
-	expect(render(ConfirmedDiamond, { fill: "var(--palette-sky)" }).getByRole("img").classList.contains("painted")).toBe(true);
+	expect(render(ConfirmedDiamond, { fill: "var(--palette-ice)" }).getByRole("img").classList.contains("painted")).toBe(true);
 	cleanup();
 	const far = render(ConfirmedDiamond, { far: true }).getByRole("img").getAttribute("src");
 	cleanup();
