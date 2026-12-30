@@ -499,6 +499,7 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
     .cache-popover-title-glyph {
         height: 1.6em;
         width: auto;
+        flex: none;
         margin: -0.3em 0.3em -0.3em 0;
         vertical-align: middle;
     }
@@ -521,7 +522,9 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
     .cache-popover-title--inline {
         display: inline-flex;
         align-items: center;
-        white-space: nowrap;
+        /* Beside a long button it takes two lines, so the button is never pushed off. */
+        line-height: 1.15;
+        text-wrap: balance;
         margin-bottom: 0;
         padding-right: 0;
     }
