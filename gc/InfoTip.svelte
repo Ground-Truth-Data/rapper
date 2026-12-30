@@ -1,11 +1,11 @@
 <!-- ⓘ beside a heading: a tap opens a short note under it, a tap anywhere else shuts it.
   `text` is paragraphs; *word* is gold, [label](href) a link. The note spans the
   nearest positioned ancestor, so this wrapper stays unpositioned. With `href` it is a link instead.
-  `children` are the button's own face in place of the ⓘ, dressed by `class`. -->
+  `body` is a note drawn by its owner, under any `text`. `children` are the button's own face in place of the ⓘ, dressed by `class`. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
 
-let { label, text = [], href, children, class: face }: { label: string; text?: string[]; href?: string; children?: Snippet; class?: string } = $props();
+let { label, text = [], href, body, children, class: face }: { label: string; text?: string[]; href?: string; body?: Snippet; children?: Snippet; class?: string } = $props();
 
 let open = $state(false);
 let btn = $state<HTMLButtonElement>();
@@ -28,6 +28,7 @@ function toggle() {
 		{#each text as p, i (i)}
 			<span>{#each parts(p) as s, j (j)}{#if s.startsWith("*")}<em>{s.slice(1, -1)}</em>{:else if s.startsWith("[")}{@const [, t, href] = s.match(/\[([^\]]+)\]\(([^)]+)\)/) ?? []}<a {href}>{t}</a>{:else}{s}{/if}{/each}</span>
 		{/each}
+		{@render body?.()}
 	</div>
 {/if}
 
