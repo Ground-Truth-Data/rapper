@@ -1013,6 +1013,8 @@ export type PillAppearance = {
     fill: string | null;
     color?: string;
     href?: string;
+    /** A link that lights gold under the mouse and the finger, and what its tap does. */
+    light?: (e: MouseEvent & { currentTarget: HTMLAnchorElement }) => void;
     aria?: string;
     current?: boolean;
     square?: boolean;
@@ -1152,7 +1154,9 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
 {/snippet}
 
 {#snippet frame()}
-<svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href}
+<!-- svelte-ignore a11y_no_static_element_interactions (only a link gets the click) -->
+<svelte:element this={appearance?.href ? "a" : "div"} href={appearance?.href} class:gold-lit={appearance?.href && appearance.light}
+    onclick={appearance?.href ? appearance.light : undefined}
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={swipe ? "swipe-row" : steelRow ? ["steel-row", steelRow.fill && "fill--" + steelRow.fill] : appearance ? "pill fill--" + appearance.fill : "np"}
