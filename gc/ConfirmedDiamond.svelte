@@ -31,7 +31,7 @@ let {
 		style:background={fill}
 		style:mask-image="url({ART[tone][art]})"
 		style:width={size ? `${size}px` : null}
-		style:height={size ? `${size}px` : null}
+		style:height={size ? `${art === "vert" ? size * 0.7 : size}px` : null}
 		aria-label={m.gc_location_confirmed()}
 	></span>
 {:else}
@@ -51,9 +51,10 @@ let {
 img.gc-dia {
 	width: auto;
 }
-/* The art's shape filled with a colour; a recolour filter can't land on a token. */
+/* The art's shape filled with a colour; a recolour filter can't land on a token. The upright art is square with a clear
+   band above and below it, which `cover` leaves out. */
 .painted {
-	mask-size: contain;
+	mask-size: cover;
 	mask-repeat: no-repeat;
 	mask-position: center;
 }
