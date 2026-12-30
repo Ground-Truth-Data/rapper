@@ -43,6 +43,11 @@
 	user-select: none;
 }
 
+/* It holds nothing itself, so a pull that starts on it is the card's. */
+.row-grip--still {
+	pointer-events: none;
+}
+
 .row-grip:active {
 	cursor: grabbing;
 }
