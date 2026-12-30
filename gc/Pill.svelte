@@ -919,41 +919,6 @@
     }
 
 /* Typing, the count grows over the species to fill the pill's face, its number kept on the right. */
-/* The board's measures for a line. */
-/* A picked line is short and reads on one line: code, then its name. `.line.line--set` outweighs the open
-	   line's measures below and HollowPill's stack. */
-:where([data-pill-context="quality-planted"]) .line.line--set .np--steel {
-		--r: 18px;
-		min-height: 46px;
-	}
-	:where([data-pill-context="quality-planted"]) .line.line--set .np-face {
-		padding: 4px 5px 4px 14px;
-	}
-	:where([data-pill-context="quality-planted"]) .line.line--set .np--stack .np-label {
-		flex-direction: row;
-		align-items: baseline;
-		gap: 8px;
-		white-space: nowrap;
-		overflow: hidden;
-	}
-	:where([data-pill-context="quality-planted"]) .line .np--steel {
-		--r: 22px;
-		min-height: 62px;
-		box-shadow:
-			inset 0 1px 0 rgba(255, 255, 255, 0.08),
-			0 2px 0 #0a0a0a;
-	}
-	:where([data-pill-context="quality-planted"]) .line .np-face {
-		gap: 10px;
-		padding: 6px 6px 6px 16px;
-	}
-	:where([data-pill-context="quality-planted"]) .line .np-label {
-		gap: 3px;
-	}
-	:where([data-pill-context="quality-planted"]) .line:has(.plac:focus) .np-label {
-		display: none;
-	}
-
 .wheel .np-face {
     padding: 0 8px;
 }
