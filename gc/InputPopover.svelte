@@ -61,6 +61,8 @@ type Props = {
 	width?: string;
 	// A full-width sheet that slides down from the top edge; the keypad covers its foot.
 	drawer?: boolean;
+	// A drawer that comes in from the right instead, the height of the phone, with what it was opened from dark beside it.
+	side?: boolean;
 	// A drawer whose body runs the full card width, for row lists that go
 	// wall to wall like the cache app's.
 	wide?: boolean;
@@ -97,6 +99,7 @@ let {
 	headerAction,
 	width,
 	drawer,
+	side,
 	wide,
 	anchorBottomEl,
 	anchorEdge = "bottom",
@@ -170,7 +173,7 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
 
 <div
     bind:this={rootEl}
-    class="cache-popover-root {drawer ? 'cache-popover-root--drawer' : ''} {anchorPad != null ? 'cache-popover-root--anchored' : ''} {clearBackdrop ? 'cache-popover-root--clear' : ''}"
+    class="cache-popover-root {drawer ? 'cache-popover-root--drawer' : ''} {side ? 'cache-popover-root--side' : ''} {anchorPad != null ? 'cache-popover-root--anchored' : ''} {clearBackdrop ? 'cache-popover-root--clear' : ''}"
     style:z-index={Z_OVER_HANDS}
     style:padding-top={top}
     style:padding-bottom={bottom ? bottom : anchorPad != null ? `${anchorPad}px` : null}
@@ -182,10 +185,10 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
     role="presentation"
 >
     <div
-        class="cache-popover-card rt-popover-surface {width != null || drawer ? 'cache-popover-card--narrow' : ''} {drawer ? 'cache-popover-card--drawer' : ''} {wide ? 'cache-popover-card--wide' : ''}"
+        class="cache-popover-card rt-popover-surface {width != null || drawer ? 'cache-popover-card--narrow' : ''} {drawer ? 'cache-popover-card--drawer' : ''} {side ? 'cache-popover-card--side' : ''} {wide ? 'cache-popover-card--wide' : ''}"
         style={width != null && !drawer ? `width:${width};` : ''}
-        in:fly|global={{ y: drawer ? -420 : 0, duration: drawer ? 500 : 0, easing: cubicOut, opacity: 1 }}
-        out:fly|global={{ y: drawer ? -420 : 0, duration: drawer ? 380 : 0, easing: cubicOut, opacity: 1 }}
+        in:fly|global={{ x: side ? "100%" : 0, y: drawer && !side ? -420 : 0, duration: drawer ? 500 : 0, easing: cubicOut, opacity: 1 }}
+        out:fly|global={{ x: side ? "100%" : 0, y: drawer && !side ? -420 : 0, duration: drawer ? 380 : 0, easing: cubicOut, opacity: 1 }}
         onpointerdown={swallow}
         onclick={swallow}
         onkeydown={swallow}
@@ -239,7 +242,7 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
             {@render children()}
         </div>
         </div>
-        {#if drawer}
+        {#if drawer && !side}
             <button
                 type="button"
                 class="cache-drawer-handle"
@@ -359,6 +362,31 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
         box-shadow:
             0 20px 50px rgba(0, 0, 0, 0.7),
             0 8px 30px color-mix(in srgb, var(--rt-yellow) 14%, transparent);
+    }
+
+    .cache-popover-root--side {
+        --pop-h: calc(100dvh / var(--shell-zoom, 1));
+        padding-bottom: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .cache-popover-card--drawer.cache-popover-card--side {
+        width: 85%;
+        height: 100%;
+        max-height: 100%;
+        max-width: calc(var(--phone-width) * .85);
+        margin-inline: auto max(0px, (100% - var(--phone-width)) / 2);
+        padding-bottom: 0;
+        border: solid var(--rt-yellow);
+        border-width: 0 0 0 1.5px;
+        border-radius: 0;
+    }
+    .cache-popover-card--side :is(.cache-popover-scroll, .cache-popover-body) {
+        flex-grow: 1;
+    }
+    :global([data-app-root]:has(.mobile-shell)) .cache-popover-card--drawer.cache-popover-card--side {
+        max-width: 85%;
+        margin-inline-end: 0;
     }
 
     /* A drawer's list marked data-drawer-rows is the only thing in it that scrolls: its title and search box stay still.
