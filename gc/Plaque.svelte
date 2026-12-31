@@ -136,11 +136,14 @@ holdChips();
 		font-family: var(--rt-font-display), sans-serif;
 	}
 
+	/* It grows round what is in it and keeps its own room on every side. !important, so no caller can take that away:
+	   one asks for more with --steel-h, --steel-x and --steel-y. */
 	.plaque--steel {
-		height: auto;
-		min-height: 40px;
+		--steel-room: 4px;
+		height: auto !important;
+		min-height: var(--steel-h, 40px) !important;
 		gap: 8px;
-		padding: 0 14px;
+		padding: max(var(--steel-room), var(--steel-y, 0px)) max(var(--steel-room), var(--steel-x, 14px)) !important;
 		border-radius: var(--rt-r);
 		color: var(--rt-fg);
 		font: 18px var(--rt-font-display), sans-serif;
@@ -149,7 +152,7 @@ holdChips();
 	/* Words alone, or in a span beside an icon, end in "…". A number is a piece or a table's cell, so it is never cut. */
 	.plaque--steel:not(:has(*)) {
 		display: block;
-		line-height: 40px;
+		line-height: calc(var(--steel-h, 40px) - 2 * var(--steel-room));
 		text-align: center;
 	}
 	.plaque--steel:not(:has(*)),
@@ -165,11 +168,9 @@ holdChips();
 		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
 	}
 
-	/* A name's plaque, as Chris's drawer boards draw it; min-height so a wrapped name still fits. */
+	/* A name's plaque, as Chris's drawer boards draw it. */
 	.plaque--name-tag {
-		height: auto;
-		min-height: 50px;
-		padding: 0 16px;
+		--steel-x: 16px;
 		border-radius: var(--rt-r);
 		justify-content: flex-start;
 		box-shadow: var(--rt-shadow-btn);
