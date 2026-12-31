@@ -5,20 +5,11 @@ import ConfirmedDiamond from "./ConfirmedDiamond.svelte";
 
 afterEach(cleanup);
 
-it("shows the confirmed diamond, and the muted one once the delivery is done", () => {
-	const rose = render(ConfirmedDiamond).getByRole("img");
-	expect(rose.classList.contains("muted")).toBe(false);
-	cleanup();
-	const grey = render(ConfirmedDiamond, { muted: true, art: "vert", tone: "dark", size: 12 }).getByRole("img");
-	expect(grey.classList.contains("muted")).toBe(true);
-});
-
-it("fill paints the art's shape; far and plain draw their own art", () => {
-	expect(render(ConfirmedDiamond, { fill: "var(--palette-ice)" }).getByRole("img").classList.contains("painted")).toBe(true);
-	cleanup();
-	const far = render(ConfirmedDiamond, { far: true }).getByRole("img").getAttribute("src");
-	cleanup();
-	const plain = render(ConfirmedDiamond).getByRole("img").getAttribute("src");
-	expect(far).toBeTruthy();
-	expect(far).not.toBe(plain);
+it("draws each kind in its own art", () => {
+	const drawn = (["iceBlue", "darkRose", "grey", "vert"] as const).map((art) => {
+		const src = render(ConfirmedDiamond, { art, size: 12 }).getByRole("img").getAttribute("src");
+		cleanup();
+		return src;
+	});
+	expect(new Set(drawn).size).toBe(4);
 });
