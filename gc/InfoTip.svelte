@@ -1,30 +1,39 @@
 <!-- ⓘ beside a heading: a tap opens a short note under it, a tap anywhere else shuts it.
   `text` is paragraphs; *word* is gold, [label](href) a link. The note spans the
   nearest positioned ancestor, so this wrapper stays unpositioned. With `href` it is a link instead.
-  `body` is a note drawn by its owner, under any `text`. `children` are the button's own face in place of the ⓘ, dressed by `class`. -->
+  `body` is a note drawn by its owner, under any `text`. `children` are the button's own face in place of the ⓘ, dressed by `class`.
+  With `at` its owner opened it there, by a hold: it has no button, and says when a tap shuts it. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
 
-let { label, text = [], href, body, children, class: face }: { label: string; text?: string[]; href?: string; body?: Snippet; children?: Snippet; class?: string } = $props();
+let { label, text = [], href, body, children, class: face, at: put, onclose }: { label: string; text?: string[]; href?: string; body?: Snippet; children?: Snippet; class?: string; at?: { top: number; arrow: number }; onclose?: () => void } = $props();
 
-let open = $state(false);
+let tapped = $state(false);
 let btn = $state<HTMLButtonElement>();
-let at = $state({ top: 0, arrow: 0 });
+let under = $state({ top: 0, arrow: 0 });
+const at = $derived(put === undefined ? under : put);
+const open = $derived(put !== undefined || tapped);
 const parts = (p: string) => p.split(/(\*[^*]+\*|\[[^\]]+\]\([^)]+\))/).filter(Boolean);
 
 function toggle() {
-	if (btn) at = { top: btn.offsetTop + btn.offsetHeight + 4, arrow: btn.offsetLeft + btn.offsetWidth / 2 - 7 };
-	open = !open;
+	if (btn) under = { top: btn.offsetTop + btn.offsetHeight + 4, arrow: btn.offsetLeft + btn.offsetWidth / 2 - 7 };
+	tapped = !tapped;
+}
+/** One opened by a hold may start below the fold. */
+const whole = (note: HTMLElement) => { if (put !== undefined) note.scrollIntoView({ block: "nearest" }); };
+function shut() {
+	tapped = false;
+	onclose?.();
 }
 </script>
 
-<svelte:window onpointerdown={(e) => { if (open && !btn?.contains(e.target as Node) && !(e.target as Element).closest?.(".info-tip")) open = false; }} />
+<svelte:window onpointerdown={(e) => { if (open && !btn?.contains(e.target as Node) && !(e.target as Element).closest?.(".info-tip")) shut(); }} />
 
 {#snippet i()}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.5" r="0.6" fill="currentColor" /></svg>{/snippet}
 {#if href}<a class="info-btn" {href} aria-label={label}>{@render i()}</a>
-{:else}<button bind:this={btn} type="button" class={children ? ["face", face] : "info-btn"} aria-label={label} aria-expanded={open} onclick={toggle}>{@render (children ?? i)()}</button>{/if}
+{:else if put === undefined}<button bind:this={btn} type="button" class={children ? ["face", face] : "info-btn"} aria-label={label} aria-expanded={open} onclick={toggle}>{@render (children ?? i)()}</button>{/if}
 {#if open}
-	<div class="info-tip" role="dialog" aria-label={label} style:top="{at.top}px" style:--arrow="{at.arrow}px">
+	<div class="info-tip" role="dialog" aria-label={label} style:top="{at.top}px" style:--arrow="{at.arrow}px" {@attach whole}>
 		{#each text as p, i (i)}
 			<span>{#each parts(p) as s, j (j)}{#if s.startsWith("*")}<em>{s.slice(1, -1)}</em>{:else if s.startsWith("[")}{@const [, t, href] = s.match(/\[([^\]]+)\]\(([^)]+)\)/) ?? []}<a {href}>{t}</a>{:else}{s}{/if}{/each}</span>
 		{/each}
