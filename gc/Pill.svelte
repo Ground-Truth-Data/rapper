@@ -1024,7 +1024,8 @@ export type PillAppearance = {
     ticks?: boolean;
     /** Open `null`: a left half that opens something and folds nothing, so it draws no chevron. */
     expand?: PillAction & { open: boolean | null };
-    go?: PillAction;
+    /** `bare`: a right half that picks, so it draws no chevron. */
+    go?: PillAction & { bare?: boolean };
 };
 
 type SteelAppearance = {
@@ -1178,7 +1179,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     {:else if appearance}
         {#if appearance.expand && appearance.expand.open !== null}{@render configuredChevron(appearance.expand.open ? "M6 9l6 6 6-6" : "M9 5l7 7-7 7", true)}{/if}
         {@render children()}
-        {#if appearance.go}{@render drawerChevron()}{/if}
+        {#if appearance.go && !appearance.go.bare}{@render drawerChevron()}{/if}
         {#if split}{@render half("left", appearance.expand, appearance.expand?.open)}{@render half("right", appearance.go)}{/if}
         {#if corner}<span class="corner">{@render corner()}</span>{/if}
     {:else}
