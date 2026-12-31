@@ -745,6 +745,9 @@ html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
     display: flex;
     align-items: center;
 }
+/* A second name starts at the pill's middle, where its two halves meet. */
+:where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .second-title) { margin-inline-end: calc(50% - 8px); padding-inline-end: 0; }
+:where([data-pill-frame][data-mvc-pill]) .second-title { position: absolute; inset-block: 0; inset-inline: calc(50% + 12px) var(--pill-time-room); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 /* Line art is a mask in the text colour: in a pill it wears the pill's own. */
 :where([data-pill-frame]:not(.fill--solid)) :is(.slot-art, .artwork) { color: var(--c); }
 :where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
