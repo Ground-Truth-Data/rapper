@@ -148,6 +148,7 @@
 :where([data-pill-frame])[data-mvc-pill="media"] { --h: 0px; --gap: 0px; --pad-t: 0px; --pad-r: 0px; --pad-b: 0px; --pad-l: 0px; --mp-border: 0; --mp-radius: calc(var(--r) - var(--bw)); overflow: hidden; }
 :where([data-pill-frame])[data-mvc-pill="tile"] { --h: 0px; --w: auto; --justify: center; --r: 16px; --pad-t: 8px; --pad-r: 8px; --pad-b: 8px; --pad-l: 8px; --fs: clamp(17px, 4cqh, 22px); --case: uppercase; --spacing: var(--tile-spacing); }
 :where([data-pill-frame]).pill.square { --pad-l: 0px; --pad-r: 0px; }
+:where([data-pill-frame]).dim > :not(.half) { opacity: .4; }
 /* Export mode: the list makes room for the tick column (NestGroup), and each tick reaches back past its pill's
    indent to that column, centred on its own row. */
 :where([data-pill-frame]:is(.np,.pill)) .np-tick {
@@ -1026,6 +1027,8 @@ export type PillAppearance = {
     current?: boolean;
     square?: boolean;
     dotted?: boolean;
+    /** Can't be picked: its icon and writing fade, its border and inside don't. */
+    dim?: boolean;
     ticks?: boolean;
     /** Open `null`: a left half that opens something and folds nothing, so it draws no chevron. */
     expand?: PillAction & { open: boolean | null };
@@ -1168,7 +1171,7 @@ setContext(STILL, () => !!(ontoggle || ongo !== undefined || appearance?.expand 
     aria-label={appearance?.aria} aria-current={appearance?.current}
     data-pill-frame data-pill-major={major ? "" : undefined} data-mvc-pill={steelRow ? "title" : appearance?.size} data-pill-type={appearance?.type} data-variant={steelRow ? "steel" : undefined}
     class={swipe ? "swipe-row" : steelRow ? ["steel-row", steelRow.fill && "fill--" + steelRow.fill] : appearance ? "pill fill--" + appearance.fill : "np"}
-    class:rt-fancy-btn={picked || appearance?.fill === "solid"} class:fill--solid={picked || appearance?.fill === "solid"} class:dotted={appearance?.dotted}
+    class:rt-fancy-btn={picked || appearance?.fill === "solid"} class:fill--solid={picked || appearance?.fill === "solid"} class:dotted={appearance?.dotted} class:dim={appearance?.dim}
     class:split={appearance?.ticks ?? split} class:square={appearance?.square}
     class:np--glow={glow} class:np--small={small} class:np--detail={detail} class:np--dotted={dotted} class:np--steel={steel} class:np--stack={stack} class:np--go={ongo} class:np--live-main={ontoggle && !ongo} class:np--live-side={ongo && !ontoggle} class:np--tick={ontick} style:--c={borderColour} style:--h={appearance || steelRow || swipe ? undefined : height}
     style:--np-in={appearance || steelRow || swipe ? undefined : depth - 1}>
