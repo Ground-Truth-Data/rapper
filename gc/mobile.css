@@ -179,7 +179,9 @@
 		0 2px 4px rgba(0, 0, 0, 0.4);
 
 	/* Steel has no border: a lit top edge, a dark lip and a shadow below. */
-	--rt-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 #2b2b2b, 0 3px 6px rgba(0, 0, 0, 0.65);
+	/* The dark edge drawn inside a button's bottom: writing keeps its room from here, not from the outside. */
+	--rt-btn-lip: 3px;
+	--rt-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 calc(-1 * var(--rt-btn-lip)) 0 #2b2b2b, 0 3px 6px rgba(0, 0, 0, 0.65);
 	--rt-shadow-btn-lift: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 #2b2b2b, 0 3px 6px rgba(0, 0, 0, 0.65);
 	--rt-shadow-btn-press: inset 0 3px 5px rgba(0, 0, 0, 0.6);
 
