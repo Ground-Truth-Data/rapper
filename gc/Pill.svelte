@@ -255,7 +255,7 @@
 }
 /* The theme squeezes every pressed button; a half that shrank slid its edge off a finger beside the seam, and the
    release fell on the pill, so the tap did nothing. */
-:where([data-pill-frame]:is(.np,.pill)) .np-btn:active {
+:where([data-pill-frame]:is(.np,.pill)) :is(.np-btn, .half):active {
     transform: none;
     filter: none;
 }
