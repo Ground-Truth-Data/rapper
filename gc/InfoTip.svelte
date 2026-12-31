@@ -61,6 +61,7 @@ function shut() {
 		left: 16px;
 		right: 16px;
 		z-index: 30;
+		scroll-margin-block-end: 12px;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
