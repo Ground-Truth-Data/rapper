@@ -56,7 +56,8 @@
     --fb-press-lo: rgba(255, 255, 255, 0.3);
     --fb-press-hi: rgba(0, 0, 0, 0.3);
 }
-.rt-fancy-btn::before {
+/* Not on a filled pill: the shine greys the writing under it, and its ::before is the split pill's tick. */
+.rt-fancy-btn:not(.fill--solid)::before {
     content: "";
     position: absolute;
     inset: 1px 1px auto 1px;
