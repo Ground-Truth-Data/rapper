@@ -669,6 +669,8 @@
 
 :where([data-pill-frame][data-mvc-pill]) .time-before { margin-block-start: var(--mvc-pill-time-drop); }
 :where([data-pill-frame][data-mvc-pill]) .bottom-corner { display: flex; position: absolute; inset: auto .833em calc(var(--mvc-pill-time-top) + var(--mvc-pill-time-drop)) auto; }
+/* A picked pill's check can lie on its drawing: an edge in the pill's own colour keeps it clear of a dark one. */
+.fill--solid > .bottom-corner { filter: drop-shadow(1.5px 0 0 var(--c)) drop-shadow(-1.5px 0 0 var(--c)) drop-shadow(0 1.5px 0 var(--c)) drop-shadow(0 -1.5px 0 var(--c)); }
 :where([data-pill-frame][data-mvc-pill]) .meta-line { display: flex; align-items: last baseline; gap: .4em; min-inline-size: 0; }
 :where([data-pill-frame][data-mvc-pill]) .attribution { flex: none; max-inline-size: 100%; }
 :where([data-pill-frame][data-mvc-pill]) .attribution:empty { display: none; }
