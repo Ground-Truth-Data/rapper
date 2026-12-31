@@ -332,6 +332,10 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
         zoom: var(--shell-zoom, 1);
     }
 
+    :global([data-app-root]:has(.mobile-shell)) .cache-popover-card--drawer {
+        max-width: 100%;
+    }
+
     .cache-popover-root--clear {
         background: transparent;
         backdrop-filter: none;
@@ -340,7 +344,9 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
 
     .cache-popover-card--drawer {
         width: 100%;
-        max-width: 100%;
+        /* As wide as the phone where a page has no app round it. */
+        max-width: var(--phone-width);
+        margin-inline: auto;
         /* It never reaches the floor: the page it dropped over stays in sight (Chris). */
         max-height: calc(200% / 3);
         border: none;

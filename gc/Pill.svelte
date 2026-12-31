@@ -727,7 +727,12 @@
 /* French says "maint." for now. No :where: it has to beat the room every pill starts with. */
 html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
 /* The time has the corner to itself: what trails the name stands clear of it. */
-:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .end { margin-inline-end: var(--pill-time-room); }
+:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed ~ .end { margin-inline-end: var(--pill-time-room); }
+/* What it looks like, big, at the right: smaller before a number, and clear of the time. A check stands on its corner. */
+:where([data-pill-frame][data-mvc-pill]) .side-art { --species-art: var(--side-art, 64px); flex: none; align-self: center; margin-block: -2px; }
+:where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .side-art) { align-content: center; }
+:where([data-pill-frame][data-mvc-pill]) .side-art:has(+ .end) { --species-art: 48px; }
+:where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .side-art:not(:has(+ .end)) { margin-inline-end: var(--pill-time-room); }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
     --filter-art: var(--pill-icon-size);
     position: absolute;
