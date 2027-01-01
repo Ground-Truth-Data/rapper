@@ -20,6 +20,10 @@
 	--palette-sky-dim: #4a8aa8;
 	--palette-sky-ink: #14202a;
 
+	/* For shadows, shines and ink: mix them for a see-through one. */
+	--rt-black: #000;
+	--rt-white: #fff;
+
 	--rt-bg: #1a1a1a;
 	--rt-surface: #1f1f1f;
 	--rt-panel: #141414;
