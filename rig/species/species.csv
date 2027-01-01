@@ -59,6 +59,7 @@
 "gbif:7696782","tree","species","Pinus khasya","Pinus khasya","gbif:2684241","0","LAO","fra","","",""
 "gbif:7606064","tree","genus","Picea","Spruce","","0","CAN CHN FIN GEO LUX RUS TUR UKR","gbif-genus","","",""
 "name:hybrid-spruce","tree","species","Picea engelmannii × glauca","Hybrid spruce","gbif:7606064","1","CAN","made","SX","","SX"
+"name:interior-spruce","tree","species","Picea engelmannii × glauca","Interior spruce","gbif:7606064","0","CAN","made","","",""
 "gbif:5284745","tree","species","Picea glauca","White spruce","gbif:7606064","0","CAN","fra;retreever;bc;getcache","","Picea glauca","SW"
 "gbif:5284884","tree","species","Picea abies","Norway spruce","gbif:7606064","0","AUT BEL BGR BLR CAN CHE CZE DEU DNK EST FIN FRA GBR HRV HUN IRL ISL ITA LIE LTU LUX LVA MNE NLD NOR POL ROU SRB SVK SVN SWE USA","fra;retreever;getcache","","Picea abies","SN"
 "gbif:5284871","tree","species","Picea pungens","Blue spruce","gbif:7606064","0","USA","fra;getcache","","",""
