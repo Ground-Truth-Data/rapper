@@ -72,6 +72,8 @@ type Props = {
 	// "bottom" (default) parks over the element, clear of its bottom border;
 	// "top" parks fully outside it (footer confirms: button row stays visible).
 	anchorEdge?: "bottom" | "top";
+	// Hang the card under this element, which stays in view above it.
+	under?: HTMLElement | null;
 	// The caller renders its own dimming (e.g. RowSpotlight) — the backdrop
 	// still fills the screen and owns tap-away, it just paints nothing.
 	clearBackdrop?: boolean;
@@ -103,6 +105,7 @@ let {
 	wide,
 	anchorBottomEl,
 	anchorEdge = "bottom",
+	under,
 	clearBackdrop,
 	noClose,
 	top,
@@ -134,6 +137,25 @@ $effect(() => {
 	measure();
 	window.addEventListener("resize", measure);
 	return () => window.removeEventListener("resize", measure);
+});
+
+let underPad = $state<number | null>(null);
+$effect(() => {
+	const above = under;
+	const root = rootEl;
+	if (!above || !root) {
+		underPad = null;
+		return;
+	}
+	let frame = 0;
+	// Every frame: the row can still be gliding to its place as the card opens.
+	const follow = () => {
+		const r = root.getBoundingClientRect();
+		underPad = Math.max(8, (above.getBoundingClientRect().bottom - r.top) / (r.height / root.offsetHeight));
+		frame = requestAnimationFrame(follow);
+	};
+	follow();
+	return () => cancelAnimationFrame(frame);
 });
 
 onMount(() => {
@@ -175,7 +197,7 @@ const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
     bind:this={rootEl}
     class="cache-popover-root {drawer ? 'cache-popover-root--drawer' : ''} {side ? 'cache-popover-root--side' : ''} {anchorPad != null ? 'cache-popover-root--anchored' : ''} {clearBackdrop ? 'cache-popover-root--clear' : ''}"
     style:z-index={Z_OVER_HANDS}
-    style:padding-top={top}
+    style:padding-top={underPad === null ? top : `${underPad}px`}
     style:padding-bottom={bottom ? bottom : anchorPad != null ? `${anchorPad}px` : null}
     use:overlayPortal
     in:fadeInAlive|global={{ duration: 180 }}
