@@ -153,6 +153,12 @@ holdChips();
 		font: 18px/1.3 var(--rt-font-display), sans-serif;
 		white-space: nowrap;
 	}
+	/* The one question a page is about: the same button, twice as tall. */
+	.plaque--steel.plaque--big {
+		min-height: calc(2 * var(--steel-h)) !important;
+		gap: 14px;
+		font-size: 40px;
+	}
 	/* A table's cell is narrow. */
 	.plaque-trigger[data-cell] > .plaque--steel {
 		padding-inline: 4px !important;
