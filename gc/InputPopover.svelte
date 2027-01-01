@@ -55,6 +55,8 @@ type Props = {
 	onConfirm?: () => void;
 	// Greys the confirm button until there is something to confirm.
 	confirmDisabled?: boolean;
+	// Pushed up, its handle closes it as a tap beside it does, never as OK does.
+	handleCloses?: boolean;
 	// Sits just left of the confirm button, or of the ✕ in a drawer.
 	headerAction?: Snippet;
 	// Ignored in drawer mode (always full-width).
@@ -98,6 +100,7 @@ let {
 	confirmLabel,
 	onConfirm,
 	confirmDisabled,
+	handleCloses,
 	headerAction,
 	width,
 	drawer,
@@ -189,8 +192,8 @@ function swallow(e: Event) {
 	e.stopPropagation();
 }
 
-/** The handle says OK, or only closes while OK is off. */
-const putAway = () => (confirmDisabled ? onClose() : (onConfirm ?? onClose)());
+/** The handle says OK, or only closes while OK is off or `handleCloses`. */
+const putAway = () => (confirmDisabled || handleCloses ? onClose() : (onConfirm ?? onClose)());
 </script>
 
 <div
