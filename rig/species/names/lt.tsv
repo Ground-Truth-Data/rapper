@@ -22,6 +22,7 @@ gbif:5285710	Uolinė pušis	inat
 gbif:5285565	Pajūrinė pušis	inat
 gbif:5284979	Korėjinė pušis	inat
 gbif:5285134	Kedrinė pušis	inat
+gbif:5285247	Baltažievė pušis	gbif
 gbif:5285079	Balkaninė pušis	inat
 gbif:5284667	Sibirinė pušis	inat
 gbif:7606064	Eglė	inat
@@ -79,6 +80,8 @@ gbif:3176787	Rutulinis eukaliptas	inat
 gbif:3176723	Pilkasis eukaliptas	inat
 gbif:2925649	Didysis tikmedis	inat
 gbif:2979000	Juodoji akacija	inat
+gbif:2981303	Žilsvoji akacija	inat
+gbif:2979474	Sidabrinė akacija	inat
 gbif:2981159	Garbiniuotoji akacija	inat
 gbif:5284237	Japoninė kriptomerija	gbif
 gbif:2952066	Robinija	inat
@@ -92,7 +95,9 @@ gbif:2882360	Rytinis bukas	inat
 gbif:2877951	Ąžuolas	inat
 gbif:2880539	Raudonasis ąžuolas	inat
 gbif:2879737	Baltasis ąžuolas	gbif
+gbif:2880791	Smulkialapis ąžuolas	inat
 gbif:2878213	Stambiavaisis ąžuolas	inat
+gbif:2878092	Virgininis ąžuolas	inat
 gbif:8313153	Pelkinis ąžuolas	inat
 gbif:2878688	Paprastasis ąžuolas	inat
 gbif:2877959	Šeriuotasis ąžuolas	inat
@@ -135,6 +140,7 @@ gbif:6035751	Saksaūlas	gbif
 gbif:3039284	Šaltalankis	inat
 gbif:3039285	Dygliuotasis šaltalankis	inat
 gbif:3189634	Kamelijos	inat
+gbif:3189636	Japoninė kamelija	inat
 gbif:8307542	Aliejinė kamelija	inat
 gbif:3152824	Tikrasis dervamedis	inat
 gbif:3152860	Tulpmedis	inat
@@ -160,9 +166,11 @@ gbif:7325877	Siauralapis uosis	inat
 gbif:3172347	Maninis uosis	inat
 gbif:3054350	Riešutmedis	inat
 gbif:3054357	Juodasis riešutmedis	inat
+gbif:3054352	Pilkasis riešumedis	inat
 gbif:3054368	Graikinis riešutmedis	inat
 gbif:3020559	Slyva	inat
 gbif:3021850	Vėlyvoji ieva	inat
+gbif:3022668	Virgininė ieva	inat
 gbif:3020791	Paprastoji trešnė	inat
 gbif:3021496	Vaistinė ieva	inat
 gbif:8149923	Paprastasis persikas	inat
@@ -170,9 +178,12 @@ gbif:3021730	Vyšninė slyva	inat
 gbif:7272137	Karčiavaisė vyšnia	inat
 gbif:7931731	Naminė slyva	inat
 gbif:3021037	Paprastoji ieva	inat
+gbif:7818643	Paprastasis abrikosas	inat
+gbif:3021922	Paprastoji vyšnia	inat
 gbif:3022789	Kvapioji vyšnia	inat
 gbif:3023221	Dygioji Slyva	inat
 gbif:3152041	liepa	inat
+gbif:3152042	Amerikinė liepa	gbif
 gbif:3152047	Mažalapė liepa	inat
 gbif:4259350	Sidabrinė liepa	inat
 gbif:3152048	Didžialapė liepa	inat
@@ -204,6 +215,7 @@ gbif:3152213	Baobabas	gbif
 gbif:5406695	Tikrasis baobabas	inat
 gbif:3579089	Didžioji pienuolė	inat
 gbif:3190155	Citrinmedis	gbif
+gbif:3831801	Japoninis kinkanas	inat
 gbif:2956904	Velniapupės	inat
 gbif:2984934	Kakavmedis	gbif
 gbif:5356354	Saldžioji ceratonija	inat
@@ -232,21 +244,28 @@ gbif:2984588	Fikusas	inat
 gbif:5361909	Skiautėtalapis fikusas	inat
 gbif:5361932	Svyruoklinis fikusas	inat
 gbif:7835333	Stambialapis fikusas	inat
+gbif:7467639	Smulkiavaisis fikusas	inat
 gbif:6358534	Kirmėlinis fikusas	inat
+gbif:5361919	Bengalinis fikusas	inat
 gbif:5570636	Didžialapis fikusas	inat
 gbif:5361935	Maldyklinis fikusas	inat
+gbif:5361929	Rūdėtasis fikusas	inat
+gbif:5361907	Aukštasis fikusas	inat
 gbif:5361904	Kekinis fikusas	inat
 gbif:5361921	Šilkmedinis fikusas	inat
 gbif:5361900	Gluosnialapis fikusas	inat
 gbif:3234563	Margasis fikusas	inat
 gbif:2950720	Kopalmedis	gbif
 gbif:2684359	Kadagys	inat
+gbif:2684391	Virgininis kadagys	inat
 gbif:2684709	Paprastasis kadagys	inat
+gbif:2684363	Kininis kadagys	inat
 gbif:2736531	Katekinė areka	inat
 gbif:2963414	Kasijos	inat
 gbif:5357108	Ilgavaisė kasija	inat
 gbif:5357169	Plonalapė kasija	inat
 gbif:5357125	Javinė kasija	inat
+gbif:3181977	Amerikinė aka	inat
 gbif:3152229	Durijus	gbif
 gbif:3190471	Indenis	gbif
 gbif:3120641	Kietis	inat
@@ -269,6 +288,7 @@ gbif:3190450	Baltoji bursera	inat
 gbif:2961142	Rintausė	gbif
 gbif:2961150	Tikroji rintausė	gbif
 gbif:2888195	Magnolija	inat
+gbif:3153639	Virgininė magnolija	inat
 gbif:5415040	Europinis alyvmedis	inat
 gbif:2874694	Eglūnas	inat
 gbif:8380575	Prancūzinis eglūnas	inat
@@ -304,13 +324,18 @@ gbif:9220780	Vienapiestė gudobelė	inat
 gbif:8252683	Grauželinė gudobelė	inat
 gbif:3189685	Hopėja	gbif
 gbif:10792217	Bugienis	gbif
+gbif:5414248	Balzganasis bugienis	inat
+gbif:5414250	Nuodingasis bugienis	inat
 gbif:5414222	Dygialapis Bugienis	inat
+gbif:5414258	Raguotasis bugienis	inat
 gbif:2988444	Lauramedis	inat
 gbif:3034015	Kilnusis lauramedis	inat
 gbif:2874693	Bazilikas	inat
 gbif:3190583	Mastikinė pistacija	inat
 gbif:3189801	Kaštonas	inat
+gbif:3189807	Raudonžiedis kaštonas	inat
 gbif:3189815	Paprastasis kaštonas	inat
+gbif:3189824	Geltonžiedis kaštonas	inat
 gbif:3190431	Kanaris	inat
 gbif:2984472	Delnuotė	gbif
 gbif:2683206	Cikas	inat
@@ -326,10 +351,13 @@ gbif:5371666	Vaistinis stirakas	inat
 gbif:2770879	Alavijas	inat
 gbif:2945821	Paprastasis rievonis	gbif
 gbif:3023817	Medlieva	inat
+gbif:8168485	Alksnialapė medlieva	inat
+gbif:3023832	Glotnioji medlieva	inat
 gbif:3233900	Agarmedis	inat
 gbif:3033893	Raugerškis	inat
 gbif:3033894	Paprastasis raugerškis	inat
 gbif:3152226	Kapokinis bombakmedis	inat
+gbif:7323035	Tuopalapis bambalis	inat
 gbif:8119595	Klevalapis bambalis	inat
 gbif:3180879	Kampomanezija	gbif
 gbif:3083017	Karaliūnai (gentis)	gbif
@@ -346,6 +374,7 @@ gbif:2956426	Pūslius	gbif
 gbif:7844167	Krūminis pūslius	inat
 gbif:3013215	Naminis šermukšnis	inat
 gbif:3082226	sedula	inat
+gbif:3082274	Japoninė sedula	inat
 gbif:3082263	Geltonžiedė sedula	inat
 gbif:8365953	baltoji sedula	inat
 gbif:3082234	Raudonoji sedula	inat
@@ -373,6 +402,9 @@ gbif:5334259	Paprastasis sausmedis	inat
 gbif:5334277	Vijoklinis sausmedis	inat
 gbif:3001068	Obelis	inat
 gbif:3001244	Naminė obelis	inat
+gbif:3001362	Uoginė obelis	inat
+gbif:3001080	Rudoji obelis	inat
+gbif:3001166	Vainikinė obelis	inat
 gbif:3001509	Miškinė obelis	inat
 gbif:3169095	Auguonis	inat
 gbif:2762680	Mažasis bananas	inat
@@ -420,6 +452,14 @@ gbif:2888580	Putinas	inat
 gbif:2888605	Paprastasis putinas	inat
 gbif:2888615	Sodinis putinas	inat
 gbif:2883026	Rododendras	inat
+gbif:5636437	Grakščioji banksija	inat
+gbif:3169083	Glotnusis bukstenis	inat
+gbif:2986441	Cidonija	inat
+gbif:5362215	Paprastoji cidonija	inat
+gbif:3039266	Žilakrūmis	inat
+gbif:3039269	Siauralapis žilakrūmis	inat
+gbif:3000268	Fotinija	inat
+gbif:5364029	Dantytalapė fotinija	inat
 gbif:9623860	Voveraitė	inat
 gbif:5249504	Valgomoji voveraitė	inat
 gbif:5249496	Blyškioji voveraitė	inat

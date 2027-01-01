@@ -15,6 +15,7 @@ gbif:5285710	Pi de Turquia	inat
 gbif:5285074	Pi de l'Himàlaia	gbif
 gbif:5285565	pinastre	inat
 gbif:5284979	Pi de Corea	gbif
+gbif:5285247	Pi de Bòsnia	gbif
 gbif:5285332	Pi negre	inat
 gbif:5285079	Pi de Macedònia	gbif
 gbif:5284667	Pi de Sibèria	gbif
@@ -41,6 +42,7 @@ gbif:7493935	Eucaliptus	inat
 gbif:3176787	eucaliptus blau	inat
 gbif:11869920	Eucaliptus bord	inat
 gbif:2978223	Acàcia	gbif
+gbif:2979474	Mimosa	inat
 gbif:2978552	mimosa blava	inat
 gbif:5284237	Cedre japonès	inat
 gbif:5352251	Acàcia borda	inat
@@ -82,6 +84,7 @@ gbif:5361866	oma	inat
 gbif:3759078	Saxaul negre	gbif
 gbif:7673414	Saxaul blanc	gbif
 gbif:3039285	Arç groc	inat
+gbif:3189636	Camèlia	inat
 gbif:3152823	Liquidàmbars	inat
 gbif:3152824	Liquidàmbar americà	inat
 gbif:3152861	tuliper de Virgínia	inat
@@ -109,9 +112,12 @@ gbif:8149923	Presseguer	inat
 gbif:3021730	Mirabolà	inat
 gbif:7931731	Prunera	inat
 gbif:3021037	cirerer bord	inat
+gbif:7818643	Albercoquer	inat
+gbif:3021922	Guinder	inat
 gbif:3022789	cirerer de Santa Llúcia	inat
 gbif:3023221	Aranyoner	inat
 gbif:3152041	til·lers	inat
+gbif:3152042	Til·ler americà	inat
 gbif:3152047	Til·ler de fulla petita	inat
 gbif:4259350	Til·ler argentat	inat
 gbif:3152048	Til·ler de fulla gran	inat
@@ -160,6 +166,7 @@ gbif:3190653	ailant	inat
 gbif:11397237	lleteresa	inat
 gbif:5361944	Morera de paper	inat
 gbif:2888195	Magnòlies	inat
+gbif:9605163	Magnòlia	inat
 gbif:5415040	Olivera	inat
 gbif:2874694	Tamariu	inat
 gbif:8380575	Tamariu gàl·lic	inat
@@ -185,6 +192,7 @@ gbif:2882796	Arboços	inat
 gbif:2882802	Arboç del Pacífic	gbif
 gbif:2882803	arboç	inat
 gbif:4170901	arboç grec	inat
+gbif:4170826	Arboç de Canàries	gbif
 gbif:7661971	bambú gros	inat
 gbif:2705752	Bambusa balcooa	inat
 gbif:3013395	arços	inat
@@ -194,14 +202,18 @@ gbif:3013739	Atzeroler	inat
 gbif:10792217	Grèvols	inat
 gbif:5414222	grèvol	inat
 gbif:3034015	Llorer	inat
+gbif:3190585	Pistatxer	gbif
 gbif:3190583	Llentiscle	inat
 gbif:3190580	Banya de cabra	inat
+gbif:8677924	Pitòspor	inat
 gbif:3189801	Castanyers bords	inat
+gbif:3189807	Pavia	gbif
 gbif:3189815	Castanyer d'Índia comú	inat
 gbif:4923705	Coco de mar	gbif
 gbif:2770879	Àloe	inat
 gbif:3033893	Coralet	gbif
 gbif:3033894	Coralet	gbif
+gbif:7323035	arbre ampolla	inat
 gbif:2736625	margalló	inat
 gbif:3033558	Vidalba	inat
 gbif:7844167	Espantallops	inat
@@ -223,6 +235,8 @@ gbif:3234737	Laburn	gbif
 gbif:5356345	Banús fals	gbif
 gbif:2927302	Espígol	gbif
 gbif:2927303	Cap d'ase	inat
+gbif:3172297	Troana	inat
+gbif:3172301	troana	inat
 gbif:3172300	olivereta	inat
 gbif:2888645	Lligaboscos i xuclamels	inat
 gbif:5334259	xuclamel santjoaner	inat
@@ -235,7 +249,9 @@ gbif:3180085	Murtra	inat
 gbif:7325923	Aladern de fulla ampla	inat
 gbif:7325947	aladern de fulla estreta	inat
 gbif:3887383	Candelera	inat
+gbif:5285930	Podocarp	inat
 gbif:2986532	Pera	gbif
+gbif:5363119	Perera de Callery	inat
 gbif:5362573	Perera	inat
 gbif:5362560	Perelloner	inat
 gbif:2965093	Ginesta vimenera	inat
@@ -274,6 +290,8 @@ gbif:2888585	Marfull	inat
 gbif:5294595	Washingtònia de Mèxic	inat
 gbif:5294589	Washingtònia	inat
 gbif:2883026	Rododendre	gbif
+gbif:5353590	Arbre de l'amor	inat
+gbif:5362215	Codonyer	inat
 gbif:9623860	Rossinyols	inat
 gbif:5249504	Vaqueta	inat
 gbif:5241808	fredolic	inat

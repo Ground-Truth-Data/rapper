@@ -80,6 +80,8 @@ gbif:3176422	eucalipto	gbif
 gbif:2925649	Teca	inat
 gbif:2978223	acácias	inat
 gbif:2979000	acácia-austrália	inat
+gbif:2981303	Acácia-de-Bailey	inat
+gbif:2979474	Mimosa	inat
 gbif:2981001	acácia	gbif
 gbif:2978552	Acácia-salina	inat
 gbif:2979775	Acácia-negra	inat
@@ -158,10 +160,12 @@ gbif:3170823	Quiri	inat
 gbif:3727077	kiri-chinês	gbif
 gbif:2984510	olmos	inat
 gbif:5361877	Negrilho-da-Sibéria	inat
+gbif:5361869	olmo-chinês	inat
 gbif:5361865	Negrilho	inat
 gbif:5361866	Ulmeiro	inat
 gbif:3039285	Espinheiro-marítimo	gbif
 gbif:3189634	Camélias	inat
+gbif:3189636	Camélia japonesa	inat
 gbif:3152824	Liquidâmbar	inat
 gbif:3152861	tulipeiro	inat
 gbif:3189834	Bordos	inat
@@ -185,21 +189,29 @@ gbif:7325877	Freixo	inat
 gbif:3172347	freixo-flor	inat
 gbif:3054350	Nogueiras	inat
 gbif:3054357	Nogueira-preta	inat
+gbif:3054352	Noz-branca	inat
 gbif:3054368	Nogueira	inat
 gbif:3020559	Cerejeiras	inat
 gbif:3021850	cerejeira-negra	inat
+gbif:3022668	cereja-da-virgínia	inat
 gbif:3020791	cerejeira	inat
 gbif:3021496	Louro-cerejo	inat
+gbif:8202030	Cereja-alfinete	inat
 gbif:8149923	Pessegueiro	inat
 gbif:3021730	Ameixoeira-de-jardim	inat
+gbif:3021106	Ameixeira-Americana	gbif
+gbif:3021368	pessego-amarelo	gbif
 gbif:7931731	Ameixieira	inat
 gbif:3021037	pado	inat
 gbif:3020871	Azereiro	inat
+gbif:7818643	Damasqueiro	inat
+gbif:3021922	Ginjeira	inat
 gbif:3022789	Cerejeira-de-santa-luzia	inat
 gbif:3021120	Ameixeira-japonesa	inat
 gbif:3023221	Abrunheiro-bravo	inat
 gbif:3021440	Pessegueiro-Bravo	inat
 gbif:3152041	tília	inat
+gbif:3152042	tília	gbif
 gbif:3152047	Tília-de-folhas-pequenas	inat
 gbif:4259350	Tília-prateada	inat
 gbif:3152048	Tília-de-folhas-grandes	inat
@@ -273,6 +285,7 @@ gbif:5358039	Ingá-branco	inat
 gbif:7546887	Ingá-feijão	inat
 gbif:5358084	Ingá-branco	inat
 gbif:3190155	Citrinos	inat
+gbif:3831801	laranjinha-da-índia	inat
 gbif:3190172	bergamota	gbif
 gbif:8077391	laranja-azeda	gbif
 gbif:3190164	lima-ácida	gbif
@@ -356,9 +369,12 @@ gbif:2984588	Figueiras	inat
 gbif:5361909	figueira	inat
 gbif:5361932	Figueirinha	inat
 gbif:7835333	Borracheira	inat
+gbif:7467639	Figueira microcarpa	inat
 gbif:6358534	Quaxinduba	inat
+gbif:5361919	bargá	gbif
 gbif:5570636	permite	gbif
 gbif:5361935	Figueira religiosa	inat
+gbif:5361929	figueira-australiana	gbif
 gbif:5361904	Rumbodo	inat
 gbif:5361914	figueira-de-misore	gbif
 gbif:5361921	quicuiu	gbif
@@ -370,8 +386,10 @@ gbif:2950720	Jatobás	inat
 gbif:2950750	Jatobá	inat
 gbif:2950730	Trachylobium	gbif
 gbif:2684359	Zimbros	inat
+gbif:2684391	Sabina-da-virgínia	inat
 gbif:2684709	zimbro-comum	inat
 gbif:2684773	junipero-das-montanhas-rochosas	gbif
+gbif:2684363	Kaizuka	inat
 gbif:2684528	sabina-alvar	inat
 gbif:2684451	oxicedro	inat
 gbif:2684640	sabina-da-praia	gbif
@@ -382,6 +400,7 @@ gbif:5357169	Falso-barbatimão	inat
 gbif:5357125	Cássia-de-Java	inat
 gbif:5357068	Chuva-de-ouro	inat
 gbif:5357153	Mari-mari	inat
+gbif:3181977	Goiaba-serrana	inat
 gbif:2884049	Abiuranas e afins	inat
 gbif:2884788	Abiu	inat
 gbif:2884644	aguaí-folha-de-salsa	gbif
@@ -426,6 +445,7 @@ gbif:5361944	amoreira-do-papel	gbif
 gbif:2961150	guanacaste	gbif
 gbif:2961170	Ximbuva	inat
 gbif:2888195	Magnólias	inat
+gbif:9605163	Magnólia-branca	inat
 gbif:3153099	Magnólia-amarela	inat
 gbif:3153276	Baguaçú	inat
 gbif:3172244	Oliveiras	inat
@@ -508,6 +528,7 @@ gbif:2874877	Faias-austrais	inat
 gbif:2874984	Roble	inat
 gbif:3152811	Plátanos	inat
 gbif:3152820	Plátano-americano	inat
+gbif:8268789	Plátano-da-Califórnia	inat
 gbif:3152816	Plátano-oriental	inat
 gbif:3172541	Ipê	gbif
 gbif:8889452	Mistol	inat
@@ -543,9 +564,14 @@ gbif:7697680	Aroeiras-Bravas	inat
 gbif:3660239	Aroeira-branca	inat
 gbif:2941629	Angico	inat
 gbif:3190581	Pistacheiro-do-atlas	inat
+gbif:3190585	alfónsico	gbif
 gbif:3190583	Lentisqueira	inat
 gbif:3190580	Terebinto	inat
+gbif:8677924	Pitósporo-da-china	inat
 gbif:2986239	Árvore-do-incenso	inat
+gbif:2986285	Karo	inat
+gbif:2986293	pitósporo	gbif
+gbif:4161770	Pitósporo-limão	inat
 gbif:3071632	menguela	gbif
 gbif:5379918	Leiteiro	inat
 gbif:5380609	Leiteirinho	inat
@@ -630,6 +656,7 @@ gbif:3833515	guatambu	inat
 gbif:3033894	Bérberis	inat
 gbif:3152226	Paineira-vermelha	inat
 gbif:2733925	Palmeira-leque-africana	inat
+gbif:7323035	perna-de-moça	inat
 gbif:8119595	braquiquito-folha-de-acer	gbif
 gbif:7271502	Cedro-canjerana	inat
 gbif:3173353	calistemo	gbif
@@ -661,6 +688,7 @@ gbif:2978171	Copaíba	inat
 gbif:2978184	copaíba	gbif
 gbif:2978123	copaibeira	gbif
 gbif:3013215	Sorveira	inat
+gbif:3082240	Cornizo-florido	inat
 gbif:3082263	Cornelian cereja	gbif
 gbif:8365953	cornos-branco	gbif
 gbif:3082234	Corniso	inat
@@ -717,6 +745,8 @@ gbif:2927303	Rosmaninho	inat
 gbif:5358428	itauba-rana	gbif
 gbif:2944288	Chico-pires	inat
 gbif:5832783	Pau-ferro	inat
+gbif:3172297	Alfenheiro-do-japão	inat
+gbif:3172301	ligustro-japonês	inat
 gbif:3172300	Alfeneiro	inat
 gbif:2888645	Madressilvas	inat
 gbif:5334277	Madressilva-das-boticas	inat
@@ -778,6 +808,8 @@ gbif:5415661	Jaboticaba-de-cabinho	inat
 gbif:5415592	Guaburiti	inat
 gbif:5415588	Jaboticaba-coroada	inat
 gbif:9158473	cedro de espinho	gbif
+gbif:5285930	Pinheiro-de-buda	inat
+gbif:5286079	totara	inat
 gbif:2947791	Lapacho	inat
 gbif:7296187	Embiruçu	inat
 gbif:4073645	Embirité	inat
@@ -832,6 +864,12 @@ gbif:2888585	Folhado	inat
 gbif:5294595	Palmeira-de-leque-mexicana	inat
 gbif:5294589	Palmeira-de-saia	gbif
 gbif:2883026	adelfeiras e azáleas	inat
+gbif:3054289	pacana	inat
+gbif:5353590	Olaia	inat
+gbif:3169083	Loureiro-Da-Nova-Zelândia	inat
+gbif:5362215	Marmeleiro	inat
+gbif:3039269	árvore do paraíso	inat
+gbif:5383717	Tupelo-negro	inat
 gbif:5249504	Rapazinho	inat
 gbif:5241808	Míscaro-cinzento	inat
 gbif:3324883	Capuchina-das-Éguas	inat

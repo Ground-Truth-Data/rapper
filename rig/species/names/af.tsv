@@ -36,6 +36,8 @@ gbif:3176772	Tuartbloekom	inat
 gbif:3176995	ysterbloekom	inat
 gbif:2978223	Wattels	inat
 gbif:2979000	Australiese Swarthout	inat
+gbif:2981303	Baileyse Wattel	inat
+gbif:2979474	Silwerwattel	inat
 gbif:2978552	Port Jackson	inat
 gbif:2979775	Swartwattel	inat
 gbif:5284237	Japanse seder	inat
@@ -46,6 +48,7 @@ gbif:2882316	europese beukeboom	inat
 gbif:2877951	Eike	inat
 gbif:2880539	rooi-eik	inat
 gbif:2878213	grootneuteik	inat
+gbif:2878092	lewenseik	inat
 gbif:8313153	moeraseik	inat
 gbif:2878688	Steeleik	inat
 gbif:2877959	Stekeleik	inat
@@ -84,10 +87,13 @@ gbif:2684969	Norfolkeiland-den	inat
 gbif:2684996	hoepelden	inat
 gbif:3170823	Keiserinboom	inat
 gbif:2984510	Europese Olmbome	inat
+gbif:5361869	Chinese Iep	inat
 gbif:5361865	skurwe-olm	inat
+gbif:3189636	gewone kamelia	inat
 gbif:3152824	Amberboom	inat
 gbif:3189834	Ahorns	inat
 gbif:3189866	Essenblaarhorn	inat
+gbif:7100404	Chinese Ahorn	inat
 gbif:2876176	amerikaanse rooiels	inat
 gbif:2876213	Swartels	inat
 gbif:3172327	Amerikaanse Esseboom	inat
@@ -98,6 +104,7 @@ gbif:3020791	Soetkersie	gbif
 gbif:3021496	kersielourier	inat
 gbif:8149923	Perske	inat
 gbif:3021730	Kersiepruim	inat
+gbif:7818643	Appelkoos	inat
 gbif:3022853	Afrika-amandel	inat
 gbif:2875818	gewone hagebeuk	inat
 gbif:5333294	soetkastaiing	inat
@@ -181,11 +188,15 @@ gbif:2984588	Wildevye	inat
 gbif:5361909	Adamsvy	inat
 gbif:5361932	treurvy	inat
 gbif:7835333	rubbervy	inat
+gbif:7467639	Maleise baniaan	inat
+gbif:5361919	baniaanboom	inat
 gbif:5570636	Australies baniaan	inat
 gbif:5361935	stertblaarvy	inat
+gbif:5361929	Port Jacksonvy	inat
 gbif:5361921	Gewone Trosvyeboom	inat
 gbif:5361900	Gewone Wildevy	inat
 gbif:5569827	besembosvy	inat
+gbif:2684391	Rooiseder	inat
 gbif:5349240	Kiaat	inat
 gbif:3172574	Afrikaanse Vlamboom	inat
 gbif:3189443	Baster-taaibos	inat
@@ -242,6 +253,7 @@ gbif:3079894	muzhanje	inat
 gbif:3039494	rooi-esseboom	inat
 gbif:2943830	Zambesi-kiaat	inat
 gbif:2984479	Netelbome & Witstinkhoute	inat
+gbif:2984481	Valswitstinkhout	inat
 gbif:2984492	Netelboom	inat
 gbif:5834428	Kandebostinkhout	inat
 gbif:4159999	rooivrug-witstinkhout	inat
@@ -261,6 +273,7 @@ gbif:5414222	europese huls	inat
 gbif:2874693	Basielkruie	inat
 gbif:7363256	Kasure	inat
 gbif:2986239	Australiese Kasuur	inat
+gbif:2986285	Styweblaarkasuur	inat
 gbif:2984508	hophout	inat
 gbif:3190490	Rooiessenhoute	gbif
 gbif:3190493	Rooi-essenhout	inat
@@ -296,8 +309,10 @@ gbif:2770879	Aalwee	inat
 gbif:2732609	klompvoetkoningpalm	inat
 gbif:2733997	suikerpalm	inat
 gbif:2733925	Borassuspalm	inat
+gbif:7323035	Koerajong	inat
 gbif:3086518	Indiese wortelboom	inat
 gbif:2736625	Europese waaierpalm	inat
+gbif:3082240	Blomkornoelie	inat
 gbif:8089532	Bremme	inat
 gbif:5354656	Skotse Brem	inat
 gbif:2882780	Heide	inat
@@ -312,6 +327,8 @@ gbif:7324166	eendagskoonboom	inat
 gbif:5421180	Trots-van-China	inat
 gbif:5832783	Luiperdboom	gbif
 gbif:3172289	Ligusters	inat
+gbif:3172297	Chinese Liguster	inat
+gbif:3172301	Japanese Liguster	inat
 gbif:3172300	Gewone Liguster	inat
 gbif:2984583	fustiekboom	inat
 gbif:3001244	Appel	inat
@@ -341,6 +358,10 @@ gbif:5294589	katoenpalm	inat
 gbif:3054237	Witgatte	inat
 gbif:3234203	Ghwarriebome	inat
 gbif:3232564	Boekenhoute	inat
+gbif:8144360	bloubanksia	inat
+gbif:5421060	Balsemappel	inat
+gbif:5362215	kweper	inat
+gbif:5364029	chinese haagdoring	inat
 gbif:5954958	Eetbare Boleet	inat
 gbif:9072021	Swawelrakswam	inat
 gbif:7987658	Wolhaar-inkmus	inat

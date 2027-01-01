@@ -26,6 +26,7 @@ gbif:5285074	himalayatall	inat
 gbif:5285565	terpentintall	inat
 gbif:5284979	koreatall	gbif
 gbif:5285134	cembratall	inat
+gbif:5285247	ormskinnstall	inat
 gbif:5285332	fransk bergtall	inat
 gbif:5285079	makedonisk tall	inat
 gbif:5284667	sibirisk cembratall	inat
@@ -107,6 +108,8 @@ gbif:3177175	ravineukalyptus	gbif
 gbif:2925649	teak	gbif
 gbif:2978223	akacior	gbif
 gbif:2979000	svartvedsakacia	inat
+gbif:2981303	guldakacia	gbif
+gbif:2979474	silverakacia	gbif
 gbif:2978552	tårakacia	inat
 gbif:2979775	garvarakacia	gbif
 gbif:2979091	hickory-akacia	gbif
@@ -176,11 +179,13 @@ gbif:3170822	kejsarträdssläktet	inat
 gbif:3170823	kejsarträd	inat
 gbif:2984510	almsläktet	inat
 gbif:5361877	turkestansk alm	inat
+gbif:5361869	kinesisk alm	gbif
 gbif:5361865	lundalm	inat
 gbif:5361866	skogsalm	inat
 gbif:7303616	vresalm	inat
 gbif:3039284	havtornar	inat
 gbif:3039285	Havtorn	inat
+gbif:3189636	kamelia	gbif
 gbif:3723584	kinesiskt gummiträd	gbif
 gbif:3152824	ambraträd	inat
 gbif:3702542	kinesiskt ambraträd	gbif
@@ -193,8 +198,10 @@ gbif:3189859	sockerlönn	inat
 gbif:3189846	skogslönn	inat
 gbif:3189837	silverlönn	inat
 gbif:3189835	Jättelönn	inat
+gbif:3189864	klipplönn	gbif
 gbif:3189870	tysklönn	inat
 gbif:3189863	Naverlönn	inat
+gbif:7100404	tokyolönn	gbif
 gbif:3189843	rysk lönn	inat
 gbif:7262958	dvärglönn	inat
 gbif:2876099	alsläktet	inat
@@ -210,21 +217,30 @@ gbif:7325877	smalbladig ask	inat
 gbif:3172347	mannaask	inat
 gbif:3054350	valnötter	inat
 gbif:3054357	svart valnöt	inat
+gbif:3054352	grå valnöt	inat
 gbif:3054368	valnöt	inat
+gbif:3054366	japansk valnöt	inat
 gbif:3020559	prunusar	inat
 gbif:3021850	glanshägg	inat
+gbif:3022668	virginiahägg	inat
 gbif:3020791	Sötkörsbär	inat
 gbif:3021496	lagerhägg	inat
+gbif:8202030	amerikanskt häggkörsbär	inat
 gbif:8149923	persika	inat
 gbif:3021730	körsbärsplommon	inat
+gbif:3021106	Amerikanskt Plommon	gbif
+gbif:3021368	chickasawplommon	gbif
 gbif:7931731	plommon	inat
 gbif:3021037	hägg	inat
 gbif:3020871	portugisisk lagerhägg	gbif
+gbif:7818643	aprikos	inat
+gbif:3021922	Surkörsbär	inat
 gbif:3022789	vejksel	inat
 gbif:3021120	japanskt plommon	gbif
 gbif:3023221	Slån	inat
 gbif:3022853	afrikansk lagerhägg	gbif
 gbif:3152041	lindsläktet	inat
+gbif:3152042	svartlind	inat
 gbif:3152047	Lind	inat
 gbif:4259350	silverlind	inat
 gbif:3152048	bohuslind	inat
@@ -292,6 +308,7 @@ gbif:3082920	barringtonia	gbif
 gbif:5357680	inga	gbif
 gbif:2941719	sunnhampor	inat
 gbif:3190155	citrusar	inat
+gbif:3831801	kumquats	inat
 gbif:3190172	småcitrus	gbif
 gbif:8077391	storcitrus	gbif
 gbif:2956904	sennor	inat
@@ -357,11 +374,16 @@ gbif:2984545	mullbär	inat
 gbif:5361886	rött mullbär	inat
 gbif:2984588	fikusar	inat
 gbif:5361909	fikon	inat
+gbif:5361923	gyllenfikus	inat
 gbif:5361932	benjaminfikus	inat
 gbif:7835333	fönsterfikus	inat
+gbif:7467639	citronfikus	inat
 gbif:6358534	oje	gbif
+gbif:5361919	banianträd	inat
 gbif:5570636	magnoliafikus	inat
 gbif:5361935	tempelfikus	inat
+gbif:5361929	rostfikus	inat
+gbif:5361907	glansfikus	gbif
 gbif:5361904	dumurfikon	gbif
 gbif:5361914	bärfikus	inat
 gbif:5361921	sykomorfikon	gbif
@@ -370,8 +392,10 @@ gbif:5569827	kapfikus	inat
 gbif:3234563	vaxfikus	inat
 gbif:2950750	jatoba	gbif
 gbif:2684359	enar	inat
+gbif:2684391	blyerts-en	inat
 gbif:2684709	En	inat
 gbif:2684773	röden	inat
+gbif:2684363	kinesisk en	inat
 gbif:2684451	stick-en	gbif
 gbif:2684640	fenicisk en	gbif
 gbif:2684584	druv-en	gbif
@@ -417,6 +441,8 @@ gbif:5361944	pappersmullbärsträd	inat
 gbif:3190450	amerikanskt balsamträd	gbif
 gbif:3698309	kinkeliba	gbif
 gbif:2888195	magnolior	inat
+gbif:9605163	Kungsmagnolia	inat
+gbif:3153639	virginiamagnolia	gbif
 gbif:3153099	parfymmichelia	gbif
 gbif:3172244	oliver	inat
 gbif:5415040	olivträd	inat
@@ -429,6 +455,7 @@ gbif:3190513	carapa	gbif
 gbif:3169761	natalplommonsläktet	inat
 gbif:2687884	gingkoer	inat
 gbif:8091875	humlebokar	inat
+gbif:5332289	amerikansk humlebok	inat
 gbif:5332305	humlebok	inat
 gbif:3177662	Eugeniamyrtensläktet	gbif
 gbif:5416458	pitanga	inat
@@ -436,6 +463,7 @@ gbif:2889785	vitt sandelträd	gbif
 gbif:3012146	rönnar	inat
 gbif:3012167	rönn	inat
 gbif:7779378	amerikansk rönn	gbif
+gbif:3012350	praktrönn	gbif
 gbif:2963568	pagodträdssläktet	inat
 gbif:8337384	Bönträdssläktet	gbif
 gbif:3763589	iroko	gbif
@@ -469,6 +497,7 @@ gbif:7316860	Vitt quebrachoträd	gbif
 gbif:2943830	umgusi	gbif
 gbif:2984660	brödnötsträd	gbif
 gbif:2984479	bäralmssläktet	inat
+gbif:2984481	bäralm	inat
 gbif:2984492	europeisk bäralm	inat
 gbif:2944663	dikorynia	gbif
 gbif:3850935	sapeli	gbif
@@ -490,6 +519,8 @@ gbif:2705752	Taggbambu	inat
 gbif:2888831	havsdruva	gbif
 gbif:3013395	hagtornar	inat
 gbif:9220780	trubbhagtorn	inat
+gbif:3013580	douglashagtorn	inat
+gbif:3013404	sporrhagtorn	inat
 gbif:8252683	rundhagtorn	inat
 gbif:3013739	azarolhagtorn	inat
 gbif:3057454	kaskarillträdssläktet	inat
@@ -501,14 +532,21 @@ gbif:2988444	lagrar	inat
 gbif:3034015	lager	inat
 gbif:2874693	basilikor	inat
 gbif:3190459	pistascher	inat
+gbif:3190585	pistasch	inat
 gbif:3190583	mastixbuske	inat
 gbif:3190580	terebint	inat
 gbif:7363256	glansbusksläktet	inat
+gbif:8677924	glansbuske	inat
 gbif:2986239	krusig glansbuske	inat
+gbif:2986293	mörk glansbuske	gbif
+gbif:4161770	citronglansbuske	inat
 gbif:3189945	kussum	gbif
 gbif:3122795	inkakragar	inat
 gbif:3189801	Hästkastanjesläktet	inat
+gbif:3189807	amerikansk hästkastanj	gbif
+gbif:3189806	stinkhästkastanj	gbif
 gbif:3189815	Hästkastanj	inat
+gbif:3189824	gulblommig hästkastanj	inat
 gbif:8566446	Indisk hästkastanj	gbif
 gbif:2984557	Castilloa	gbif
 gbif:5593556	indiskt citronträd	gbif
@@ -541,6 +579,9 @@ gbif:3671814	abachi	gbif
 gbif:2770879	aloeer	inat
 gbif:2925634	citronverbenesläktet	inat
 gbif:3023817	häggmisplar	inat
+gbif:8168485	sen häggmispel	inat
+gbif:3024052	stor häggmispel	inat
+gbif:3023832	kopparhäggmispel	inat
 gbif:3023833	kanadensisk häggmispel	gbif
 gbif:5353578	garapa	gbif
 gbif:2732609	alexandrapalm	gbif
@@ -548,6 +589,7 @@ gbif:2733997	sockerpalm	gbif
 gbif:3033893	berberisar	inat
 gbif:3033894	berberis	inat
 gbif:3152226	indiskt dunträd	gbif
+gbif:7323035	kurrajongträd	inat
 gbif:7271502	cangerana	gbif
 gbif:2958443	Bresiljesläktet	gbif
 gbif:3173347	lampborstar	gbif
@@ -565,10 +607,16 @@ gbif:2978171	röd kopaiva	gbif
 gbif:2766216	kordylinesläktet	gbif
 gbif:3013215	äppelrönn	inat
 gbif:3082226	korneller	inat
+gbif:3082240	blomsterkornell	gbif
+gbif:3082242	kranskornell	gbif
+gbif:3082274	koreansk blomsterkornell	inat
+gbif:3082264	silverkornell	inat
 gbif:8288790	stor blomsterkornell	gbif
 gbif:3082263	körsbärskornell	inat
 gbif:8365953	kornell	inat
 gbif:3082234	skogskornell	inat
+gbif:7161042	smultronkornell	gbif
+gbif:7846556	pagodkornell	inat
 gbif:8089532	kvastginster	inat
 gbif:5354656	harris	inat
 gbif:4145704	jättebambu	gbif
@@ -600,6 +648,8 @@ gbif:2927303	skärmlavendel	inat
 gbif:4160336	asiatisk leea	gbif
 gbif:5832783	Pau ferro	gbif
 gbif:3172289	ligustrar	inat
+gbif:3172297	glansliguster	inat
+gbif:3172301	japansk glansliguster	gbif
 gbif:3172300	liguster	inat
 gbif:2888645	trysläktet	inat
 gbif:5334259	Skogstry	inat
@@ -609,6 +659,9 @@ gbif:2883346	mahua	gbif
 gbif:5378605	kamala	gbif
 gbif:3001068	aplar	inat
 gbif:3001244	apel	inat
+gbif:3001362	bärapel	inat
+gbif:3001080	oregonapel	inat
+gbif:3001166	amerikansk apel	inat
 gbif:3001509	Vildapel	inat
 gbif:5294777	itapalm	gbif
 gbif:3031724	mispelsläktet	gbif
@@ -628,8 +681,10 @@ gbif:7325947	smalbladig stenved	inat
 gbif:2927450	lejonsvansar	inat
 gbif:3086357	peppar	gbif
 gbif:9158473	saqui-saqui	gbif
+gbif:5285930	storbladig podokarp	gbif
 gbif:3035574	nätaraliasläktet	inat
 gbif:2986532	päron	inat
+gbif:5363119	litet kinapäron	gbif
 gbif:5362573	päron	inat
 gbif:5362786	sandpäron	gbif
 gbif:3029379	kvillaja	gbif
@@ -692,6 +747,18 @@ gbif:5294589	Prästpalm	gbif
 gbif:2984531	zelkovasläktet	gbif
 gbif:3079251	flueggiasläktet	inat
 gbif:2883026	rododendron	inat
+gbif:3054287	hickory	inat
+gbif:3054289	pekanhickory	gbif
+gbif:2955919	judasträdssläktet	inat
+gbif:5353590	judasträd	gbif
+gbif:5421060	Narrfikus	inat
+gbif:3169083	karakaträd	gbif
+gbif:2986441	kvittnar	inat
+gbif:5362215	kvitten	inat
+gbif:3039266	silverbuskar	inat
+gbif:3039269	smalbladig silverbuske	inat
+gbif:5383717	nyssa	gbif
+gbif:3000268	glansmisplar	inat
 gbif:5249504	Kantarell	inat
 gbif:5249555	ametistkantarell	inat
 gbif:8010163	orange kantarell	inat

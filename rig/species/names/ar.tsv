@@ -9,6 +9,7 @@ gbif:5285604	صنوبر حلبي	inat
 gbif:5285165	صنوبر ثمري	gbif
 gbif:5285710	صنوبر تركي	inat
 gbif:5285104	صنوبر كثيف الأزهار	gbif
+gbif:5285247	صنوبر بوسني	gbif
 gbif:5285203	صنوبر أرمندي	gbif
 gbif:7606064	تنوب	gbif
 gbif:5284871	تنوب شائك	gbif
@@ -92,6 +93,7 @@ gbif:3189846	قيقب دلبي	gbif
 gbif:3189835	قيقب ضخم الأوراق	gbif
 gbif:3189870	قيقب دلبي كاذب	gbif
 gbif:3189863	قيقب حقلي	gbif
+gbif:7100404	قيقب	gbif
 gbif:7262958	قيقب مونبلييه	inat
 gbif:2876213	نغت دبق	gbif
 gbif:3172327	مران أمريكي	gbif
@@ -105,8 +107,11 @@ gbif:3020559	خوخ	gbif
 gbif:3020791	ﻛﺮز ﺣﻠﻮ	gbif
 gbif:8149923	دراق	inat
 gbif:3021730	خوخ كرزي	inat
+gbif:3021106	خوخ أمريكي	gbif
 gbif:7931731	برقوق أوروبي	inat
 gbif:3021037	خوخ بادي	inat
+gbif:7818643	مشمش	inat
+gbif:3021922	كرز حامض	inat
 gbif:3022789	كرز المحلب	inat
 gbif:3023221	خوخ شوكي	inat
 gbif:3152041	زيزفون	gbif
@@ -138,6 +143,7 @@ gbif:3039424	سدر هندي	inat
 gbif:8228089	زفيزف شوك المسيح	inat
 gbif:3054180	البان	inat
 gbif:3190155	حِمْضِيَّات	gbif
+gbif:3831801	كمكوات	inat
 gbif:2984934	ثيوبروما	gbif
 gbif:5356354	خروب	inat
 gbif:7659098	dus	inat
@@ -161,8 +167,11 @@ gbif:2953160	شجرة الأوراق ثنائية الاتجاه	inat
 gbif:5420901	رمان	inat
 gbif:5361909	تين شائع	inat
 gbif:7835333	تين مرن	gbif
+gbif:7467639	تين الهند الصيني	inat
 gbif:6358534	تين أجرد	gbif
+gbif:5361919	تين بنغالي	inat
 gbif:5361935	أثأب الهند	inat
+gbif:5361907	تين باسق	gbif
 gbif:5361921	gemmeiz	gbif
 gbif:5361900	تين طوننجي	gbif
 gbif:5571755	رقع	gbif
@@ -209,8 +218,10 @@ gbif:3169115	مضاض	gbif
 gbif:3169131	مضاض أوروبي	gbif
 gbif:7931200	دوم طيبة	inat
 gbif:2925344	ساجهای تزیینی	gbif
+gbif:2984481	ميس غربي	gbif
 gbif:2984492	ميس جنوبي	inat
 gbif:5553336	دمس سناني	inat
+gbif:8268789	دلب كاليفورني	gbif
 gbif:3152816	دلب مشرقي	inat
 gbif:2882803	قطلب غربي	gbif
 gbif:4170901	قطلب عثكولي	inat
@@ -222,8 +233,10 @@ gbif:10792217	بهشية	gbif
 gbif:3034015	الغار النبيل	inat
 gbif:3190459	بطم	inat
 gbif:3190581	بطم أطلسي	inat
+gbif:3190585	فستق حلبي	inat
 gbif:3190583	قضوم	inat
 gbif:3190580	بطم تربنتيني	inat
+gbif:8677924	شجر الجبن الياباني	inat
 gbif:3189815	كستناء الحصان	gbif
 gbif:7782352	تندب	gbif
 gbif:2961176	ديتار صغير الثمار	gbif
@@ -265,10 +278,12 @@ gbif:2927302	ضرم (جنس)	gbif
 gbif:2927303	حلحال	inat
 gbif:5832783	بقم فيرا	gbif
 gbif:3172289	تمرحنة	gbif
+gbif:3172297	تمرحنة نيبالية	inat
 gbif:3172300	تمرحنة شائعة	gbif
 gbif:2888645	عسلة	gbif
 gbif:5334277	عسلة أوروبية	inat
 gbif:3001244	تفاح قزم	inat
+gbif:3001362	تفاح توتي	inat
 gbif:2760990	مَوْز	gbif
 gbif:2762680	موز كافنديش	inat
 gbif:3186407	عرتن	gbif
@@ -279,6 +294,7 @@ gbif:2738422	نخيل نيبا	inat
 gbif:3887383	أذينة لزجة	gbif
 gbif:3173680	پلینیا	gbif
 gbif:2986532	إجاص	gbif
+gbif:5363119	كمثرى كاليريانا	inat
 gbif:5362573	كمثرى أوروبي	inat
 gbif:3039471	نبق	gbif
 gbif:3039491	سدر مسهل	gbif
@@ -307,5 +323,8 @@ gbif:2888585	مرّان	gbif
 gbif:5294595	واشنطونيا متينة	inat
 gbif:5294589	واشنطونيا خيطية	inat
 gbif:2883026	وردية رودودندرون	gbif
+gbif:5353590	زمزريق أثيبي	inat
+gbif:5362215	سفرجل	inat
+gbif:3039269	خلاف ضيق الأوراق	inat
 gbif:5241820	ماتسوتاكي	gbif
 gbif:5241128	زامح شائع	inat

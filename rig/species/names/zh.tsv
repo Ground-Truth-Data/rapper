@@ -11,6 +11,7 @@ gbif:5285816	長葉松	inat
 gbif:5285777	濕地松	inat
 gbif:5285637	歐洲赤松	inat
 gbif:5285533	北美短葉松	inat
+gbif:5285501	單葉矮松	inat
 gbif:8892957	杰弗瑞松	inat
 gbif:5285621	美西白松	inat
 gbif:5285183	白皮五針松	inat
@@ -43,6 +44,7 @@ gbif:5285565	海岸松	inat
 gbif:5284979	紅松	inat
 gbif:5285224	杜蘭戈松	inat
 gbif:5285134	瑞士五針松	inat
+gbif:5285247	波斯尼亞松	inat
 gbif:5285332	瑞士山松	inat
 gbif:5285359	油松	inat
 gbif:5285079	馬其頓松	inat
@@ -162,6 +164,8 @@ gbif:2925648	柚木屬	inat
 gbif:2925649	柚木	inat
 gbif:2978223	相思樹屬	inat
 gbif:2979000	黑木相思	inat
+gbif:2981303	貝利相思樹	inat
+gbif:2979474	銀荆	inat
 gbif:2981001	耳果相思 (耳葉相思)	inat
 gbif:2978552	柳荆	inat
 gbif:2979775	黑荆	inat
@@ -184,11 +188,17 @@ gbif:2882360	東方山毛櫸	inat
 gbif:2877951	櫟屬	inat
 gbif:2880539	北美紅櫟	inat
 gbif:2879737	美洲白橡	inat
+gbif:2880791	加州櫟	inat
 gbif:2878213	大果櫟	inat
+gbif:2878092	維吉尼亞櫟	inat
 gbif:8313153	沼生櫟	inat
 gbif:2879260	奧立岡白櫟	inat
+gbif:2878373	加州白櫟	inat
+gbif:2878268	洛磯山白櫟	inat
+gbif:2878289	舒氏红櫟	inat
 gbif:2878688	夏櫟	inat
 gbif:2877959	麻櫟	inat
+gbif:2877708	桂葉櫟	inat
 gbif:2879411	西班牙栓皮櫟	inat
 gbif:2878060	藍杰克櫟	inat
 gbif:2879098	冬青櫟	inat
@@ -209,10 +219,12 @@ gbif:2881010	没食子樹	inat
 gbif:2878058	班吉櫟	inat
 gbif:2878554	波斯櫟	inat
 gbif:2878082	高山櫟	inat
+gbif:2879649	枹櫟	inat
 gbif:2876863	日本青岡櫟	inat
 gbif:2878062	非洲麻櫟	inat
 gbif:2880784	櫟子青岡	inat
 gbif:2880561	多花櫟	inat
+gbif:2878564	黑櫟	inat
 gbif:2925650	石梓屬	inat
 gbif:8247889	雲南石梓	inat
 gbif:2968261	南洋楹屬	inat
@@ -292,6 +304,7 @@ gbif:3727077	泡桐	inat
 gbif:3727093	lan kao pao tong	gbif
 gbif:2984510	榆屬	inat
 gbif:5361877	白榆	inat
+gbif:5361869	紅雞油	inat
 gbif:5361865	歐洲小葉榆	inat
 gbif:5361866	無毛榆	inat
 gbif:7303616	歐洲白榆	inat
@@ -301,6 +314,7 @@ gbif:7673414	bai suo suo	gbif
 gbif:3039284	沙棘屬	inat
 gbif:3039285	沙棘	inat
 gbif:3189634	山茶屬	inat
+gbif:3189636	日本山茶	inat
 gbif:8307542	油茶	inat
 gbif:3723583	杜仲屬	inat
 gbif:3723584	杜仲	inat
@@ -319,8 +333,10 @@ gbif:3189859	糖楓	inat
 gbif:3189846	挪威楓	inat
 gbif:3189837	銀楓	inat
 gbif:3189835	大葉楓	inat
+gbif:3189864	道格拉斯楓	inat
 gbif:3189870	梧桐楓	inat
 gbif:3189863	栓皮楓(栓皮槭)	inat
+gbif:7100404	三角楓	inat
 gbif:3189843	韃靼楓	inat
 gbif:7262958	三裂楓	inat
 gbif:7100278	義大利楓	inat
@@ -340,23 +356,32 @@ gbif:7325877	尖葉梣	inat
 gbif:3172347	花梣	inat
 gbif:3054350	胡桃屬	inat
 gbif:3054357	黑胡桃樹	inat
+gbif:3054352	白胡桃	inat
 gbif:3054368	核桃	inat
 gbif:3020559	梅屬	inat
 gbif:3021850	野黑櫻	inat
+gbif:3022668	北美稠李	inat
+gbif:3023558	美國桂樱	inat
 gbif:3020791	歐洲甜櫻桃	inat
 gbif:3021496	桂櫻	inat
+gbif:8202030	賓州櫻桃	inat
 gbif:8149923	桃花	inat
 gbif:3021730	紫葉李	inat
+gbif:3021106	美洲李	inat
 gbif:7272137	野黑樱	inat
+gbif:3021368	窄葉李(奇克索李)	inat
 gbif:7931731	歐洲李	inat
 gbif:3021037	稠李	inat
 gbif:3020871	盧李梅	inat
+gbif:7818643	杏	inat
+gbif:3021922	歐洲酸櫻桃	inat
 gbif:3022789	圓葉樱桃	inat
 gbif:3021120	李 (南華李 中國李)	inat
 gbif:3023221	黑刺李	inat
 gbif:3021440	巴西櫻	inat
 gbif:3022853	非洲紅李	inat
 gbif:3152041	椴樹屬	inat
+gbif:3152042	美洲椴樹	inat
 gbif:3152047	小葉椴樹	inat
 gbif:4259350	銀椴	inat
 gbif:3152048	寬葉椴樹	inat
@@ -481,6 +506,7 @@ gbif:5358039	月桂印加豆	gbif
 gbif:2941719	豬屎豆屬	inat
 gbif:2941791	掌葉豬屎豆	inat
 gbif:3190155	甘柑屬	inat
+gbif:3831801	金橘	inat
 gbif:3190172	柑橘	inat
 gbif:8077391	suan cheng	gbif
 gbif:3190164	lai meng	gbif
@@ -582,11 +608,16 @@ gbif:5361886	紅桑	inat
 gbif:7491932	顶果木	gbif
 gbif:2984588	榕屬	inat
 gbif:5361909	無花果	inat
+gbif:5361923	勒頸無花果	inat
 gbif:5361932	白榕	inat
 gbif:7835333	印度榕	inat
+gbif:7467639	細葉榕	inat
 gbif:6358534	無味榕	inat
+gbif:5361919	孟加拉榕	inat
 gbif:5570636	澳洲大葉榕	inat
 gbif:5361935	菩提樹	inat
+gbif:5361929	鏽葉榕	inat
+gbif:5361907	高山榕	inat
 gbif:5361904	優曇華	inat
 gbif:5361914	密梭倫榕	inat
 gbif:5361921	西克莫無花果	inat
@@ -601,8 +632,14 @@ gbif:2950720	孿葉豆樹屬	inat
 gbif:2950750	南美叉葉樹	inat
 gbif:2950730	疣果孪叶豆	gbif
 gbif:2684359	刺柏屬	inat
+gbif:2684391	北美圓柏	inat
 gbif:2684709	歐刺柏	inat
+gbif:2684487	阿斯赫刺柏	inat
 gbif:2684773	麗柏	inat
+gbif:2684818	猶他圓柏	inat
+gbif:2684633	櫻核圓柏	inat
+gbif:2684615	美西圓柏	inat
+gbif:2684363	檜柏	inat
 gbif:2684626	希臘圓柏	inat
 gbif:2684528	西班牙圓柏	inat
 gbif:2684451	酸刺柏	inat
@@ -617,6 +654,7 @@ gbif:5357169	狹葉阿勒勃	inat
 gbif:5357125	爪哇旃那	inat
 gbif:5357132	花旗木	inat
 gbif:6437250	南美棯屬	inat
+gbif:3181977	菲油果 (斐濟果)	inat
 gbif:2884049	桃欖屬	inat
 gbif:2884788	加蜜蛋黃果	inat
 gbif:5349236	紫檀屬	inat
@@ -694,6 +732,8 @@ gbif:2961150	象耳豆	inat
 gbif:2961170	青皮象耳豆	gbif
 gbif:3190477	榔色木属	gbif
 gbif:2888195	含笑屬	inat
+gbif:9605163	洋玉蘭	inat
+gbif:3153639	北美木蘭	inat
 gbif:3153099	金玉蘭	inat
 gbif:3153067	小安地列斯蓋裂木	inat
 gbif:3153060	蓋裂木	inat
@@ -725,6 +765,7 @@ gbif:3152078	扁擔杆屬	inat
 gbif:2896883	團花屬	inat
 gbif:2896888	卡鄧伯木	inat
 gbif:8091875	鐵木屬	inat
+gbif:5332289	美洲鐵木	inat
 gbif:5332305	歐洲鐵木	inat
 gbif:6627713	灰合歡屬	inat
 gbif:7299001	龍腦香屬	inat
@@ -744,6 +785,7 @@ gbif:2945453	离荚豆	gbif
 gbif:3012146	花楸屬	inat
 gbif:3012167	歐洲花楸	inat
 gbif:7779378	美洲花楸	inat
+gbif:3012350	美艷花楸	inat
 gbif:2963568	槐屬	inat
 gbif:2874170	五月茶屬	inat
 gbif:8337384	栗豆樹屬	inat
@@ -767,6 +809,7 @@ gbif:5352512	金蝶木	inat
 gbif:2925556	牡荊屬	inat
 gbif:2925562	紫花牡荊 (穗花牡荊 )	inat
 gbif:2925563	小花杜荊	inat
+gbif:3904526	紐西蘭杜荊	inat
 gbif:8224102	非洲牡荊	inat
 gbif:2968148	緬茄屬	inat
 gbif:5358281	安哥拉苏木	gbif
@@ -826,6 +869,7 @@ gbif:3620391	白白坚木	gbif
 gbif:7160813	鸠漆属	gbif
 gbif:4928922	短柄漆樹	inat
 gbif:2984479	朴屬	inat
+gbif:2984481	美洲朴樹	inat
 gbif:2984492	歐洲朴樹	inat
 gbif:3189384	榿果木屬	inat
 gbif:5553336	狹葉榿果木	inat
@@ -848,6 +892,7 @@ gbif:7303621	槭果榆屬	inat
 gbif:4160095	槭果榆	inat
 gbif:3152811	懸鈴木屬	inat
 gbif:3152820	一球懸鈴木	inat
+gbif:8268789	加州懸鈴木	inat
 gbif:3152816	三球懸鈴木	inat
 gbif:3172541	史氏鐘花	inat
 gbif:8301375	拉美棗屬	inat
@@ -868,6 +913,7 @@ gbif:2882796	漿果鵑屬	inat
 gbif:2882802	漿果鵑樹	inat
 gbif:2882803	草莓樹	inat
 gbif:4170901	希臘漿果鵑	inat
+gbif:4170826	加那利漿果鵑	inat
 gbif:2705751	刺竹屬	inat
 gbif:7661971	龍頭竹	inat
 gbif:2705752	茨竹	inat
@@ -879,6 +925,10 @@ gbif:2888822	海葡萄屬	inat
 gbif:2888831	海葡萄	inat
 gbif:3013395	山楂屬	inat
 gbif:9220780	單籽山楂	inat
+gbif:3013580	黑果山楂	inat
+gbif:3013404	雞刺山楂	inat
+gbif:8041842	華盛頓山楂	inat
+gbif:3014089	綠山楂	inat
 gbif:8252683	亮葉山楂	inat
 gbif:3013739	地中海山楂	inat
 gbif:3057454	巴豆屬	inat
@@ -896,7 +946,10 @@ gbif:5669231	香坡壘	inat
 gbif:3071143	沙盒樹屬	inat
 gbif:5380015	沙盒樹	inat
 gbif:10792217	冬青屬	inat
+gbif:5414248	美洲冬青	inat
+gbif:5414250	代茶冬青	inat
 gbif:5414222	歐洲冬青	inat
+gbif:5414258	枸骨	inat
 gbif:2889755	八角屬	inat
 gbif:2988444	月桂屬	inat
 gbif:3034015	月桂	inat
@@ -909,10 +962,14 @@ gbif:2941626	香金檀属	gbif
 gbif:3189948	醒神藤屬	inat
 gbif:3190459	黃連木屬	inat
 gbif:3190581	大西洋黃連木	inat
+gbif:3190585	開心果	inat
 gbif:3190583	薰陸香樹	inat
 gbif:3190580	篤耨香樹	inat
 gbif:7363256	海桐屬	inat
+gbif:8677924	海桐	inat
 gbif:2986239	島海桐	inat
+gbif:2986285	厚葉海桐	inat
+gbif:2986293	薄葉海桐	inat
 gbif:7858299	糙果海桐	inat
 gbif:3189983	無患子屬	inat
 gbif:5421133	無患子	inat
@@ -931,6 +988,8 @@ gbif:3851043	林鷓鶘木	inat
 gbif:3190517	mu guo lian	gbif
 gbif:7313756	楊桐屬	inat
 gbif:3189801	七葉樹屬	inat
+gbif:3189807	北美紅七葉樹	inat
+gbif:3189806	光葉七葉树	inat
 gbif:3189815	歐洲七葉樹	inat
 gbif:8566446	印度七叶树	gbif
 gbif:7316387	毒羊樹屬	inat
@@ -1127,6 +1186,9 @@ gbif:2925634	防臭木屬	inat
 gbif:2945820	青李豆属	gbif
 gbif:2945821	巴拉圭豆	gbif
 gbif:3023817	唐棣屬	inat
+gbif:8168485	榿葉唐棣	inat
+gbif:3024052	樹唐棣	inat
+gbif:3023832	平滑唐棣	inat
 gbif:3023833	加拿大唐棣	inat
 gbif:5353578	平滑果铁苏木	gbif
 gbif:3233900	沉香屬	inat
@@ -1152,6 +1214,7 @@ gbif:3152226	木棉	inat
 gbif:2733922	糖棕屬	inat
 gbif:2733925	埃塞俄比亚糖棕	gbif
 gbif:3152191	瓶幹樹屬	inat
+gbif:7323035	楊葉瓶樹	inat
 gbif:8119595	槭葉瓶幹樹 (槭葉蘋婆)	inat
 gbif:3079696	黑面神屬	inat
 gbif:2970433	寶冠木屬	inat
@@ -1195,10 +1258,16 @@ gbif:2766216	朱蕉屬	inat
 gbif:2766393	巨朱蕉	inat
 gbif:3013215	歐亞花楸	inat
 gbif:3082226	山茱萸屬	inat
+gbif:3082240	大花山茱萸	inat
+gbif:3082242	寶塔茱萸	inat
+gbif:3082274	四照花	inat
+gbif:3082264	灰枝棶木	inat
 gbif:8288790	美西四照花	inat
 gbif:3082263	大果山茱萸	inat
 gbif:8365953	红瑞木	inat
 gbif:3082234	歐洲紅瑞木	inat
+gbif:7161042	頭狀四照花	inat
+gbif:7846556	燈台樹	inat
 gbif:7299049	杯裂香屬	inat
 gbif:7290943	百合木屬	inat
 gbif:3011993	厚殼桂屬	inat
@@ -1297,6 +1366,8 @@ gbif:7264836	澳鱗蘿屬	inat
 gbif:6376506	豹蘇木屬	inat
 gbif:5832783	巴西鐵木 (鐵架木 鐵雲實)	inat
 gbif:3172289	女貞屬	inat
+gbif:3172297	女貞	inat
+gbif:3172301	日本女貞	inat
 gbif:3172300	歐洲女貞	inat
 gbif:3033976	木薑子屬	inat
 gbif:2770880	多鬚草屬	inat
@@ -1322,6 +1393,9 @@ gbif:5378650	白楸	inat
 gbif:5378605	粗糠柴	inat
 gbif:3001068	蘋果屬	inat
 gbif:3001244	蘋果	inat
+gbif:3001362	山荆子	inat
+gbif:3001080	太平洋海棠	inat
+gbif:3001166	花冠海棠	inat
 gbif:3001509	歐洲野蘋果	inat
 gbif:8016408	蓝子木属	gbif
 gbif:5668625	金黃貓尾木	inat
@@ -1373,7 +1447,9 @@ gbif:6414892	穗花落尾麻	inat
 gbif:7273178	榮牡花屬	inat
 gbif:3173680	樹番櫻屬	inat
 gbif:5284386	羅漢松屬	inat
+gbif:5285930	羅漢松	inat
 gbif:5285951	寬葉羅漢松	inat
+gbif:5286079	紐西蘭羅漢松	inat
 gbif:5286126	彎葉羅漢松	inat
 gbif:5286064	戈瑞氏羅漢松	inat
 gbif:5286074	東非羅漢松	inat
@@ -1383,6 +1459,7 @@ gbif:3035574	福祿桐屬	inat
 gbif:3035862	捲葉福祿桐	inat
 gbif:3152211	番木棉屬	inat
 gbif:2986532	梨屬	inat
+gbif:5363119	豆梨	inat
 gbif:5362573	西洋梨	inat
 gbif:5362786	砂梨	inat
 gbif:8360583	皂皮樹屬	inat
@@ -1423,6 +1500,7 @@ gbif:6358362	草海桐	inat
 gbif:7309605	針盒珊瑚屬	inat
 gbif:2958901	苦參屬	inat
 gbif:2958970	毛苦參	inat
+gbif:2959082	科槐	inat
 gbif:8109416	鹰爪豆屬	inat
 gbif:5355395	鷹爪豆	inat
 gbif:2891788	火輪木屬	inat
@@ -1491,6 +1569,28 @@ gbif:3141273	棉果菊屬	inat
 gbif:3231086	垂序灰莉	inat
 gbif:2889810	海檀木屬	inat
 gbif:3157015	木瓣樹屬	inat
+gbif:8399031	佛塔樹屬	inat
+gbif:8144360	鋸齒佛塔	inat
+gbif:3054287	山核桃屬	inat
+gbif:3054289	美洲山核桃	inat
+gbif:2955919	紫荊屬	inat
+gbif:5353590	猶大紫荊	inat
+gbif:3189424	藤黃屬	inat
+gbif:5421060	書帶木	inat
+gbif:3169082	棒果木屬	inat
+gbif:3169083	毛利果	inat
+gbif:2986441	榲桲屬	inat
+gbif:5362215	榲桲	inat
+gbif:2687812	雞毛松屬	inat
+gbif:2687859	白皇松	inat
+gbif:3039266	胡頹子屬	inat
+gbif:3039269	東方沙棗	inat
+gbif:3082211	藍果樹屬	inat
+gbif:5383717	多花藍果樹	inat
+gbif:3000268	石楠屬	inat
+gbif:5364029	石楠	inat
+gbif:3037458	矛木屬	inat
+gbif:3037461	厚葉矛木	inat
 gbif:9623860	雞油菌屬	inat
 gbif:5249599	紅雞油菌	inat
 gbif:7241861	薄黃雞油菌	inat

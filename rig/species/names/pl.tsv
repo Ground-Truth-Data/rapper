@@ -11,6 +11,7 @@ gbif:5285816	sosna długoigielna	inat
 gbif:5285777	sosna Elliotta	inat
 gbif:5285637	sosna zwyczajna	inat
 gbif:5285533	Sosna Banksa	inat
+gbif:5285501	sosna jednoigielna	inat
 gbif:8892957	sosna Jeffreya	inat
 gbif:5285621	sosna zachodnia	inat
 gbif:5285183	sosna biała	inat
@@ -33,6 +34,7 @@ gbif:5285074	sosna himalajska	inat
 gbif:5285565	Sosna nadmorska	inat
 gbif:5284979	Sosna koreańska	inat
 gbif:5285134	Sosna Limba	inat
+gbif:5285247	sosna bośniacka	inat
 gbif:5285332	sosna hakowata	inat
 gbif:5285359	sosna chińska	inat
 gbif:5285079	sosna rumelijska	inat
@@ -120,6 +122,7 @@ gbif:3176566	eukaliptus królewski	inat
 gbif:2925649	Teczyna	gbif
 gbif:2978223	akacja	inat
 gbif:2979000	akacja czarna	inat
+gbif:2979474	akacja srebrzysta	inat
 gbif:2979091	akacja pastewna	inat
 gbif:3071157	Kauczukowiec	gbif
 gbif:3071171	Kauczukowiec brazylijski	inat
@@ -137,8 +140,10 @@ gbif:2877951	Dąb	inat
 gbif:2880539	Dąb czerwony	inat
 gbif:2879737	dąb biały	inat
 gbif:2878213	Dąb wielkoowocowy	inat
+gbif:2878092	dąb wirginijski	inat
 gbif:8313153	Dąb błotny	inat
 gbif:2879260	dąb oregoński	inat
+gbif:2878268	dąb Gambela	inat
 gbif:2878688	Dąb szypułkowy	inat
 gbif:2879411	dąb korkowy	inat
 gbif:2879098	dąb ostrolistny	inat
@@ -189,6 +194,7 @@ gbif:3170823	Paulownia Omszona	inat
 gbif:3727077	paulownia Fortunego	inat
 gbif:2984510	Wiąz	inat
 gbif:5361877	Wiąz syberyjski	inat
+gbif:5361869	Wiąz drobnolistny	inat
 gbif:5361865	Wiąz pospolity	inat
 gbif:5361866	Wiąz górski	inat
 gbif:7303616	Wiąz Szypułkowy	inat
@@ -197,6 +203,7 @@ gbif:3759078	saksauł bezlistny	inat
 gbif:3039284	Rokitnik	gbif
 gbif:3039285	Rokitnik zwyczajny	inat
 gbif:3189634	Kamelia	inat
+gbif:3189636	Kamelia japońska	inat
 gbif:3723583	eukomia	inat
 gbif:3723584	eukomia wiązowata	inat
 gbif:3152823	Ambrowiec	inat
@@ -210,8 +217,10 @@ gbif:3189859	Klon cukrowy	inat
 gbif:3189846	klon zwyczajny	inat
 gbif:3189837	Klon srebrzysty	inat
 gbif:3189835	Klon wielkolistny	inat
+gbif:3189864	klon nagi	inat
 gbif:3189870	Klon jawor	inat
 gbif:3189863	Klon polny	inat
+gbif:7100404	Klon Bürgera	inat
 gbif:3189843	Klon Tatarski	inat
 gbif:7262958	Klon francuski	inat
 gbif:7100278	klon włoski	inat
@@ -229,20 +238,26 @@ gbif:7325877	Jesion wąskolistny	inat
 gbif:3172347	jesion mannowy	inat
 gbif:3054350	Orzech	inat
 gbif:3054357	Orzech czarny	inat
+gbif:3054352	Orzech szary	inat
 gbif:3054368	Orzech włoski	inat
 gbif:3020559	Śliwa	inat
 gbif:3021850	czeremcha amerykańska	inat
+gbif:3022668	czeremcha wirginijska	inat
 gbif:3020791	Wiśnia ptasia	inat
 gbif:3021496	Laurowiśnia wschodnia	inat
+gbif:8202030	wiśnia pensylwańska	inat
 gbif:8149923	Brzoskwinia zwyczajna	inat
 gbif:3021730	Śliwa wiśniowa	inat
 gbif:7931731	Śliwa domowa	inat
 gbif:3021037	czeremcha zwyczajna	inat
 gbif:3020871	Laurowiśnia iberyjska	inat
+gbif:7818643	Morela pospolita	inat
+gbif:3021922	Wiśnia pospolita	inat
 gbif:3022789	Wiśnia wonna	inat
 gbif:3021120	śliwa japońska	inat
 gbif:3023221	Śliwa tarnina	inat
 gbif:3152041	lipa	inat
+gbif:3152042	Lipa amerykańska	inat
 gbif:3152047	Lipa drobnolistna	inat
 gbif:4259350	Lipa srebrzysta	inat
 gbif:3152048	Lipa szerokolistna	inat
@@ -312,6 +327,7 @@ gbif:3579089	mleczara olbrzymia	inat
 gbif:3054181	moringa olejodajna	inat
 gbif:3082920	Keben okazały	inat
 gbif:3190155	Cytrus	inat
+gbif:3831801	Kumkwat japoński	inat
 gbif:3190172	Mandarynka	inat
 gbif:8077391	Pomarańcza gorzka	gbif
 gbif:2984934	kakaowiec	inat
@@ -364,17 +380,24 @@ gbif:7715874	hurma czarna	inat
 gbif:2984545	Morwa	gbif
 gbif:2984588	Figowiec	inat
 gbif:5361909	Figowiec Pospolity	inat
+gbif:5361923	figowiec duszący	inat
 gbif:5361932	Figowiec benjamina	inat
 gbif:7835333	Figowiec sprężysty	inat
+gbif:7467639	Figowiec tępy	inat
 gbif:6358534	figowiec mdły	inat
+gbif:5361919	Figowiec bengalski	inat
 gbif:5570636	Figowiec wielkolistny	inat
 gbif:5361935	Figowiec pagodowy	inat
 gbif:5361904	Figowiec groniasty	inat
 gbif:5361921	Figowiec sykomora	inat
 gbif:7262513	figowiec drobnolistny	inat
 gbif:2684359	Jałowiec	inat
+gbif:2684391	Jałowiec wirginijski	inat
 gbif:2684709	Jałowiec Pospolity	inat
 gbif:2684773	jałowiec skalny	inat
+gbif:2684818	jałowiec pustynny	inat
+gbif:2684615	jałowiec zachodni	inat
+gbif:2684363	Jałowiec chiński	inat
 gbif:2684626	jałowiec grecki	inat
 gbif:2684451	Jałowiec kolczasty	inat
 gbif:2684640	jałowiec fenicki	inat
@@ -383,6 +406,7 @@ gbif:2684584	jałowiec pestkowaty	inat
 gbif:2736531	areka katechu	inat
 gbif:2963414	strączyniec	inat
 gbif:5357108	strączyniec cewiasty	inat
+gbif:3181977	Akka Sellowa	inat
 gbif:3172574	spatodea dzwonkowata	inat
 gbif:5421069	gumiak brazylijski	inat
 gbif:9531830	gumiak tamanu	inat
@@ -418,6 +442,8 @@ gbif:5406817	muszkatołowiec korzenny	inat
 gbif:7160810	marula zwyczajna	inat
 gbif:5361944	brusonecja chińska	inat
 gbif:3190450	osoczyn ciemny	inat
+gbif:9605163	magnolia wielkokwiatowa	inat
+gbif:3153639	magnolia wirginijska	inat
 gbif:3172244	Oliwka	inat
 gbif:5415040	Oliwka europejska	inat
 gbif:8404076	pandan	inat
@@ -436,6 +462,7 @@ gbif:2687884	Miłorząb	inat
 gbif:8042537	grewia dwubarwna	inat
 gbif:2896888	Kadamba	inat
 gbif:8091875	Chmielograb	gbif
+gbif:5332289	chmielograb wirginijski	inat
 gbif:5332305	chmielograb europejski	inat
 gbif:6627713	Akacyjka	inat
 gbif:7299001	Dwuskrzydla	inat
@@ -443,6 +470,7 @@ gbif:5416458	Goździkowiec jednokwiatowy	inat
 gbif:2889785	sandałowiec biały	inat
 gbif:3012146	Jarząb	inat
 gbif:3012167	jarząb pospolity	inat
+gbif:3012350	jarząb ozdobny	inat
 gbif:3084013	Szkarłatka	inat
 gbif:7309625	szkarłatka rozdzielnopłciowa	inat
 gbif:3086525	korzeniara	gbif
@@ -469,6 +497,7 @@ gbif:5284418	agatis mocny	inat
 gbif:5414410	alstonia szkolna	inat
 gbif:2984660	mlekowiec darzymlecznia	inat
 gbif:2984479	Wiązowiec	inat
+gbif:2984481	Wiązowiec zachodni	inat
 gbif:2984492	Wiązowiec południowy	inat
 gbif:3850935	sapela	inat
 gbif:3699789	gujera senegalska	inat
@@ -477,6 +506,7 @@ gbif:3906644	bukan Solandera	inat
 gbif:2874917	bukan Menziesa	inat
 gbif:3152811	Platan	inat
 gbif:3152820	Platan zachodni	inat
+gbif:8268789	Platan kalifornijski	gbif
 gbif:3152816	Platan wschodni	inat
 gbif:2886817	żelaźnik	inat
 gbif:2882796	Chruścina	inat
@@ -489,20 +519,28 @@ gbif:2738880	Kariota	inat
 gbif:2888831	Kokkoloba gronowa	inat
 gbif:3013395	Głóg	inat
 gbif:9220780	głóg jednoszyjkowy	inat
+gbif:3013580	Głóg Douglasa	inat
+gbif:3013404	Głóg ostrogowy	inat
 gbif:8252683	Głóg dwuszyjkowy	inat
 gbif:3057454	Krocień	gbif
 gbif:10792217	Ostrokrzew	inat
+gbif:5414248	Ostrokrzew amerykański	inat
 gbif:5414222	Ostrokrzew kolczasty	inat
 gbif:2988444	wawrzyn	inat
 gbif:3034015	wawrzyn szlachetny	inat
 gbif:2874693	Bazylia	inat
 gbif:3190459	pistacja	inat
 gbif:3190581	pistacja atlantycka	inat
+gbif:3190585	pistacja właściwa	inat
 gbif:3190583	pistacja kleista	inat
 gbif:3190580	pistacja terpentynowa	inat
+gbif:8677924	pospornica japońska	inat
 gbif:2986239	pospornica falista	inat
 gbif:3189801	Kasztanowiec	inat
+gbif:3189807	Kasztanowiec krwisty	inat
+gbif:3189806	Kasztanowiec gładki	inat
 gbif:3189815	kasztanowiec pospolity	inat
+gbif:3189824	Kasztanowiec żółty	inat
 gbif:8566446	Kasztanowiec indyjski	inat
 gbif:5421354	kadzidla indyjska	inat
 gbif:3054191	kapary	inat
@@ -530,6 +568,9 @@ gbif:3054399	smokrzyn łojodajny	inat
 gbif:3190076	Żółtodrzew	inat
 gbif:9156446	Płośnia	gbif
 gbif:3023817	Świdośliwa	inat
+gbif:8168485	Świdośliwa olcholistna	inat
+gbif:3024052	Świdośliwa drzewiasta	inat
+gbif:3023832	Świdośliwa gładka	inat
 gbif:3023833	Świdośliwa kanadyjska	inat
 gbif:2732609	feniks panujących	gbif
 gbif:3033893	Berberys	inat
@@ -537,6 +578,7 @@ gbif:3033894	Berberys zwyczajny	inat
 gbif:2874861	wełniak	inat
 gbif:3152226	wełniak azjatycki	inat
 gbif:2733925	winodań abisyńska	inat
+gbif:7323035	stulecian topololistny	inat
 gbif:2958443	brezylka	inat
 gbif:3172611	Surmia	inat
 gbif:3172612	Surmia wielkokwiatowa	inat
@@ -553,9 +595,12 @@ gbif:2978115	kopaiwa	gbif
 gbif:2766216	Kordylina	inat
 gbif:3013215	jarząb domowy	inat
 gbif:3082226	dereń	inat
+gbif:3082240	dereń kwiecisty	inat
+gbif:3082274	Dereń Kousa	inat
 gbif:3082263	Dereń jadalny	inat
 gbif:8365953	dereń biały	inat
 gbif:3082234	Dereń świdwa	inat
+gbif:7846556	Dereń pagodowy	inat
 gbif:5354656	Żarnowiec miotlasty	inat
 gbif:4145704	Dendrokalamus olbrzymi	gbif
 gbif:3172032	Naparstnica	inat
@@ -575,12 +620,15 @@ gbif:5356345	Złotokap zwyczajny	inat
 gbif:2927302	Lawenda	inat
 gbif:2927303	Lawenda francuska	inat
 gbif:3172289	ligustr	inat
+gbif:3172297	Ligustr lśniący	inat
 gbif:3172300	Ligustr pospolity	inat
 gbif:2888645	Wiciokrzew	inat
 gbif:5334259	Wiciokrzew pospolity	inat
 gbif:5334277	Wiciokrzew pomorski	inat
 gbif:3001068	Jabłoń	inat
 gbif:3001244	Jabłoń domowa	inat
+gbif:3001362	Jabłoń jagodowa	inat
+gbif:3001166	Jabłoń pachnąca	inat
 gbif:3001509	Jabłoń dzika	inat
 gbif:3152036	rozcięg	inat
 gbif:2760990	Banan	inat
@@ -600,6 +648,7 @@ gbif:3075433	pieprz	inat
 gbif:3086357	pieprz czarny	inat
 gbif:5284386	zastrzalin	inat
 gbif:5285951	zastrzalin szerokolistny	inat
+gbif:5286079	zastrzalin totara	inat
 gbif:2986532	Grusza	inat
 gbif:5362573	Grusza pospolita	inat
 gbif:5362560	grusza migdałowata	inat
@@ -656,6 +705,16 @@ gbif:3158021	asymina	inat
 gbif:2653091	Gniot	inat
 gbif:2883026	Różanecznik	inat
 gbif:2885957	synsepal	inat
+gbif:3054287	orzesznik	inat
+gbif:2955919	Judaszowiec	inat
+gbif:5353590	Judaszowiec południowy	inat
+gbif:3189424	Kluzja	inat
+gbif:5421060	Kluzja różowa	inat
+gbif:5362215	Pigwa pospolita	inat
+gbif:3039266	Oliwnik	inat
+gbif:3039269	Oliwnik wąskolistny	inat
+gbif:3000268	Głogownik	inat
+gbif:5364029	głogownik piłkowany	inat
 gbif:9623860	Pieprznik	inat
 gbif:5249504	Pieprznik jadalny	inat
 gbif:5249555	Pieprznik ametystowy	inat

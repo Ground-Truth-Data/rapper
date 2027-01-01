@@ -21,6 +21,7 @@ gbif:5285074	tårefyr	inat
 gbif:5285565	Strandfyr	inat
 gbif:5284979	koreafyr	inat
 gbif:5285134	cembrafyr	inat
+gbif:5285247	panserfyr	inat
 gbif:5285079	Silke-Fyr	gbif
 gbif:5285084	montereyfyr	inat
 gbif:5284667	Sibirisk Fyr	inat
@@ -85,6 +86,7 @@ gbif:2925648	Teak	inat
 gbif:2925649	Teaktræ	inat
 gbif:2978223	Akacie	inat
 gbif:2979000	Sortvedsakacie	inat
+gbif:2979474	Sølvakacie	inat
 gbif:2978552	Blå Akacie	inat
 gbif:2981159	myrteakacie	inat
 gbif:2683915	Kryptomeria-slægten	gbif
@@ -133,6 +135,7 @@ gbif:5361866	Skov-elm	inat
 gbif:7303616	Skærm-elm	inat
 gbif:3039284	Havtornslægten	gbif
 gbif:3039285	Havtorn	inat
+gbif:3189636	ægte kamelia	inat
 gbif:3152823	ambratræ	inat
 gbif:3152824	Virginsk ambratræ	inat
 gbif:3152860	Tulipantræ	inat
@@ -163,16 +166,21 @@ gbif:3054357	Sort Valnød	gbif
 gbif:3054368	Valnød	inat
 gbif:3020559	Blomme	inat
 gbif:3021850	Glansbladet hæg	inat
+gbif:3022668	virginsk hæg	inat
 gbif:3020791	Fugle-kirsebær	inat
 gbif:3021496	Laurbærkirsebær	inat
 gbif:8149923	Ferskentræ	inat
 gbif:3021730	Mirabel	inat
+gbif:3021106	amerikansk blomme	inat
 gbif:7931731	Blomme	inat
 gbif:3021037	almindelig hæg	inat
 gbif:3020871	portugisisk laurbærkirsebær	inat
+gbif:7818643	Abrikos	inat
+gbif:3021922	Sur-kirsebær	inat
 gbif:3022789	Weichsel	inat
 gbif:3023221	Slåen	inat
 gbif:3152041	lind	inat
+gbif:3152042	sortlind	inat
 gbif:3152047	Småbladet lind	inat
 gbif:4259350	Sølv-Lind	inat
 gbif:3152048	Storbladet lind	inat
@@ -219,6 +227,7 @@ gbif:3039423	almindelig jujube	inat
 gbif:8228089	tornet jujube	inat
 gbif:5406695	Abebrødstræ	inat
 gbif:2941719	Klapperbælgslægten	inat
+gbif:3831801	oval kumquat	inat
 gbif:8077391	Pomerans	gbif
 gbif:2956904	sennes	inat
 gbif:2984934	Kakao-slægten	gbif
@@ -246,10 +255,14 @@ gbif:5361886	Rød Morbær	inat
 gbif:2984588	Figenslægten	inat
 gbif:5361909	Almindelig figen	inat
 gbif:7835333	Gummifigen	inat
+gbif:7467639	laurbærfigen	inat
+gbif:5361919	indisk figen	inat
 gbif:5570636	storbladet figen	inat
 gbif:5361935	Helligt Figentræ	inat
 gbif:2684359	Eneslægten	inat
+gbif:2684391	blyantene	inat
 gbif:2684709	Ene	inat
+gbif:2684818	Utah-ene	inat
 gbif:2684626	græsk ene	inat
 gbif:2684528	Røgelsesene	inat
 gbif:2684451	Middelhavs-ene	inat
@@ -287,11 +300,13 @@ gbif:8380575	Gallisk tamarisk	inat
 gbif:2874702	Strand-Tamarisk	inat
 gbif:2687884	Tempeltræ	gbif
 gbif:8091875	Humlebøg	gbif
+gbif:5332289	amerikansk humlebøg	inat
 gbif:5332305	almindelig humlebøg	inat
 gbif:5416458	pitanga	inat
 gbif:3012146	Røn	inat
 gbif:3012167	Almindelig røn	inat
 gbif:7779378	amerikansk røn	inat
+gbif:3012350	nordøstamerikansk røn	inat
 gbif:2963568	Pagodetræ-slægten	gbif
 gbif:7326734	Jerntræ-slægten	gbif
 gbif:3695610	Jerntræ	gbif
@@ -311,6 +326,7 @@ gbif:2952775	Gult Flammetræ	inat
 gbif:7935410	trompetranke	inat
 gbif:3172537	rosentrompetranke	inat
 gbif:2984660	kotræ	inat
+gbif:2984481	amerikansk nældetræ	inat
 gbif:2984492	Nældetræ	inat
 gbif:3152542	Hibiskusslægten	inat
 gbif:3079092	Rosita	gbif
@@ -326,10 +342,12 @@ gbif:2882803	Almindelig Jordbærtræ	gbif
 gbif:2888831	Elefantøre	inat
 gbif:3013395	Hvidtjørn	inat
 gbif:9220780	Éngriflet hvidtjørn	inat
+gbif:3013404	Hanespore-hvidtjørn	gbif
 gbif:8252683	Almindelig hvidtjørn	inat
 gbif:3057454	kroton	inat
 gbif:2895593	Genipa	inat
 gbif:10792217	Kristtorn	inat
+gbif:5414248	amerikansk kristtorn	inat
 gbif:5414222	Kristtorn	inat
 gbif:2889755	Stjerneanis-slægten	gbif
 gbif:3034015	Ægte Laurbær	inat
@@ -337,8 +355,11 @@ gbif:3189948	guaranaslægten	inat
 gbif:3190583	Mastikstræ	inat
 gbif:3190580	Terpentintræ	inat
 gbif:7363256	klæbefrø	inat
+gbif:8677924	Klæbefrø	inat
 gbif:2986239	Bølgeblad	inat
+gbif:2986293	newzealandsk klæbefrø	inat
 gbif:3189801	Hestekastanieslægten	inat
+gbif:3189807	Dværg Kastanie	inat
 gbif:3189815	Hestekastanje	inat
 gbif:3054191	Kapersslægten	inat
 gbif:2925347	Skæbnetræ	gbif
@@ -348,6 +369,8 @@ gbif:2876673	Garvebarkeg	gbif
 gbif:3054399	kinatalg	inat
 gbif:2770879	Aloë	inat
 gbif:3023817	bærmispel	inat
+gbif:8168485	ellebladet bærmispel	inat
+gbif:3023832	alleghenybærmispel	inat
 gbif:2733060	ferskenpalme	inat
 gbif:3033893	Berberisslægten	gbif
 gbif:3033894	Almindelig berberis	inat
@@ -361,6 +384,8 @@ gbif:2956426	blærebælg	inat
 gbif:7844167	almindelig blærebælg	inat
 gbif:3013215	Storfrugtet røn	inat
 gbif:3082226	kornel	inat
+gbif:3082240	blomsterkornel	inat
+gbif:3082274	koreakornel	inat
 gbif:3082263	Kirsebærkornel	inat
 gbif:8365953	hvid kornel	inat
 gbif:3082234	Rød kornel	inat
@@ -384,6 +409,8 @@ gbif:5356345	Almindelig guldregn	inat
 gbif:2927302	Lavendelslægten	inat
 gbif:2927303	Sommerfuglelavendel	inat
 gbif:3172289	Ligusterslægten	gbif
+gbif:3172297	Træliguster	inat
+gbif:3172301	japansk liguster	inat
 gbif:3172300	Liguster	inat
 gbif:2888645	Gedeblad	inat
 gbif:5334259	Dunet gedeblad	inat
@@ -391,6 +418,7 @@ gbif:5334277	Almindelig gedeblad	inat
 gbif:5420309	Chilensk myrtle	inat
 gbif:3001068	Æble	inat
 gbif:3001244	Sød Æble	inat
+gbif:3001362	bæræble	inat
 gbif:3001509	Skov-æble	inat
 gbif:5294777	morete	inat
 gbif:2762680	dværgbanan	inat
@@ -450,6 +478,13 @@ gbif:2888585	Vintersnebolle	inat
 gbif:2684137	Trådpalmer	inat
 gbif:5294589	trådpalme	inat
 gbif:2883026	Rhododendronslægten	inat
+gbif:2955919	judastræ	inat
+gbif:5353590	Almindelig judastræ	inat
+gbif:5421060	balsamæble	inat
+gbif:3169083	karakatræ	inat
+gbif:5362215	kvæde	inat
+gbif:3039266	Sølvblad	gbif
+gbif:3039269	Smalbladet sølvblad	inat
 gbif:9623860	Almindelig Kantarel	gbif
 gbif:5249504	Almindelig kantarel	inat
 gbif:5249555	Ametyst-kantarel	inat

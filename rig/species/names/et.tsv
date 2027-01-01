@@ -20,6 +20,7 @@ gbif:5285740	Kariibi mänd	gbif
 gbif:5285074	Pisarmänd	gbif
 gbif:5284979	Korea seedermänd	gbif
 gbif:5285134	alpi seedermänd	inat
+gbif:5285247	Soomusmänd	gbif
 gbif:5285079	Rumeelia mänd	gbif
 gbif:5284667	siberi seedermänd	inat
 gbif:7606064	kuused	inat
@@ -81,6 +82,7 @@ gbif:2684138	kunningaamiad	inat
 gbif:5284278	hiina kunningaamia	inat
 gbif:3176787	sinine eukalüpt	inat
 gbif:2978223	Akaatsia	gbif
+gbif:2979474	hõbeakaatsia	inat
 gbif:2683915	krüptomeeriad	inat
 gbif:5284237	jaapani krüptomeeria	inat
 gbif:2952066	Robiinia	gbif
@@ -116,6 +118,7 @@ gbif:5361866	harilik jalakas	inat
 gbif:7303616	künnapuu	inat
 gbif:3039284	astelpajud	inat
 gbif:3039285	harilik astelpaju	inat
+gbif:3189636	Jaapani kameelia	inat
 gbif:3152861	harilik tulbipuu	inat
 gbif:3189834	Vaher (perekond)	inat
 gbif:3189883	punane vaher	inat
@@ -124,8 +127,10 @@ gbif:3189859	suhkruvaher	inat
 gbif:3189846	harilik vaher	inat
 gbif:3189837	hõbevaher	inat
 gbif:3189835	suurelehine vaher	inat
+gbif:3189864	sile vaher	inat
 gbif:3189870	mägivaher	inat
 gbif:3189863	põldvaher	inat
+gbif:7100404	kolmetipuline vaher	inat
 gbif:3189843	tatari vaher	inat
 gbif:7262958	prantsuse vaher	inat
 gbif:7100278	itaalia vaher	inat
@@ -141,22 +146,31 @@ gbif:3172348	pensilvaania saar	inat
 gbif:3172358	harilik saar	inat
 gbif:3054350	pähklipuud	inat
 gbif:3054357	must pähklipuu	inat
+gbif:3054352	hall pähklipuu	inat
 gbif:3054368	kreeka pähklipuu	inat
+gbif:3054366	jaapani pähklipuu	inat
 gbif:3020559	toompuud	inat
 gbif:3021850	hilistoomingas	inat
+gbif:3022668	virgiinia toomingas	inat
 gbif:3020791	magus kirsipuu	inat
 gbif:3021496	harilik loorberkirsipuu	inat
+gbif:8202030	pensilvaania kirsipuu	inat
 gbif:8149923	harilik virsikupuu	inat
 gbif:3021730	haraline ploomipuu	inat
+gbif:3021106	ameerika ploomipuu	inat
 gbif:7272137	must ploomipuu	inat
+gbif:3021368	ahtalehine ploomipuu	inat
 gbif:7931731	ploomipuu	inat
 gbif:3021037	harilik toomingas	inat
 gbif:3020871	portugali loorberkirsipuu	inat
+gbif:7818643	harilik aprikoosipuu	inat
+gbif:3021922	hapu kirsipuu	inat
 gbif:3022789	lõhnav kirsipuu	inat
 gbif:3021120	pajulehine ploomipuu	inat
 gbif:3023221	laukapuu	inat
 gbif:3022853	aafrika loorberkirsipuu	inat
 gbif:3152041	pärnad	inat
+gbif:3152042	ameerika pärn	inat
 gbif:3152047	harilik pärn	inat
 gbif:4259350	hõbepärn	inat
 gbif:3152048	suurelehine pärn	inat
@@ -194,11 +208,15 @@ gbif:2969235	mimoosid	inat
 gbif:5420901	harilik granaadipuu	inat
 gbif:2984588	viigipuud	inat
 gbif:5361909	harilik viigipuu	inat
+gbif:5361923	kuld-viigipuu	inat
 gbif:5361932	bensoe-viigipuu	inat
 gbif:7835333	kummipuu	inat
+gbif:7467639	väikeseviljaline viigipuu	inat
 gbif:6358534	mage viigipuu	inat
+gbif:5361919	bengali viigipuu	inat
 gbif:5570636	suurelehine viigipuu	inat
 gbif:5361935	püha viigipuu	inat
+gbif:5361929	roostepruun viigipuu	inat
 gbif:5361904	kobar-viigipuu	inat
 gbif:5361921	sükomoor-viigipuu	inat
 gbif:6358688	natali viigipuu	inat
@@ -206,13 +224,19 @@ gbif:7262464	vastaklehine viigipuu	inat
 gbif:3234563	kirju viigipuu	inat
 gbif:7642634	Fraseri viigipuu	inat
 gbif:2684359	kadakad	inat
+gbif:2684391	virgiinia kadakas	inat
 gbif:2684709	harilik kadakas	inat
+gbif:2684487	tüvikkadakas	inat
 gbif:2684773	kaljukadakas	inat
+gbif:2684633	üheseemneline kadakas	inat
+gbif:2684615	läänekadakas	inat
+gbif:2684363	hiina kadakas	inat
 gbif:2684626	kõrge kadakas	inat
 gbif:2684528	lõhnav kadakas	inat
 gbif:2684451	punane kadakas	inat
 gbif:2684500	abessiinia kadakas	inat
 gbif:2684584	süüria kadakas	inat
+gbif:3181977	brasiilia feihoapuu	inat
 gbif:3120641	pujud	inat
 gbif:2959443	kolmeastlaline glediitsia	inat
 gbif:3060685	Maniokk	gbif
@@ -234,32 +258,48 @@ gbif:2684184	sandarakipuu	inat
 gbif:2687884	Hõlmikpuu	gbif
 gbif:2981743	Kuberneripuu	gbif
 gbif:8091875	humalpöögid	inat
+gbif:5332289	virgiinia humalpöök	inat
 gbif:5332305	euroopa humalpöök	inat
 gbif:3012146	pihlakad	inat
 gbif:3012167	harilik pihlakas	inat
 gbif:7779378	ameerika pihlakas	inat
+gbif:3012350	kaunis pihlakas	inat
 gbif:2925398	Avitsennia	gbif
 gbif:2875967	sarapuud	inat
 gbif:2875979	harilik sarapuu	inat
 gbif:2875968	kõrgetüveline sarapuu	inat
 gbif:3169115	kikkapuud	inat
 gbif:3169131	harilik kikkapuu	inat
+gbif:2984481	läänetseltis	inat
 gbif:3152542	hibiskid	inat
 gbif:3152811	Plaatan	inat
 gbif:2882803	harilik maasikapuu	inat
 gbif:3013395	viirpuud	inat
 gbif:9220780	üheemakane viirpuu	inat
+gbif:3013580	Douglasi viirpuu	inat
+gbif:3013404	kannus-viirpuu	inat
+gbif:8041842	südajas viirpuu	inat
+gbif:3014089	roheline viirpuu	inat
 gbif:8252683	tömbilehine viirpuu	inat
 gbif:3013739	õun-viirpuu	inat
 gbif:10792217	iileksid	inat
+gbif:5414248	tuhm iileks	inat
+gbif:5414250	okseiileks	inat
 gbif:5414222	teravalehine iileks	inat
+gbif:5414258	sarv-iileks	inat
 gbif:3034015	harilik loorberipuu	inat
 gbif:2874693	Basiilik	gbif
 gbif:7363256	vaiguseemnikud	inat
+gbif:8677924	jaapani vaiguseemnik	inat
 gbif:2986239	lainjalehine vaiguseemnik	inat
+gbif:2986285	turdlehine vaiguseemnik	inat
+gbif:2986293	õhukeselehine vaiguseemnik	inat
 gbif:2984500	Treema	gbif
 gbif:3189801	hobukastanid	inat
+gbif:3189807	Paawi hobukastan	inat
+gbif:3189806	sile hobukastan	inat
 gbif:3189815	harilik hobukastan	inat
+gbif:3189824	kollane hobukastan	inat
 gbif:8566446	india hobukastan	inat
 gbif:3054191	kapparid	inat
 gbif:2984472	Tsekroopia	gbif
@@ -267,6 +307,7 @@ gbif:2964774	Bubingapuu	gbif
 gbif:2876673	kiviviljakud	inat
 gbif:4923705	Seišellipalm	gbif
 gbif:2731979	Seišellipalm	gbif
+gbif:8168485	lepalehine toompihlakas	inat
 gbif:7226571	Must kukkurpuu	inat
 gbif:4162100	rombjalehine vaiguseemnik	inat
 gbif:3033893	Kukerpuu	gbif
@@ -277,6 +318,8 @@ gbif:2956426	põispõõsad	inat
 gbif:7844167	euroopa põispõõsas	inat
 gbif:3013215	aedpihlakas	inat
 gbif:3082226	kontpuud	inat
+gbif:3082242	kallas-kontpuu	inat
+gbif:3082264	sale kontpuu	inat
 gbif:3082263	kirss-kontpuu	inat
 gbif:8365953	siberi kontpuu	inat
 gbif:3082234	verev kontpuu	inat
@@ -293,6 +336,7 @@ gbif:2928509	lehtertapud	inat
 gbif:5356345	harilik kuldvihm	inat
 gbif:2927302	lavandlid	inat
 gbif:2927303	prantsuse lavendel	inat
+gbif:3172297	läikiv liguster	inat
 gbif:3172300	harilik liguster	inat
 gbif:2888645	kuslapuud	inat
 gbif:5334259	harilik kuslapuu	inat
@@ -301,10 +345,14 @@ gbif:7272699	põim-kuslapuu	inat
 gbif:5378605	Punamarjane kamalapuu	gbif
 gbif:3001068	õunapuud	inat
 gbif:3001244	aed-õunapuu	inat
+gbif:3001362	ida-mariõunapuu	inat
+gbif:3001080	ruske õunapuu	inat
+gbif:3001166	pärg-õunapuu	inat
 gbif:3001509	mets-õunapuu	inat
 gbif:3180085	harilik mürt	inat
 gbif:3075433	Pipar	gbif
 gbif:2986532	Pirnipuu	gbif
+gbif:5363119	Callery pirnipuu	inat
 gbif:5362573	harilik pirnipuu	inat
 gbif:3029379	Tšiili seebikoorepuu	inat
 gbif:3039471	Türnpuu	gbif
@@ -345,6 +393,12 @@ gbif:2888585	vahemere lodjapuu	inat
 gbif:5294589	Kiuline vašingtooniapalm	gbif
 gbif:2883026	rhododendronid	inat
 gbif:2889810	Pasapähkel	gbif
+gbif:3054287	hikkoripuud	inat
+gbif:3054289	pekani-hikkoripuu	inat
+gbif:2955919	Juudapuu	gbif
+gbif:5353590	harilik juudapuu	inat
+gbif:3039266	hõbepuud	inat
+gbif:3039269	ahtalehine hõbepuu	inat
 gbif:9623860	Harilik kukeseen	gbif
 gbif:5249504	harilik kukeseen	inat
 gbif:5249496	Kahvatu kukeseen	inat

@@ -31,6 +31,7 @@ gbif:5285074	pino himalayano	inat
 gbif:5285565	Pino marittimo	inat
 gbif:5284979	Pino coreano	gbif
 gbif:5285134	Pino cembro	inat
+gbif:5285247	Pino loricato	inat
 gbif:5285332	Pino uncinato	inat
 gbif:5285079	pino della Macedonia	inat
 gbif:5284667	Pino siberiano	inat
@@ -89,6 +90,8 @@ gbif:11869920	Eucalipto rosso	inat
 gbif:3176566	Eucalipto australiano	inat
 gbif:2925649	Tectona	gbif
 gbif:2979000	acacia a legno nero	inat
+gbif:2981303	Mimosa	gbif
+gbif:2979474	Mimosa	inat
 gbif:2979775	acacia di Mearns	inat
 gbif:3071171	albero della gomma	inat
 gbif:5284237	Cedro del Giappone	inat
@@ -102,6 +105,7 @@ gbif:2877951	Querce	inat
 gbif:2880539	Quercia rossa	inat
 gbif:2879737	Quercia bianca	gbif
 gbif:8313153	Quercia palustre	inat
+gbif:2878289	quercia di Shumard	inat
 gbif:2878688	farnia	inat
 gbif:2879411	Quercia da sughero	inat
 gbif:2879098	Leccio	inat
@@ -111,6 +115,7 @@ gbif:2879175	Quercia spinosa	inat
 gbif:2881550	Leccio iberico	inat
 gbif:2881283	roverella	inat
 gbif:2878826	quercia dei pirenei	inat
+gbif:2878564	Quercia a foglie di bambu	gbif
 gbif:3190485	Mogano	gbif
 gbif:2891930	Casuarina delle spiagge	inat
 gbif:2970418	Mimosa a fiori pallidi	inat
@@ -132,11 +137,13 @@ gbif:2684969	Abete di Norfolk	gbif
 gbif:3170823	Paulonia	inat
 gbif:2984510	Olmi	inat
 gbif:5361877	Olmo siberiano	inat
+gbif:5361869	olmo cinese	gbif
 gbif:5361865	Olmo campestre	inat
 gbif:5361866	Olmo di montagna	inat
 gbif:7303616	Olmo bianco	inat
 gbif:3039285	Olivella spinosa	gbif
 gbif:3189634	Camelie	inat
+gbif:3189636	Camelia del Giappone	inat
 gbif:3152824	Storace americano	inat
 gbif:3152861	Albero dei tulipani	inat
 gbif:3189834	Aceri	inat
@@ -147,6 +154,7 @@ gbif:3189846	acero riccio	inat
 gbif:3189837	Acero saccarino	inat
 gbif:3189870	Acero montano	inat
 gbif:3189863	Acero campestre	inat
+gbif:7100404	Acero	gbif
 gbif:3189843	Acero	gbif
 gbif:7262958	Acero minore	inat
 gbif:7100278	acero napoletano	inat
@@ -163,7 +171,9 @@ gbif:7325877	frassino a foglie strette	inat
 gbif:3172347	Orniello	inat
 gbif:3054350	Noce	inat
 gbif:3054357	Noce nero	inat
+gbif:3054352	Noce cinereo	inat
 gbif:3054368	Noce bianco	inat
+gbif:3054366	Noce giapponese	inat
 gbif:3020559	Pruni	inat
 gbif:3021850	ciliegio tardivo	inat
 gbif:3020791	ciliegio	inat
@@ -172,9 +182,12 @@ gbif:8149923	Pesco	inat
 gbif:3021730	Marusticano	inat
 gbif:7931731	Pruno europeo	inat
 gbif:3021037	pado	inat
+gbif:7818643	Albicocco	inat
+gbif:3021922	Ciliegio aspro	inat
 gbif:3022789	Ciliegio canino	inat
 gbif:3023221	Prugnolo	inat
 gbif:3152041	tigli	inat
+gbif:3152042	Tiglio americano	inat
 gbif:3152047	Tiglio selvatico	inat
 gbif:4259350	tiglio tomentoso	inat
 gbif:3152048	tiglio nostrano	inat
@@ -211,6 +224,7 @@ gbif:5406695	Baobab africano	inat
 gbif:3082920	Albero del veleno asiatico	inat
 gbif:3082727	Mangrovia d'acqua salmastra	inat
 gbif:3190155	Agrumi	inat
+gbif:3831801	Kumquat	inat
 gbif:3190172	mandarina	gbif
 gbif:8077391	arancio	gbif
 gbif:3190164	lima	gbif
@@ -238,15 +252,19 @@ gbif:3030169	Diospiro	gbif
 gbif:3032980	Albero di Sant' Andrea	inat
 gbif:2984545	Gelso	inat
 gbif:5361909	Fico	inat
+gbif:5361923	fico strangolatore della Florida	inat
 gbif:5361932	Fico benjamin	inat
 gbif:7835333	Fico del caucciù	inat
+gbif:7467639	Ficus a frutti piccoli	inat
 gbif:5361935	fico del diavolo	gbif
 gbif:5361921	Sicomoro	inat
 gbif:2684359	ginepro	inat
+gbif:2684391	ginepro della Virginia	gbif
 gbif:2684709	ginepro comune	inat
 gbif:2684773	ginepro delle Montagne Rocciose	gbif
 gbif:2684451	ginepro rosso	inat
 gbif:2684640	ginepro fenicio	inat
+gbif:3181977	Guayabo	inat
 gbif:2886750	Carité	inat
 gbif:3083180	noce del Brasile	inat
 gbif:2959443	Spino di Giuda	inat
@@ -261,6 +279,7 @@ gbif:11397237	Euforbia	inat
 gbif:3152840	Noce moscata	gbif
 gbif:5406817	noce moscata	inat
 gbif:5361944	Gelso da carta	inat
+gbif:9605163	Magnolia	inat
 gbif:3153060	Talauma hodgsonii	gbif
 gbif:5415040	Olivo	inat
 gbif:8023236	pandano di terra	inat
@@ -280,6 +299,7 @@ gbif:2875979	Nocciolo	inat
 gbif:3169115	Evonimo	inat
 gbif:3169131	Fusaggine	inat
 gbif:7316860	Quebracho bianco	gbif
+gbif:2984481	Bagolaro occidentale	inat
 gbif:2984492	Spaccasassi	inat
 gbif:3152542	Ibisco	inat
 gbif:2874877	Faggi australi	inat
@@ -292,12 +312,15 @@ gbif:4170901	Corbezzolo greco	inat
 gbif:7661971	bambù comune	inat
 gbif:3013395	Biancospini	inat
 gbif:9220780	Biancospino comune	inat
+gbif:3013404	Biancospino piè di gallo	inat
 gbif:8252683	Biancospino selvatico	inat
 gbif:3013739	Azzeruolo	inat
 gbif:5414222	agrifoglio	inat
 gbif:3034015	Alloro	inat
+gbif:3190585	Pistacchio	inat
 gbif:3190583	Lentisco	inat
 gbif:3190580	Terebinto	inat
+gbif:8677924	Pittosporo	inat
 gbif:3189801	ippocastani	inat
 gbif:3189815	Ippocastano	inat
 gbif:3054191	Capperi	inat
@@ -308,12 +331,15 @@ gbif:2731979	Cocco di mare	inat
 gbif:3125901	Siegesbeckia orientale	inat
 gbif:5371666	Storace	inat
 gbif:3033894	Crespino comune	inat
+gbif:7323035	Kurrajong	inat
 gbif:2736625	palma nana	inat
 gbif:3033512	Clematidi	inat
 gbif:3033558	Clematide vitalba	inat
 gbif:7844167	Colutea vescicaria	inat
 gbif:3013215	sorbo domestico	inat
 gbif:3082226	cornioli	inat
+gbif:3082240	corniolo da fiore	inat
+gbif:3082274	corniolo giapponese	inat
 gbif:3082263	Corniolo	inat
 gbif:3082234	Corniolo sanguinello	inat
 gbif:5354656	Ginestra dei carbonai	inat
@@ -328,6 +354,7 @@ gbif:5356345	Maggiociondolo	inat
 gbif:2927302	Lavanda	inat
 gbif:2927303	Lavanda selvatica	inat
 gbif:3172289	ligustri	inat
+gbif:3172297	Ligustro lucido	inat
 gbif:3172300	Ligustro comune	inat
 gbif:2888645	Caprifogli	inat
 gbif:5334259	Caprifoglio peloso	inat
@@ -394,6 +421,12 @@ gbif:2888585	Lentaggine	inat
 gbif:5294595	palma a ventaglio messicana	inat
 gbif:5294589	palma a ventaglio della california	inat
 gbif:2883026	Rododendri	inat
+gbif:5353590	Albero di Giuda	inat
+gbif:5362215	Cotogno	inat
+gbif:3039266	Eleagno	inat
+gbif:3039269	Olivagno di Boemia	inat
+gbif:3000268	Fotinia	inat
+gbif:5364029	Fotinia a foglie serrate	inat
 gbif:5249504	Gallinaccio	inat
 gbif:5241808	Moretta	inat
 gbif:3324883	Verdone	gbif

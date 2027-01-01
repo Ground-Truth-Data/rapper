@@ -16,6 +16,7 @@ gbif:5285074	himalayafuru	gbif
 gbif:5285565	strandfuru	gbif
 gbif:5284979	koreafuru	gbif
 gbif:5285134	sembrafuru	gbif
+gbif:5285247	panserfuru	gbif
 gbif:5285079	silkefuru	gbif
 gbif:5284667	sibirsk sembrafuru	gbif
 gbif:7606064	Gran	gbif
@@ -122,14 +123,18 @@ gbif:3172348	raudask	gbif
 gbif:3172358	ask	gbif
 gbif:3172347	mannaask	gbif
 gbif:3054350	Valnøtt	gbif
+gbif:3054352	smørvalnøtt	gbif
 gbif:3054368	valnøtt	gbif
 gbif:3020559	kirsebærslekta	gbif
 gbif:3021850	romhegg	gbif
+gbif:3022668	virginiahegg	gbif
 gbif:3020791	morell	gbif
 gbif:3021496	laurbærhegg	gbif
 gbif:3021730	kirsebærplomme	gbif
 gbif:7931731	plomme	gbif
 gbif:3021037	hegg	gbif
+gbif:7818643	aprikos	gbif
+gbif:3021922	kirsebær	gbif
 gbif:3022789	mahaleb	gbif
 gbif:3023221	slåpetorn	gbif
 gbif:3152041	lindeslekta	gbif
@@ -166,6 +171,7 @@ gbif:2984588	fikenslekta	gbif
 gbif:5361909	fiken	gbif
 gbif:2684359	einerslekta	gbif
 gbif:2684709	einer	gbif
+gbif:2684363	kinaeiner	gbif
 gbif:3172574	afrikansk tulipantre	gbif
 gbif:3120641	malurtslekta	gbif
 gbif:3039576	vierslekta	gbif
@@ -195,6 +201,7 @@ gbif:2875968	tyrkarhassel	gbif
 gbif:3169115	spolebuskslekta	gbif
 gbif:3169131	spolebusk	gbif
 gbif:2984479	nesletreslekta	gbif
+gbif:2984481	amerikanesletre	gbif
 gbif:3152542	hibiskusslekta	gbif
 gbif:2874877	sørbøkslekta	gbif
 gbif:3152811	platanslekta	gbif
@@ -207,11 +214,14 @@ gbif:5414222	kristtorn	gbif
 gbif:2988444	laurbærslekta	gbif
 gbif:3034015	laurbær	gbif
 gbif:2874693	basilikumslekta	gbif
+gbif:8677924	japanpittosporum	gbif
 gbif:3189801	hestekastanjeslekta	gbif
 gbif:3189815	hestekastanje	gbif
+gbif:3189824	gul hestekastanje	gbif
 gbif:2925347	prestetreslekta	gbif
 gbif:3032925	styraksslekta	gbif
 gbif:3023817	blåheggslekta	gbif
+gbif:3023832	glattblåhegg	gbif
 gbif:3033893	berberisslekta	gbif
 gbif:3033894	berberis	gbif
 gbif:3169168	frøbuskslekta	gbif
@@ -236,12 +246,15 @@ gbif:3234737	gullregnslekta	gbif
 gbif:5356345	gullregn	gbif
 gbif:2927302	lavendelslekta	gbif
 gbif:3172289	ligusterslekta	gbif
+gbif:3172297	blankliguster	gbif
+gbif:3172301	japanliguster	gbif
 gbif:3172300	liguster	gbif
 gbif:2888645	leddvedslekta	gbif
 gbif:5334259	leddved	gbif
 gbif:5334277	vivendel	gbif
 gbif:3001068	epleslekta	gbif
 gbif:3001244	eple	gbif
+gbif:3001362	bæreple	gbif
 gbif:3001509	villeple	gbif
 gbif:2986532	pæreslekta	gbif
 gbif:5362573	pære	gbif
@@ -284,6 +297,11 @@ gbif:2888580	krossvedslekta	gbif
 gbif:2888605	krossved	gbif
 gbif:2888615	filtkrossved	gbif
 gbif:2883026	rhododendronslekta	gbif
+gbif:3054287	hickoryslekta	gbif
+gbif:5362215	kvede	gbif
+gbif:3039266	sølvbuskslekta	gbif
+gbif:3039269	smalsølvbusk	gbif
+gbif:3000268	fotiniaslekta	gbif
 gbif:9623860	kantareller	gbif
 gbif:5249504	kantarell	gbif
 gbif:5249555	ametystkantarell	gbif

@@ -45,7 +45,9 @@ gbif:2877959	상수리나무	inat
 gbif:2879353	떡갈나무	inat
 gbif:2879685	신갈나무	inat
 gbif:2879787	굴참나무	inat
+gbif:2879649	졸참나무	inat
 gbif:2876863	붉가시나무	inat
+gbif:2878564	가시나무	inat
 gbif:3190473	님나무속	inat
 gbif:2968358	황단나무속	inat
 gbif:2968672	브라질흑황단	gbif
@@ -62,7 +64,9 @@ gbif:3170822	오동나무속	inat
 gbif:3170823	참오동나무	inat
 gbif:2984510	느릅나무속	inat
 gbif:5361877	비술나무	inat
+gbif:5361869	참느릅나무	inat
 gbif:3189634	동백나무속	inat
+gbif:3189636	동백나무	inat
 gbif:8307542	유차나무	inat
 gbif:3723583	두충속	inat
 gbif:3723584	두충	inat
@@ -74,6 +78,7 @@ gbif:3189834	단풍나무속	inat
 gbif:3189866	네군도단풍	inat
 gbif:3189837	은단풍	inat
 gbif:3189870	개버즘단풍나무	gbif
+gbif:7100404	중국단풍	inat
 gbif:2876099	오리나무속	inat
 gbif:3172323	물푸레나무속	inat
 gbif:3172327	미국물푸레	inat
@@ -88,6 +93,8 @@ gbif:8149923	복사나무	inat
 gbif:3021730	자엽꽃자두	inat
 gbif:7931731	자두	inat
 gbif:3021037	귀룽나무	inat
+gbif:7818643	개살구나무	inat
+gbif:3021922	신양벚나무	inat
 gbif:3021120	자도나무	inat
 gbif:3152041	피나무속	inat
 gbif:2875770	서어나무속	inat
@@ -113,6 +120,7 @@ gbif:3039411	대추나무속	inat
 gbif:3039423	대추나무	inat
 gbif:2941719	활나물속	inat
 gbif:3190155	귤나무속	inat
+gbif:3831801	금감	inat
 gbif:3190172	귤나무	inat
 gbif:8077391	gwanggyulnamu	gbif
 gbif:2956904	결명자속	inat
@@ -135,7 +143,9 @@ gbif:5361909	무화과나무	inat
 gbif:7835333	인도고무나무	gbif
 gbif:5361935	보리수	inat
 gbif:2684359	노간주나무속	inat
+gbif:2684391	연필향나무	inat
 gbif:2684709	주니퍼베리	inat
+gbif:2684363	향나무	inat
 gbif:3190008	용안	inat
 gbif:3152229	두리안	gbif
 gbif:3152230	두리안	inat
@@ -155,6 +165,7 @@ gbif:2984643	닥나무속	inat
 gbif:5361944	꾸지나무	inat
 gbif:3190477	랑삿속	gbif
 gbif:2888195	목련속	inat
+gbif:9605163	태산목	inat
 gbif:3172244	올리브나무속	inat
 gbif:5415040	올리브나무	inat
 gbif:2874694	위성류속	inat
@@ -180,8 +191,10 @@ gbif:3013395	산사나무속	inat
 gbif:3152094	담팔수속	inat
 gbif:10792217	감탕나무속	inat
 gbif:5414222	서양호랑가시나무	inat
+gbif:5414258	호랑가시나무	inat
 gbif:2889755	붓순나무속	inat
 gbif:7363256	돈나무속	inat
+gbif:8677924	돈나무	inat
 gbif:5421133	무환자나무	inat
 gbif:3189801	칠엽수속	inat
 gbif:3189815	가시칠엽수	inat
@@ -208,7 +221,11 @@ gbif:3169168	노박덩굴속	inat
 gbif:7906922	이팝나무속	inat
 gbif:3033512	으아리속	inat
 gbif:3082226	층층나무속	inat
+gbif:3082240	꽃산딸나무	inat
+gbif:3082242	미국층층나무	inat
+gbif:3082274	산딸나무	inat
 gbif:8365953	흰말채나무	inat
+gbif:7846556	층층나무	inat
 gbif:8089532	양골담초속	inat
 gbif:5354656	양골담초	inat
 gbif:2882780	구석남	gbif
@@ -220,6 +237,8 @@ gbif:3190053	모감주나무속	inat
 gbif:5421180	모감주나무	inat
 gbif:2927302	라벤더	gbif
 gbif:3172289	광나무속	inat
+gbif:3172297	당광나무	inat
+gbif:3172301	광나무	inat
 gbif:3033976	까마귀쪽나무속	inat
 gbif:2888645	인동속	inat
 gbif:9419239	후박나무속	inat
@@ -227,6 +246,7 @@ gbif:2984579	꾸지뽕나무속	inat
 gbif:3062330	예덕나무속	inat
 gbif:3001068	사과나무속	inat
 gbif:3001244	사과나무	inat
+gbif:3001362	야광나무	inat
 gbif:2760990	파초속	inat
 gbif:2762680	바나나	inat
 gbif:7304368	참식나무속	inat
@@ -234,7 +254,9 @@ gbif:3034107	볼도속	gbif
 gbif:2927450	속단속	inat
 gbif:3075433	후추속	inat
 gbif:5284386	나한송속	inat
+gbif:5285930	나한송	inat
 gbif:2986532	배나무속	inat
+gbif:5363119	콩배나무	inat
 gbif:5362573	서양배나무	inat
 gbif:5362786	돌배나무	inat
 gbif:3039471	갈매나무속	inat
@@ -264,6 +286,9 @@ gbif:5294595	워싱톤야자	inat
 gbif:2984531	느티나무속	inat
 gbif:3079251	광대싸리속	inat
 gbif:2883026	진달래속	inat
+gbif:2955919	박태기나무속	inat
+gbif:3039266	보리수나무속	inat
+gbif:3000268	홍가시나무속	inat
 gbif:9623860	꾀꼬리버섯속	inat
 gbif:5249564	애기꾀꼬리버섯	inat
 gbif:5249504	꾀꼬리버섯	inat

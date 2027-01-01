@@ -22,6 +22,7 @@ gbif:2879098	โอ๊กโฮล์ม	inat
 gbif:2880580	โอ๊กตุรกี	inat
 gbif:2879175	โอ๊กเคอร์เมส	inat
 gbif:2881550	โอ๊กบัลโลทา	inat
+gbif:2878564	ก่อด่าง	inat
 gbif:2925650	สกุล ซ้อ	inat
 gbif:8247889	ซ้อ	inat
 gbif:3190483	มะฮอกกานี	inat
@@ -55,6 +56,7 @@ gbif:3190496	สกุล เลี่ยน	inat
 gbif:5914287	เลี่ยน	inat
 gbif:8082978	แคฝรั่ง	inat
 gbif:3170822	พอโลเนีย	inat
+gbif:5361869	เอล์มจีน	inat
 gbif:6035751	สกุลฮาโลไซลอน	gbif
 gbif:3759078	ฮาโลไซลอนดำ	gbif
 gbif:7673414	ฮาโลไซลอนขาว	gbif
@@ -137,6 +139,7 @@ gbif:3082835	จิกน้ำ	inat
 gbif:2965936	สกุล อินกา	inat
 gbif:2941719	สกุล หิ่งเม่น	inat
 gbif:3190155	ส้ม มะนาว	inat
+gbif:3831801	ส้มจี๊ด	inat
 gbif:2956904	ขี้เหล็ก ชุมเห็ด ฯลฯ	inat
 gbif:2956905	ขี้เหล็ก	inat
 gbif:2958052	ทรงบาดาล	inat
@@ -203,7 +206,10 @@ gbif:2984588	ไทร มะเดื่อ ฯลฯ	inat
 gbif:5361909	มะเดื่อฝรั่ง	inat
 gbif:5361932	ไทรย้อยใบแหลม	inat
 gbif:7835333	ยางอินเดีย	inat
+gbif:7467639	ไทรย้อยใบทู่	inat
+gbif:5361919	นิโครธ	inat
 gbif:5361935	โพ	inat
+gbif:5361907	กร่าง	inat
 gbif:5361904	มะเดื่ออุทุมพร	inat
 gbif:5361914	ลุงขน	inat
 gbif:5361921	มะเดื่อฟาโรห์	inat
@@ -212,6 +218,7 @@ gbif:5361900	Duea thao bai yai	gbif
 gbif:9512597	ผักเลือด	inat
 gbif:3234563	ผูก	inat
 gbif:2950720	ถั่วไฮมีเนีย	inat
+gbif:2684363	สนมังกร	inat
 gbif:2736518	สกุล หมากสง	inat
 gbif:2736531	หมากสง	inat
 gbif:2963414	คูน กัลปพฤกษ์ ฯลฯ	inat
@@ -507,6 +514,13 @@ gbif:3233053	สกุล แดงน้ำ	inat
 gbif:2883026	กุหลาบพันปี	inat
 gbif:3232305	สกุล แปรงสีฟัน	inat
 gbif:2885957	สกุล มิราเคิล	inat
+gbif:2955919	เรดบัด	inat
+gbif:5353590	ยูดาสทรี	inat
+gbif:3189424	สกุล เกล็ดกระโห้	inat
+gbif:5421060	เกล็ดกระโห้	inat
+gbif:3169082	การากา ฯลฯ	inat
+gbif:3169083	การากา	inat
+gbif:3039266	มะหลอด	inat
 gbif:9623860	สกุล เห็ดขมิ้น	inat
 gbif:5249599	เห็ดขมิ้นหลวง	inat
 gbif:5249564	เห็ดมันแลน	inat

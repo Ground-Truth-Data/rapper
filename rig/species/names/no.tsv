@@ -15,6 +15,7 @@ gbif:5285104	Japansk rødfuru	gbif
 gbif:5285074	himalayafuru	gbif
 gbif:5284979	koreafuru	gbif
 gbif:5285134	sembrafuru	gbif
+gbif:5285247	Ormehamfuru	gbif
 gbif:5285079	silkefuru	gbif
 gbif:5284667	sibirsk sembrafuru	gbif
 gbif:5284745	hvitgran	gbif
@@ -110,14 +111,18 @@ gbif:3172327	Kvitask	gbif
 gbif:3172358	ask	gbif
 gbif:7325877	Smalbladask	gbif
 gbif:3172347	mannaask	gbif
+gbif:3054352	smørvalnøtt	gbif
 gbif:3054368	valnøtt	gbif
 gbif:3020559	Kirsebærslekten	gbif
 gbif:3021850	romhegg	gbif
+gbif:3022668	virginiahegg	gbif
 gbif:3020791	morell	gbif
 gbif:3021496	laurbærhegg	gbif
 gbif:3021730	kirsebærplomme	gbif
 gbif:7931731	plomme	gbif
 gbif:3021037	hegg	gbif
+gbif:7818643	aprikos	gbif
+gbif:3021922	kirsebær	gbif
 gbif:3022789	mahaleb	gbif
 gbif:3023221	slaape-bær	gbif
 gbif:3152047	lind	gbif
@@ -143,6 +148,7 @@ gbif:2984588	Fikenslekten	gbif
 gbif:5361909	fiken	gbif
 gbif:7835333	Gummifiken	gbif
 gbif:2684709	brisk	gbif
+gbif:2684363	kinaeiner	gbif
 gbif:3039576	Vierslekten	gbif
 gbif:5372513	hvitpil	gbif
 gbif:5372800	rødpil	gbif
@@ -165,6 +171,7 @@ gbif:3189983	Såpebærslekten	gbif
 gbif:3189815	hestekastanje	gbif
 gbif:2687252	Prumnopitysslekten	gbif
 gbif:2687616	Afrocarpusslekten	gbif
+gbif:3023832	glattblåhegg	gbif
 gbif:3033894	barberisser	gbif
 gbif:2736625	Dvergpalme	gbif
 gbif:3033558	tysk klematis	gbif
@@ -174,11 +181,14 @@ gbif:3039454	brakald	gbif
 gbif:5347571	hårginst	gbif
 gbif:8351737	bergflette	gbif
 gbif:5356345	gullregn	gbif
+gbif:3172297	blankliguster	gbif
+gbif:3172301	japanliguster	gbif
 gbif:3172300	Liguster	gbif
 gbif:5334259	beenved	gbif
 gbif:5334277	ringtræ	gbif
 gbif:2984583	gultre	gbif
 gbif:3001244	eple	gbif
+gbif:3001362	småeple	gbif
 gbif:3001509	villeple	gbif
 gbif:5362573	pære	gbif
 gbif:3039471	Geitvedslekten	gbif
@@ -193,6 +203,7 @@ gbif:2993094	bringebær	gbif
 gbif:3190380	Vinruteslekten	gbif
 gbif:2888723	rødhyll	gbif
 gbif:2888728	svarthyll	gbif
+gbif:2959082	Kowhaier	gbif
 gbif:8109416	Spansk gyvel	gbif
 gbif:7892576	Snøbær	gbif
 gbif:5415039	syrin	gbif
@@ -206,6 +217,7 @@ gbif:2888605	korsved	gbif
 gbif:2888615	filtkorsved	gbif
 gbif:2653091	Gnetumplanter	gbif
 gbif:2883026	Rododendronslekten	gbif
+gbif:5362215	Kvede	gbif
 gbif:5249504	krett-sopp	gbif
 gbif:3324883	stjernsopp	gbif
 gbif:5241820	Kransmusserong	gbif

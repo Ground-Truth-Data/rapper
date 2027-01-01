@@ -11,6 +11,7 @@ gbif:5285816	Pin des marais	inat
 gbif:5285777	Pin d'Elliott	gbif
 gbif:5285637	pin sylvestre	inat
 gbif:5285533	pin gris	inat
+gbif:5285501	Pin à une feuille	inat
 gbif:8892957	pin de Jeffrey	inat
 gbif:5285621	pin argenté	inat
 gbif:5285183	pin à écorce blanche	inat
@@ -37,6 +38,7 @@ gbif:5285074	Pin pleureur de l'Himalaya	inat
 gbif:5285565	Pin maritime	inat
 gbif:5284979	Pin blanc de Corée	inat
 gbif:5285134	Pin cembro	inat
+gbif:5285247	Pin blanc de Bosnie	gbif
 gbif:5285332	Pin à crochets	inat
 gbif:5285359	Pin rouge de Chine	gbif
 gbif:5285079	Pin de Macédoine	inat
@@ -134,6 +136,8 @@ gbif:3177175	Eucalyptus de Smith	gbif
 gbif:2925648	Teck	gbif
 gbif:2925649	Teck	inat
 gbif:2979000	mimosa à bois noir	inat
+gbif:2981303	Mimosa de Bailey	inat
+gbif:2979474	Mimosa des fleuristes	inat
 gbif:2978552	Mimosa à feuilles de Saule	inat
 gbif:2979775	Mimosa argenté	inat
 gbif:2979091	Mangium	inat
@@ -153,9 +157,12 @@ gbif:2882360	Hêtre d'Orient	inat
 gbif:2877951	chênes	inat
 gbif:2880539	Chêne rouge d'Amérique	inat
 gbif:2879737	Chêne blanc	inat
+gbif:2880791	Chêne de Californie	inat
 gbif:2878213	Chêne à gros fruits	inat
+gbif:2878092	chêne de Virginie	inat
 gbif:8313153	chêne des marais	inat
 gbif:2879260	chêne de Garry	inat
+gbif:2878289	Chêne de Shumard	inat
 gbif:2878688	chêne pédonculé	inat
 gbif:2877959	Chêne du Japon	inat
 gbif:2879411	Chêne liège	inat
@@ -172,6 +179,7 @@ gbif:2880808	Chêne Zéen	inat
 gbif:2878554	Chêne de Perse	inat
 gbif:2878082	Chêne de l'Himalaya	gbif
 gbif:2878062	Chêne afarès	inat
+gbif:2878564	Chêne à feuilles de myrsine	inat
 gbif:2925650	Gmélin	gbif
 gbif:8247889	Peuplier d'Afrique	inat
 gbif:2968261	Falcataire	gbif
@@ -229,6 +237,7 @@ gbif:5418431	Eucalyptus citronné	gbif
 gbif:3170823	Paulownia	inat
 gbif:2984510	ormes	inat
 gbif:5361877	orme de Sibérie	inat
+gbif:5361869	Orme de Chine	inat
 gbif:5361865	Orme à feuilles luisantes	inat
 gbif:5361866	Orme de montagne	inat
 gbif:7303616	Orme lisse	inat
@@ -237,6 +246,7 @@ gbif:7673414	Saxaul blanc	inat
 gbif:3039284	Argousier	gbif
 gbif:3039285	Argousier faux-nerprun	inat
 gbif:3189634	Camélia	gbif
+gbif:3189636	Camélia du Japon	inat
 gbif:8307542	Camélia à huile de thé	inat
 gbif:3723584	Arbre à gutta-percha	inat
 gbif:3152823	Liquidambars	inat
@@ -250,8 +260,10 @@ gbif:3189859	Érable à sucre	inat
 gbif:3189846	Érable plane	inat
 gbif:3189837	Érable argenté	inat
 gbif:3189835	Érable à grandes feuilles	inat
+gbif:3189864	érable nain	inat
 gbif:3189870	Érable sycomore	inat
 gbif:3189863	Érable champêtre	inat
+gbif:7100404	Érable trident	inat
 gbif:3189843	Érable de Tartarie	inat
 gbif:7262958	Érable de Montpellier	inat
 gbif:7100278	Erable à feuilles d'obier	inat
@@ -268,21 +280,30 @@ gbif:7325877	Frêne à feuilles étroites	inat
 gbif:3172347	Frêne à fleurs	inat
 gbif:3054350	Noyer	gbif
 gbif:3054357	Noyer noir	inat
+gbif:3054352	noyer cendré	inat
 gbif:3054368	Noyer commun	inat
+gbif:3054366	Noyer du Japon	inat
 gbif:3020559	Pruniers	inat
 gbif:3021850	Cerisier d'automne	inat
+gbif:3022668	cerisier de Virginie	inat
 gbif:3020791	merisier	inat
 gbif:3021496	Prunier laurier-cerise	inat
+gbif:8202030	cerisier de Pennsylvanie	inat
 gbif:8149923	Pêcher	inat
 gbif:3021730	Prunier myrobolan	inat
+gbif:3021106	Prunier d'Amérique	inat
 gbif:7272137	cerisier amer	gbif
+gbif:3021368	Prunier des Chickasaw	inat
 gbif:7931731	Prunier cultivé	inat
 gbif:3021037	cerisier à grappes	inat
 gbif:3020871	Prunier du Portugal	inat
+gbif:7818643	Abricotier	inat
+gbif:3021922	Cerisier acide	inat
 gbif:3022789	Bois de Sainte-Lucie	inat
 gbif:3021120	Prunier japonais	inat
 gbif:3023221	Prunellier	inat
 gbif:3152041	tilleuls	inat
+gbif:3152042	tilleul d'Amérique	inat
 gbif:3152047	Tilleul à petites feuilles	inat
 gbif:4259350	Tilleul argenté	inat
 gbif:3152048	Tilleul à grandes feuilles	inat
@@ -372,6 +393,7 @@ gbif:5357677	Sucrin	inat
 gbif:5358039	Pois Doux Blanc	inat
 gbif:2941719	Crotalaire	gbif
 gbif:3190155	Agrumes	inat
+gbif:3831801	Fortunelle du Japon	gbif
 gbif:3190172	Mandarinier	gbif
 gbif:8077391	Bigaradier	gbif
 gbif:3190164	Limettier	gbif
@@ -465,7 +487,9 @@ gbif:2984588	Figuier	gbif
 gbif:5361909	Figuier	inat
 gbif:5361932	figuier pleureur	inat
 gbif:7835333	Caoutchouc	inat
+gbif:7467639	Laurier d'Inde	inat
 gbif:6358534	Figuier blanc	inat
+gbif:5361919	figuier des banians	inat
 gbif:5570636	Figuier de la baie de Moreton	inat
 gbif:5361935	Figuier des pagodes	inat
 gbif:5361921	Figuier sycomore	inat
@@ -478,8 +502,12 @@ gbif:2950720	Hyménée	gbif
 gbif:2950750	Courbaril	inat
 gbif:2950730	Copalier	gbif
 gbif:2684359	genévriers	inat
+gbif:2684391	genévrier de Virginie	inat
 gbif:2684709	genévrier commun	inat
 gbif:2684773	genévrier des Rocheuses	inat
+gbif:2684818	Genévrier de l'Utah	inat
+gbif:2684633	Genévrier monosperme	gbif
+gbif:2684363	Genévrier de Chine	inat
 gbif:2684626	Genévrier élevé	gbif
 gbif:2684528	Genévrier thurifère	inat
 gbif:2684451	genévrier cade	inat
@@ -492,6 +520,7 @@ gbif:2963414	Casse	gbif
 gbif:5357108	Cassier	inat
 gbif:5357125	cassia de Java	inat
 gbif:2948733	copahu africaine	gbif
+gbif:3181977	Goyavier du Brésil	inat
 gbif:2884049	Poutérie	gbif
 gbif:2884788	Abiu	inat
 gbif:2884774	Balata rouge	inat
@@ -559,6 +588,8 @@ gbif:2986357	Combret	gbif
 gbif:3698309	Kinbeliba	inat
 gbif:2961142	Éntérolobe	gbif
 gbif:2961150	oreille à mulâtre	inat
+gbif:9605163	Magnolia à grandes fleurs	inat
+gbif:3153639	Magnolia de Virginie	gbif
 gbif:3153099	Magnolier champac	inat
 gbif:3153067	magnolia	inat
 gbif:3153060	Magnolia liliifera obovata	gbif
@@ -582,6 +613,7 @@ gbif:3169761	Carisse	gbif
 gbif:3760960	Goupi glabre	inat
 gbif:3152078	Grewie	gbif
 gbif:2896888	Kadam	inat
+gbif:5332289	Ostryer de Virginie	inat
 gbif:5332305	Charme houblon	inat
 gbif:8025076	Faux-muscadier	inat
 gbif:4096596	Diptérocarpe ailé	inat
@@ -596,6 +628,7 @@ gbif:2889785	Santal blanc	inat
 gbif:3012146	sorbiers vrais	inat
 gbif:3012167	Sorbier des oiseleurs	inat
 gbif:7779378	sorbier d'Amérique	inat
+gbif:3012350	sorbier décoratif	inat
 gbif:2874170	Antidesme	gbif
 gbif:7579806	Châtaignier de Morton	inat
 gbif:3190455	Gommier des montagnes	inat
@@ -664,6 +697,7 @@ gbif:2943830	Teck du Zambèze	inat
 gbif:2984660	Noix pain	inat
 gbif:8042591	Dokali-mapa	inat
 gbif:2984479	micocouliers	inat
+gbif:2984481	micocoulier occidental	inat
 gbif:2984498	Griffes-d'iguane	inat
 gbif:2984492	micocoulier de Provence	inat
 gbif:4159999	Ohia	inat
@@ -699,6 +733,7 @@ gbif:2882796	Arbousier	gbif
 gbif:2882802	arbousier d'Amérique	inat
 gbif:2882803	Arbousier	inat
 gbif:4170901	Arbousier andrachné	gbif
+gbif:4170826	Arbousier des Canaries	inat
 gbif:2705751	Bambou	gbif
 gbif:7661971	Bambou commun	inat
 gbif:2705752	Bambou roseau	inat
@@ -709,6 +744,9 @@ gbif:2888822	Coccolobe	gbif
 gbif:2888831	Raisinier bord de mer	inat
 gbif:3013395	aubépines	inat
 gbif:9220780	Aubépine monogyne	inat
+gbif:3013580	aubépine de Douglas	inat
+gbif:3013404	Aubépine ergot-de-coq	inat
+gbif:8041842	aubépine petit-corail	inat
 gbif:8252683	aubépine lisse	inat
 gbif:3013739	Épine d'Espagne	inat
 gbif:3190017	Dodonée	gbif
@@ -720,7 +758,10 @@ gbif:3152195	bois de l'orme	inat
 gbif:5669231	Hopéa odorant	inat
 gbif:5380015	sablier	inat
 gbif:10792217	Houx	gbif
+gbif:5414248	Houx américain	inat
+gbif:5414250	yaupon	inat
 gbif:5414222	Houx commun	inat
+gbif:5414258	houx	gbif
 gbif:2889755	Badianier	gbif
 gbif:2988444	Laurier	gbif
 gbif:3034015	Laurier-sauce	inat
@@ -728,9 +769,13 @@ gbif:2874693	Basilic	gbif
 gbif:2941629	Anchico	inat
 gbif:3190459	Pistachiers	inat
 gbif:3190581	Pistachier de l'Atlas	inat
+gbif:3190585	Pistachier cultivé	inat
 gbif:3190583	Lentisque	inat
 gbif:3190580	Térébinthe	inat
+gbif:8677924	Pittospore du japon	inat
 gbif:2986239	Pittospore ondulé	inat
+gbif:2986285	Pittosporum à feuilles épaisses	gbif
+gbif:2986293	Pittospore de Nouvelle-Zélande	inat
 gbif:3071632	Essessang	inat
 gbif:3189983	Savonnier	gbif
 gbif:5421133	Savonnier d'Inde	inat
@@ -743,7 +788,10 @@ gbif:3851043	aribanda des montagnes	gbif
 gbif:3032536	Weinmannie	gbif
 gbif:3190517	Mangrove cèdre	inat
 gbif:3189801	Marronnier	gbif
+gbif:3189807	Pavier rouge	inat
+gbif:3189806	Marronnier glabre	inat
 gbif:3189815	Marronnier d'Inde	inat
+gbif:3189824	Pavier jaune	inat
 gbif:8566446	marronnier de l'Himalaya	gbif
 gbif:4195638	Olivillo	inat
 gbif:9671278	Laurier cannelle	inat
@@ -873,6 +921,9 @@ gbif:2770879	Aloès	gbif
 gbif:2925634	Aloysie	gbif
 gbif:2901121	Amaiouier de la Guyane	inat
 gbif:3023817	amélanchiers	inat
+gbif:8168485	amélanchier à feuilles d'aulne	inat
+gbif:3024052	amélanchier arborescent	inat
+gbif:3023832	amélanchier glabre	inat
 gbif:3023833	Amélanchier du Canada	inat
 gbif:2924398	Antirhée	gbif
 gbif:5353578	Garapa	inat
@@ -883,6 +934,7 @@ gbif:3033894	Épine-vinette	inat
 gbif:3152226	Fromager rouge	inat
 gbif:2733922	Borasse	gbif
 gbif:2733925	Borasse d'Éthiopie	inat
+gbif:7323035	Brachychiton à feuilles de peuplier	inat
 gbif:8119595	Flamme australienne	inat
 gbif:3079696	Breynie	gbif
 gbif:2958443	Césalpinie	gbif
@@ -906,10 +958,16 @@ gbif:2978171	copahu	gbif
 gbif:3025305	Cormiers	inat
 gbif:3013215	Cormier	inat
 gbif:3082226	Cornouillers	inat
+gbif:3082240	Cornouiller à fleurs	inat
+gbif:3082242	cornouiller à feuilles alternes	inat
+gbif:3082274	cornouiller kousa	gbif
+gbif:3082264	cornouiller à grappes	inat
 gbif:8288790	cornouiller de Nuttall	gbif
 gbif:3082263	Cornouiller sauvage	inat
 gbif:8365953	cornouiller blanc	inat
 gbif:3082234	Cornouiller sanguin	inat
+gbif:7161042	Cornouiller de l'Himalaya	inat
+gbif:7846556	cornouiller des pagodes	gbif
 gbif:2893703	Coutar de la Guyane	inat
 gbif:8089532	Cytises	inat
 gbif:5354656	Genêt à balai	inat
@@ -952,6 +1010,8 @@ gbif:7286250	Lafoensie	gbif
 gbif:2927302	Lavandes	inat
 gbif:2927303	Lavande papillon	inat
 gbif:3172289	Troènes	inat
+gbif:3172297	Troène luisant	inat
+gbif:3172301	troène du Japon	inat
 gbif:3172300	Troène commun	inat
 gbif:3033976	Litsée	gbif
 gbif:2888645	chèvrefeuilles	inat
@@ -966,6 +1026,9 @@ gbif:2883346	Arbre de miel	inat
 gbif:5378650	Arbre à poudre	inat
 gbif:3001068	Pommiers	inat
 gbif:3001244	pommier commun	inat
+gbif:3001362	Pommier de Sibérie	inat
+gbif:3001080	pommier d'Oregon	inat
+gbif:3001166	pommier odorant	inat
 gbif:3001509	Pommier des bois	inat
 gbif:5668625	Markhamia	gbif
 gbif:5294777	Palmier bâche	inat
@@ -999,9 +1062,11 @@ gbif:3887383	Lychnite	inat
 gbif:3075433	Poivriers	inat
 gbif:3086357	Poivrier noir	inat
 gbif:5284386	Podocarpe	gbif
+gbif:5285930	Pin des Bouddhistes	inat
 gbif:3035574	Bois bœuf	inat
 gbif:3035616	Polyscie de Murray	inat
 gbif:2986532	poiriers	inat
+gbif:5363119	Poirier de Chine	inat
 gbif:5362573	Poirier commun	inat
 gbif:5362786	Poirier asiatique	gbif
 gbif:5362560	Poirier à feuilles d'amandier	inat
@@ -1076,6 +1141,19 @@ gbif:5294589	Palmier jupon de Californie	inat
 gbif:3191274	Malpighie	gbif
 gbif:2883026	Rhododendrons et azalées	inat
 gbif:2889810	Ximénia	gbif
+gbif:8399031	Banksias	inat
+gbif:3054287	caryers et pacaniers	inat
+gbif:3054289	pacanier	inat
+gbif:3054302	Caryer blanc	gbif
+gbif:2955919	Gainier	gbif
+gbif:5353590	Arbre de Judée	inat
+gbif:5421060	Clusier	inat
+gbif:2986441	Cognassier	gbif
+gbif:5362215	Cognassier commun	inat
+gbif:3039266	Chalef	gbif
+gbif:3039269	Olivier de Bohême	inat
+gbif:5383717	nyssa sylvestre	inat
+gbif:5364029	Photinia à feuilles dentées	inat
 gbif:9623860	chanterelles	inat
 gbif:5249599	Chanterelle cinabre	inat
 gbif:9658405	Chanterelle commune	inat

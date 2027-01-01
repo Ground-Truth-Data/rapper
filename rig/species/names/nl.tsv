@@ -11,6 +11,7 @@ gbif:5285816	Moerasden	inat
 gbif:5285777	Elliotti-den	inat
 gbif:5285637	Grove Den	inat
 gbif:5285533	Struikden	inat
+gbif:5285501	Eennaaldige den	inat
 gbif:8892957	Jeffrey-den	inat
 gbif:5285621	Amerikaanse witte den	inat
 gbif:5285183	Asgrijze den	inat
@@ -44,6 +45,7 @@ gbif:5285565	Zeeden	inat
 gbif:5284979	Koreaanse den	inat
 gbif:5285224	Durango-den	inat
 gbif:5285134	Alpenden	inat
+gbif:5285247	Bosnische den	inat
 gbif:5285629	Tecunumanden	inat
 gbif:5285332	Opgaande bergden	inat
 gbif:5285359	Chinese rode den	inat
@@ -130,6 +132,8 @@ gbif:8190077	Canadapopulier	gbif
 gbif:3040185	Grauwe abeel	gbif
 gbif:3176787	blauwe gomboom	inat
 gbif:3177112	Suikereucalyptus	gbif
+gbif:2981303	Baileys acacia	inat
+gbif:2979474	Zilveracacia	inat
 gbif:2978552	wilgacacia	inat
 gbif:2979775	bleekgele acacia	gbif
 gbif:2981159	Kangoeroedoorn	inat
@@ -192,8 +196,10 @@ gbif:3189859	Suikeresdoorn	inat
 gbif:3189846	Noorse esdoorn	inat
 gbif:3189837	Witte esdoorn	inat
 gbif:3189835	Grootbladige esdoorn	inat
+gbif:3189864	Dwergesdoorn	inat
 gbif:3189870	Gewone esdoorn	inat
 gbif:3189863	Veldesdoorn	inat
+gbif:7100404	Drietandesdoorn	inat
 gbif:3189843	Tataarse esdoorn	inat
 gbif:7262958	Montpellieresdoorn	inat
 gbif:7100278	Italiaanse esdoorn	inat
@@ -212,20 +218,26 @@ gbif:7325877	Smalbladige es	inat
 gbif:3172347	Pluimes	inat
 gbif:3054350	Walnoten	inat
 gbif:3054357	Zwarte walnoot	inat
+gbif:3054352	witte walnoot	inat
 gbif:3054368	Okkernoot	inat
+gbif:3054366	Japanse walnoot	inat
 gbif:3020559	Pruimen	inat
 gbif:3021850	Amerikaanse Vogelkers	inat
+gbif:3022668	Virginische vogelkers	inat
 gbif:3020791	Zoete kers	inat
 gbif:3021496	Laurierkers	inat
 gbif:8149923	Perzik	inat
 gbif:3021730	Kerspruim	inat
 gbif:7931731	Pruim	inat
 gbif:3021037	gewone vogelkers	inat
+gbif:7818643	Abrikoos	inat
+gbif:3021922	Zure kers	inat
 gbif:3022789	Weichselboom	inat
 gbif:3021120	Japanse pruim	inat
 gbif:3023221	Sleedoorn	inat
 gbif:3022853	Afrikaanse kers	gbif
 gbif:3152041	linde	inat
+gbif:3152042	Amerikaanse linde	inat
 gbif:3152047	Winterlinde	inat
 gbif:4259350	Zilverlinde	inat
 gbif:3152048	Zomerlinde	inat
@@ -271,6 +283,7 @@ gbif:8228089	Christusdoorn	inat
 gbif:5406695	Afrikaanse baobab	inat
 gbif:5357677	IJsboon	inat
 gbif:3190155	Citrusvrucht	gbif
+gbif:3831801	Chinese kumquat	inat
 gbif:3190172	Mandarijn	inat
 gbif:8077391	Zure sinaasappel	gbif
 gbif:3190164	Limoen	gbif
@@ -307,7 +320,9 @@ gbif:5361886	rode moerbei	inat
 gbif:5361909	Vijg	inat
 gbif:5361932	Treurvijg	inat
 gbif:7835333	Indische rubberboom	inat
+gbif:5361919	Banyan	inat
 gbif:5361935	Bodhiboom	inat
+gbif:5361907	Bladvijg	inat
 gbif:5361904	Indische vijgenboom	inat
 gbif:5361921	Wilde vijgenboom	inat
 gbif:5571438	Watkins vijg	inat
@@ -316,8 +331,10 @@ gbif:5361900	Wurgvijgenboom	inat
 gbif:5569827	Kaapse wilde vijgenboom	inat
 gbif:3234563	Bolle vijghoren	inat
 gbif:2684359	Jeneverbessen	inat
+gbif:2684391	Cederhoutboom	inat
 gbif:2684709	Jeneverbes	inat
 gbif:2684773	Bergjeneverbes	inat
+gbif:2684363	Chinese jeneverbes	inat
 gbif:2684626	Griekse jeneverbes	inat
 gbif:2684528	Spaanse jeneverbes	inat
 gbif:2684451	Stekelige jeneverbes	inat
@@ -325,6 +342,7 @@ gbif:2684640	Punische jeneverbes	inat
 gbif:2684584	Syrische jeneverbes	inat
 gbif:2736531	Betelpalm	inat
 gbif:5357108	Indische goudenregen	gbif
+gbif:3181977	Ananasguave	inat
 gbif:5407583	Ylang-ylang	inat
 gbif:5421115	Woestijndadel	gbif
 gbif:3083180	Paranootboom	inat
@@ -344,6 +362,7 @@ gbif:3069353	Potloodplant	gbif
 gbif:3152840	Muskaatboom	gbif
 gbif:5406817	nootmuskaatboom	gbif
 gbif:5361944	Papiermoerbei	inat
+gbif:9605163	Valse tulpenboom	gbif
 gbif:5415040	Olijf	inat
 gbif:8023236	Geurende schroefpalm	inat
 gbif:8380575	Franse tamarisk	inat
@@ -351,6 +370,7 @@ gbif:2874702	Afrikaanse tamarisk	inat
 gbif:2684184	Sandarakboom	gbif
 gbif:5421195	Slijmappel	gbif
 gbif:8091875	Hopbeuken	inat
+gbif:5332289	Amerikaanse hopbeuk	inat
 gbif:5332305	Hopbeuk	inat
 gbif:3012146	Lijsterbes	inat
 gbif:3012167	lijsterbes	inat
@@ -366,6 +386,7 @@ gbif:3169115	Kardinaalsmutsen	inat
 gbif:3169131	Kardinaalsmuts	inat
 gbif:5339879	Indische moerbei	gbif
 gbif:7935410	Pau d'Arco kruid	gbif
+gbif:2984481	Zwepenboom	inat
 gbif:2943522	Walaba	gbif
 gbif:3152811	Plataan	gbif
 gbif:3152816	Oosterse plataan	inat
@@ -377,6 +398,7 @@ gbif:2705765	Bengaalse bamboe	inat
 gbif:2888831	Stranddruif	gbif
 gbif:3013395	Meidoorn	inat
 gbif:9220780	eenstijlige meidoorn	inat
+gbif:3013404	Hanendoorn	inat
 gbif:8252683	Tweestijlige meidoorn	inat
 gbif:5380015	Zandkokerboom	gbif
 gbif:10792217	Hulst	gbif
@@ -386,7 +408,9 @@ gbif:3190583	Mastiekboom	inat
 gbif:3189983	Zeepnotenboom	gbif
 gbif:5421133	grote zeepnoot	gbif
 gbif:3189801	Paardenkastanje	inat
+gbif:3189807	Rode pavia	inat
 gbif:3189815	Witte Paardenkastanje	inat
+gbif:3189824	Gele pavia	inat
 gbif:7531920	Panamese rubberboom	inat
 gbif:10779983	Tonkaboon	gbif
 gbif:3189907	Pokhout	inat
@@ -410,10 +434,16 @@ gbif:7844167	Europese blazenstruik	inat
 gbif:2766216	Koolpalm	inat
 gbif:3013215	Tamme lijsterbes	inat
 gbif:3082226	kornoelje	inat
+gbif:3082240	Oost-Amerikaanse kornoelje	inat
+gbif:3082242	Pagodekornoelje	inat
+gbif:3082274	japanse kornoelje	inat
+gbif:3082264	Grijze kornoelje	inat
 gbif:8288790	Grootbloemige kornoelje	inat
 gbif:3082263	gele kornoelje	inat
 gbif:8365953	witte kornoelje	inat
 gbif:3082234	Rode Kornoelje	inat
+gbif:7161042	Himalaya-kornoelje	inat
+gbif:7846556	Reuzenkornoelje	inat
 gbif:8089532	Brem	inat
 gbif:5354656	Gewone brem	inat
 gbif:4145704	Reuzenbamboe	gbif
@@ -490,6 +520,14 @@ gbif:2888615	Wollige Sneeuwbal	inat
 gbif:2888585	Lauriersneeuwbal	inat
 gbif:2984531	Schijniep	inat
 gbif:2883026	Rododendron	inat
+gbif:3054287	Hicorynoten	inat
+gbif:3054289	Pecannoot	inat
+gbif:5353590	Europese judasboom	inat
+gbif:5362215	Kwee	inat
+gbif:3039266	Olijfwilgen	inat
+gbif:3039269	Smalle olijfwilg	inat
+gbif:5383717	Zwarte tupeloboom	inat
+gbif:3000268	Glansmispel	inat
 gbif:9623860	Hanenkam	gbif
 gbif:5249504	Hanenkam	inat
 gbif:5249555	Amethistcantharel	inat

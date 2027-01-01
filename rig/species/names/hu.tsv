@@ -5,6 +5,7 @@ gbif:5284982	simafenyő	inat
 gbif:5285053	sárgafenyő	inat
 gbif:5285637	erdeifenyő	inat
 gbif:5285533	Banks-fenyő	inat
+gbif:5285501	egylevelű fenyő	inat
 gbif:8892957	nagytobozú sárgafenyő	inat
 gbif:5285183	fehértörzsű fenyő	inat
 gbif:5285551	nevadai cirbolyafenyő	inat
@@ -79,6 +80,7 @@ gbif:7493935	eukaliptusz	inat
 gbif:3176787	Golyós eukaliptusz	inat
 gbif:2925649	Teakfa	gbif
 gbif:2978223	akáciák	inat
+gbif:2979474	ezüst akácia	inat
 gbif:5284237	Japánciprus	gbif
 gbif:2952066	Akác	gbif
 gbif:5352251	Fehér akác	inat
@@ -92,9 +94,11 @@ gbif:2877951	Tölgy	inat
 gbif:2880539	vörös tölgy	inat
 gbif:2879737	Fehér tölgy	inat
 gbif:2878213	Nagylevelű tölgy	inat
+gbif:2878092	Virginiai örökzöld tölgyfa	gbif
 gbif:8313153	amerikai mocsártölgy	inat
 gbif:2878688	kocsányos tölgy	inat
 gbif:2877959	Hegyeslevelű tölgy	inat
+gbif:2877708	Babérlevelű tölgy	inat
 gbif:2879411	Paratölgy	inat
 gbif:2879098	Magyaltölgy	inat
 gbif:2880580	Csertölgy	inat
@@ -126,6 +130,7 @@ gbif:2684969	Norfolk-szigeti Araukária	inat
 gbif:3170823	illatos császárfa	inat
 gbif:2984510	Szil	inat
 gbif:5361877	szibériai szil	inat
+gbif:5361869	Kínai szil	gbif
 gbif:5361865	Mezei szil	inat
 gbif:5361866	Hegyi szil	inat
 gbif:7303616	Vénic-szil	inat
@@ -168,9 +173,12 @@ gbif:8149923	őszibarack	inat
 gbif:3021730	Cseresznyeszilva	inat
 gbif:7931731	házi szilva	inat
 gbif:3021037	zselnicemeggy	inat
+gbif:7818643	kajszibarack	inat
+gbif:3021922	meggy	inat
 gbif:3022789	sajmeggy	inat
 gbif:3023221	Kökény	inat
 gbif:3152041	hárs	inat
+gbif:3152042	amerikai hárs	inat
 gbif:3152047	Kislevelű hárs	inat
 gbif:4259350	Ezüsthárs	inat
 gbif:3152048	nagylevelű hárs	inat
@@ -221,10 +229,12 @@ gbif:2984588	füge	inat
 gbif:5361909	közönséges füge	inat
 gbif:7835333	Szobafikusz	inat
 gbif:2684359	boróka	inat
+gbif:2684391	virginiai boróka	inat
 gbif:2684709	Közönséges boróka	inat
 gbif:2684773	oregoni boróka	inat
 gbif:2684451	vörös boróka	inat
 gbif:2736531	bételpálma	inat
+gbif:3181977	mirtuszdió	inat
 gbif:3172574	Afrikai tulipánfa	inat
 gbif:3152229	Durián	inat
 gbif:3120641	üröm	inat
@@ -241,6 +251,7 @@ gbif:11397237	Kutyatej	inat
 gbif:2984643	papíreper	inat
 gbif:5361944	kínai papíreperfa	inat
 gbif:2888195	Liliomfa	inat
+gbif:9605163	Nagyvirágú liliomfa	gbif
 gbif:5415040	olajfa	inat
 gbif:2874694	Tamariska	inat
 gbif:8380575	francia tamariska	inat
@@ -255,6 +266,7 @@ gbif:2875968	Török mogyoró	inat
 gbif:3169115	kecskerágó	inat
 gbif:3169131	Közönséges kecskerágó	inat
 gbif:2984479	ostorfa	inat
+gbif:2984481	nyugati ostorfa	inat
 gbif:2984492	déli ostorfa	inat
 gbif:3152542	varjúmák	inat
 gbif:3152811	Platán	gbif
@@ -272,8 +284,10 @@ gbif:5414222	közönséges magyal	inat
 gbif:2874693	Bazsalikom	inat
 gbif:3190459	pisztáciafák	inat
 gbif:3190580	terebintusfa	inat
+gbif:8677924	Kínai enyvesmag	inat
 gbif:3189983	Mosódiófa	gbif
 gbif:3189801	vadgesztenye	inat
+gbif:3189807	Vörös vadgesztenye	gbif
 gbif:3189815	Közönséges vadgesztenye	inat
 gbif:8566446	Indiai vadgesztenye	gbif
 gbif:7837019	Tahiti gesztenye	inat
@@ -329,6 +343,7 @@ gbif:3032317	Mirtusz	gbif
 gbif:3180085	Közönséges mirtusz	gbif
 gbif:2738422	mangrovepálma	inat
 gbif:3075433	bors	gbif
+gbif:5286079	Árlevelű kőtiszafa	gbif
 gbif:2986532	körte	inat
 gbif:5362573	Nemes körte	inat
 gbif:5362786	Japán körte	gbif
@@ -370,6 +385,13 @@ gbif:2888585	Téli bangita	gbif
 gbif:5294595	mexikói Washington-pálma	inat
 gbif:5294589	kaliforniai Washington-pálma	inat
 gbif:2883026	Havasszépe	inat
+gbif:3054287	Hikoridió	gbif
+gbif:3054289	Pekándió	gbif
+gbif:2955919	Júdásfa	gbif
+gbif:5353590	közönséges júdásfa	inat
+gbif:5362215	Birs	inat
+gbif:3039266	ezüstfa	inat
+gbif:3039269	keskenylevelű ezüstfa	inat
 gbif:9623860	Rókagomba	inat
 gbif:5249504	Sárga rókagomba	inat
 gbif:5249555	ibolyás rókagomba	inat

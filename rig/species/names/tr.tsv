@@ -10,6 +10,7 @@ gbif:5285816	Uzun İğne Yapraklı Çam	inat
 gbif:5285777	Bataklık Çamı	inat
 gbif:5285637	Sarıçam	inat
 gbif:5285533	Bank Çamı	inat
+gbif:5285501	Bir Yapraklı Çam	inat
 gbif:8892957	Jeffrey'in Çamı	inat
 gbif:5285621	Dağ Veymut Çamı	inat
 gbif:5285183	Beyaz Kabuklu Çam	inat
@@ -31,6 +32,7 @@ gbif:5285074	Ağlayan Çam	inat
 gbif:5285565	sahil çamı	inat
 gbif:5284979	Kore Çamı	inat
 gbif:5285134	İsviçre Fıstık Çamı	inat
+gbif:5285247	Zırhlı Çam	inat
 gbif:5285079	Rumeli Veymut Çamı	inat
 gbif:5285084	Himalaya Çamı	inat
 gbif:5284667	Sibirya çamı	gbif
@@ -112,6 +114,8 @@ gbif:11869920	Sıtma Ağacı	inat
 gbif:3176723	Argyle Elması	inat
 gbif:2925649	Tik ağacı	gbif
 gbif:2978223	Akasyalar	inat
+gbif:2981303	Bailey Akasyası	inat
+gbif:2979474	gümüşi akasya	inat
 gbif:2978552	Kıbrıs Akasyası	inat
 gbif:2979775	Mersin Akasyası	inat
 gbif:2683915	Japon Çamı	inat
@@ -175,12 +179,14 @@ gbif:3170822	Prenses Ağacı	inat
 gbif:3170823	Prenses Ağacı	inat
 gbif:2984510	karaağaç	inat
 gbif:5361877	Sibirya Karaağacı	inat
+gbif:5361869	Çin Karaağacı	inat
 gbif:5361865	Ova Karaağacı	inat
 gbif:5361866	Dağ Karaağacı	inat
 gbif:7303616	Hercai Karaağaç	inat
 gbif:3039284	Yalancı iğde	gbif
 gbif:3039285	yalancı iğde	inat
 gbif:3189634	Kamelya	inat
+gbif:3189636	Japon Kamelyası	inat
 gbif:3152823	sığla ağacı	inat
 gbif:3152824	Sığla ağacı	inat
 gbif:3702542	Çin Sığla Ağacı	inat
@@ -194,6 +200,7 @@ gbif:3189846	Çınar Yapraklı Akçaağaç	inat
 gbif:3189837	Gümüşi Akçaağaç	inat
 gbif:3189870	Dağ Akçaağacı	inat
 gbif:3189863	ovaakçaağacı	inat
+gbif:7100404	Üç Dişli Akçaağaç	inat
 gbif:3189843	Tatar Akçaağacı	inat
 gbif:7262958	Fransız Akçaağacı	inat
 gbif:2876099	Kızılağaç	inat
@@ -211,8 +218,10 @@ gbif:3172347	Çiçekli Dişbudak	inat
 gbif:3054350	ceviz	inat
 gbif:3054357	Kara Ceviz	inat
 gbif:3054368	Adi Ceviz	inat
+gbif:3054366	Japon cevizi	gbif
 gbif:3020559	şeftali	inat
 gbif:3021850	Kara Kiraz	inat
+gbif:3022668	Virginia Kırmızı Yapraklı Süs Kirazı	inat
 gbif:3020791	kiraz	inat
 gbif:3021496	karayemiş	inat
 gbif:8149923	şeftali	inat
@@ -220,11 +229,14 @@ gbif:3021730	Kiraz Eriği	inat
 gbif:7931731	erik	inat
 gbif:3021037	Kuş Kirazı	inat
 gbif:3020871	Portekiz Karayemişi	inat
+gbif:7818643	kayısı	inat
+gbif:3021922	vişne	inat
 gbif:3022789	Mahlep	inat
 gbif:3021120	Japon Eriği	inat
 gbif:3023221	çakal eriği	inat
 gbif:3022853	Afrika kirazı	gbif
 gbif:3152041	ıhlamur	inat
+gbif:3152042	Amerika Ihlamuru	inat
 gbif:3152047	Kalp Yapraklı Ihlamur	inat
 gbif:4259350	Tüylü Ihlamur	inat
 gbif:3152048	yaz ihlamuru	inat
@@ -265,6 +277,7 @@ gbif:3183002	karanfil	inat
 gbif:3039423	hünnap	inat
 gbif:5406695	Baobab Ağacı	inat
 gbif:3054181	moringa	inat
+gbif:3831801	Kumkuat	inat
 gbif:3190172	Mandalina Ağacı	inat
 gbif:8077391	Turunç	gbif
 gbif:2956904	Sinameki	inat
@@ -303,10 +316,17 @@ gbif:2984588	İncir	inat
 gbif:5361909	incir	inat
 gbif:5361932	Benjamin	inat
 gbif:7835333	Kauçuk	inat
+gbif:7467639	Küçük Meyveli İncir	inat
+gbif:5361919	Banyan Ağacı	inat
 gbif:5361935	Bo Ağacı	inat
+gbif:5361929	Küçük Yapraklı Kauçuk	inat
 gbif:5361921	Mısır İnciri	inat
 gbif:2684359	ardıç	inat
+gbif:2684391	Kurşunkalem Ardıcı	inat
 gbif:2684709	Ardıç	inat
+gbif:2684818	Utah ardıcı	gbif
+gbif:2684615	Batı Amerika Ardıcı	inat
+gbif:2684363	Çin Ardıcı	inat
 gbif:2684626	Boz Ardıç	inat
 gbif:2684451	Katran Ardıcı	inat
 gbif:2684640	Finike Ardıcı	inat
@@ -314,6 +334,7 @@ gbif:2684584	andız	inat
 gbif:2736531	Fufal Ağacı	inat
 gbif:2963414	Sinameki	inat
 gbif:5357108	Hint Hıyarı	inat
+gbif:3181977	Kaymak Ağacı	inat
 gbif:2981784	Ponpon Çiçeği	inat
 gbif:3152230	Durian	inat
 gbif:3120641	Pelin	inat
@@ -338,6 +359,7 @@ gbif:7160810	marula	inat
 gbif:5361944	Acemdutu	inat
 gbif:2961142	Kulak Ağacı	inat
 gbif:2888195	manolya	inat
+gbif:9605163	büyük çiçekli manolya	inat
 gbif:3172244	Zeytin	inat
 gbif:5415040	Zeytin	inat
 gbif:2984662	Jojoba	inat
@@ -348,6 +370,7 @@ gbif:2684183	Sandarak Selvisi	inat
 gbif:5421195	Bael	inat
 gbif:2687884	Mabet ağacı	gbif
 gbif:8091875	Kayacık	gbif
+gbif:5332289	Amerika kayacığı	gbif
 gbif:5332305	Kayacık	inat
 gbif:5416458	Surinam Kirazı	inat
 gbif:2889785	Sandal Ağacı	inat
@@ -370,6 +393,7 @@ gbif:2984492	Çitlembik	inat
 gbif:2874877	yalancı kayın	inat
 gbif:3152811	Çınar	inat
 gbif:3152820	Batı Çınarı	inat
+gbif:8268789	Kaliforniya Çınarı	inat
 gbif:3152816	Doğu Çınarı	inat
 gbif:2882803	koca yemiş	inat
 gbif:4170901	Akdeniz Çilek Ağacı	inat
@@ -377,6 +401,7 @@ gbif:2705751	bambu	inat
 gbif:7661971	Bambu	inat
 gbif:3013395	alıç	inat
 gbif:9220780	Adi alıç	inat
+gbif:3013404	Melez Geyikdikeni	inat
 gbif:8252683	Bahçe Alıcı	inat
 gbif:3013739	Müzmüldek	inat
 gbif:3190017	Hop Çalı	inat
@@ -386,12 +411,16 @@ gbif:2988444	Defnegiller	inat
 gbif:3034015	Defne	inat
 gbif:3190459	Menengiç	inat
 gbif:3190581	Sakızlık	inat
+gbif:3190585	Antep Fıstığı	inat
 gbif:3190583	Sakız	inat
 gbif:3190580	Menengiç	inat
 gbif:7363256	Yıldız Çalısı	inat
+gbif:8677924	Yıldız Çalısı	inat
+gbif:2986285	Karo	inat
 gbif:3189983	Sabun Yemişi	inat
 gbif:5421133	Sabun Cevizi	inat
 gbif:3189801	At kestanesi	inat
+gbif:3189807	Kırmızı Çalı At Kestanesi	inat
 gbif:3189815	at kestanesi	inat
 gbif:5421354	Buhur	inat
 gbif:3054191	Kebere	inat
@@ -409,12 +438,14 @@ gbif:5371666	Ayıfındığı	inat
 gbif:2891821	Allokajuaritüyü Ağacı	inat
 gbif:2770879	Sarısabır	inat
 gbif:3023817	Karagöz	inat
+gbif:8168485	Saskatoon	inat
 gbif:3023833	Taş Armudu	inat
 gbif:2733997	palmiye	inat
 gbif:3033893	Karamuk	inat
 gbif:3033894	Kızılkaramuk	inat
 gbif:2874861	Pamuklu Ağaç	inat
 gbif:3152191	Kurrajong	inat
+gbif:7323035	Şişe Ağacı	inat
 gbif:8119595	Avustralya Ateş Ağacı	inat
 gbif:3172611	Katalpa	inat
 gbif:2736624	Bodur Palmiye	inat
@@ -427,6 +458,8 @@ gbif:2956426	Patlangaç	inat
 gbif:7844167	Ağaçlaşan Patlangaç	inat
 gbif:3013215	üvez	inat
 gbif:3082226	Kızılcık	inat
+gbif:3082240	Çiçek Kızılcığı	inat
+gbif:3082274	Japon Süs Kızılcığı	inat
 gbif:3082263	kızılcık	inat
 gbif:8365953	Süs Kızılcığı	inat
 gbif:3082234	Yabani Kızılcık	inat
@@ -447,6 +480,8 @@ gbif:5356345	Sarı Salkım	inat
 gbif:2927302	Lavanta	inat
 gbif:2927303	Kelebek Lavanta	inat
 gbif:3172289	Kurtbağrı	inat
+gbif:3172297	Kurtbağrı	inat
+gbif:3172301	Japon Kurtbağrı	inat
 gbif:3172300	Kurtbağrı	inat
 gbif:2888645	hanımeli	inat
 gbif:5334259	Kızıl Hanımeli	inat
@@ -455,6 +490,8 @@ gbif:7272699	Fakirurganı	inat
 gbif:2984579	Yalancı portakalağacı	gbif
 gbif:3001068	Elma	inat
 gbif:3001244	elma	inat
+gbif:3001362	Sibirya Elmacığı	inat
+gbif:3001080	Pasifik Elmacığı	inat
 gbif:3001509	Yabani Avrupa Elması	inat
 gbif:2760990	muz	inat
 gbif:2762680	Yabani Muz	inat
@@ -468,7 +505,9 @@ gbif:7325947	Dar Yapraklı Akçakesme	inat
 gbif:2927450	Çalba	inat
 gbif:3086357	karabiber	inat
 gbif:5284386	Ayaklı Porsuk	inat
+gbif:5285930	Taş Porsuğu	inat
 gbif:2986532	armut	inat
+gbif:5363119	Süs Armudu	inat
 gbif:5362573	armut	inat
 gbif:5362786	Naşi Armudu	inat
 gbif:5362560	çöğür armudu	inat
@@ -524,6 +563,15 @@ gbif:2684137	Vaşingtonya	inat
 gbif:5294595	Meksika Yelpaze Palmiyesi	inat
 gbif:5294589	Kalın Vaşingtonya	inat
 gbif:2883026	Ormangülü	inat
+gbif:3054289	Pikan Cevizi	inat
+gbif:2955919	Erguvan	inat
+gbif:5353590	Erguvan	inat
+gbif:2986441	Ayva	inat
+gbif:5362215	ayva	inat
+gbif:3039266	iğde	inat
+gbif:3039269	İğde	inat
+gbif:3000268	Alevçalısı	inat
+gbif:5364029	Alev Ağacı	inat
 gbif:9623860	Meşe Mantarı	inat
 gbif:5249504	kantarel mantarı	inat
 gbif:8010163	Kadife Kazayağı Mantarı	inat

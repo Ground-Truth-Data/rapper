@@ -10,6 +10,7 @@ gbif:5285816	pino de hoja larga	inat
 gbif:5285777	Pino elliottii	gbif
 gbif:5285637	Pino silvestre	inat
 gbif:5285533	Pino gris	inat
+gbif:5285501	Piñón	inat
 gbif:8892957	pino negro	inat
 gbif:5285621	Pino blanco occidental	gbif
 gbif:5285183	pino de corteza blanca	inat
@@ -42,6 +43,7 @@ gbif:5285565	pino resinero	inat
 gbif:5284979	pino de Corea	inat
 gbif:5285224	pino blanco	inat
 gbif:5285134	pino cembro	inat
+gbif:5285247	Pino de los Balcanes	gbif
 gbif:5285629	ocote de carretilla	inat
 gbif:5285332	pino negro	inat
 gbif:5285359	Pino de Manchuria	gbif
@@ -108,6 +110,8 @@ gbif:2925648	Teca	inat
 gbif:2925649	Teca	inat
 gbif:2978223	acacias	inat
 gbif:2979000	acacia negra de Tasmania	inat
+gbif:2981303	Acacia mimosa australiana	inat
+gbif:2979474	Acacia mimosa	inat
 gbif:2981001	Acacia de vaina orejuda	inat
 gbif:2978552	Acacia de hoja azul	inat
 gbif:2979775	Acacia negra australiana	inat
@@ -126,7 +130,12 @@ gbif:2882316	Haya común	inat
 gbif:2877951	Encinos o robles	inat
 gbif:2880539	roble rojo americano	inat
 gbif:2879737	Encino blanco	inat
+gbif:2880791	Encino verde	inat
+gbif:2878092	Encino	inat
 gbif:2879260	Roble oregón blanco	gbif
+gbif:2878373	Encino del valle	inat
+gbif:2878268	Encino	inat
+gbif:2878289	Encino rojo de pantano	inat
 gbif:2878688	roble común	inat
 gbif:2879411	Alcornoque	inat
 gbif:2879098	Encina mediterránea	inat
@@ -194,11 +203,13 @@ gbif:2684940	Pino paraná	inat
 gbif:3170823	Paulonia real	inat
 gbif:2984510	olmos	inat
 gbif:5361877	Olmo de Siberia	inat
+gbif:5361869	olmo chino	inat
 gbif:5361865	olmo común	inat
 gbif:5361866	Olmo de monte	inat
 gbif:7303616	olmo temblón	inat
 gbif:3039285	Espino amarillo	inat
 gbif:3189634	Camelias	inat
+gbif:3189636	Camelia japonesa	inat
 gbif:3723583	Árbol de la gutapercha	inat
 gbif:3723584	Árbol de la gutapercha	inat
 gbif:3152823	Liquidámbares	inat
@@ -215,6 +226,7 @@ gbif:3189837	arce plateado	inat
 gbif:3189835	arce de hoja grande	inat
 gbif:3189870	arce sicómoro	inat
 gbif:3189863	arce menor	inat
+gbif:7100404	arce tridente	inat
 gbif:3189843	Arce de Tartaria	inat
 gbif:7262958	Arce de Montpellier	inat
 gbif:7100278	acirón	inat
@@ -232,21 +244,27 @@ gbif:7325877	Fresno de Hoja Estrecha	inat
 gbif:3172347	Fresno de Flor	inat
 gbif:3054350	Nogales	inat
 gbif:3054357	Nogal americano	inat
+gbif:3054352	Nogal blanco americano	inat
 gbif:3054368	Nogal	inat
 gbif:3020559	Duraznos	inat
 gbif:3021850	Capulín	inat
+gbif:3022668	cerezo de Virginia	inat
 gbif:3020791	cerezo silvestre	inat
 gbif:3021496	lauroceraso	inat
 gbif:8149923	Durazno	inat
 gbif:3021730	Ciruelo mirobolano	inat
+gbif:3021106	ciruela	inat
 gbif:7931731	Ciruelo	inat
 gbif:3021037	cerisuela	inat
 gbif:3020871	loro	gbif
+gbif:7818643	chabacano	inat
+gbif:3021922	Cereza	inat
 gbif:3022789	Mahaleb	inat
 gbif:3021120	ciruelo chino	inat
 gbif:3023221	endrino	inat
 gbif:3021440	Almendrito	inat
 gbif:3152041	tilos	inat
+gbif:3152042	tilo americano	inat
 gbif:3152047	Tilo silvestre	inat
 gbif:4259350	Tilo plateado	inat
 gbif:3152048	Tilo europeo	inat
@@ -338,6 +356,7 @@ gbif:7546887	Guajiniquil negro	inat
 gbif:5358084	pacae	gbif
 gbif:2941719	Chipiles	inat
 gbif:3190155	Limones	inat
+gbif:3831801	Naranjo enano japonés	inat
 gbif:3190172	mandarina	gbif
 gbif:8077391	naranja agria	gbif
 gbif:3190164	lima mejicana	gbif
@@ -424,15 +443,24 @@ gbif:5361886	morera roja	inat
 gbif:7491932	cedro rosado	inat
 gbif:2984588	Higueras	inat
 gbif:5361909	Higuera	inat
+gbif:5361923	Amate dorado	inat
 gbif:5361932	Laurel de la India	inat
 gbif:7835333	Hule asiático	inat
+gbif:7467639	Laurel de las Indias	inat
 gbif:6358534	Higuera blanca	inat
+gbif:5361919	Baniano	inat
 gbif:5361935	Amate sagrado	inat
+gbif:5361929	Higuera herrumbrosa	inat
 gbif:5361921	higuera loca	gbif
 gbif:2950750	Cuapinol	inat
 gbif:2684359	enebros y sabinas	inat
+gbif:2684391	enebro de Virginia	inat
 gbif:2684709	enebro	inat
+gbif:2684487	Enebro de frutos azules	inat
 gbif:2684773	enebro de las Rocallosas	inat
+gbif:2684818	Enebro de Utah	inat
+gbif:2684633	Sabina	gbif
+gbif:2684363	Centinela	inat
 gbif:2684626	sabina griega	inat
 gbif:2684528	sabina albar	inat
 gbif:2684451	enebro de la miera	inat
@@ -443,6 +471,7 @@ gbif:2963414	Cañafístolas y parientes	inat
 gbif:5357108	Lluvia de oro asiática	inat
 gbif:5357125	Acacia rosada	inat
 gbif:5357122	Coralillo	inat
+gbif:3181977	Feijoa	inat
 gbif:2884049	Zapotillos	inat
 gbif:2884788	Caimito	inat
 gbif:5349333	Sangrillo	inat
@@ -496,6 +525,7 @@ gbif:2961142	Guanacastes y timbós	inat
 gbif:2961150	Guanacaste	inat
 gbif:2961170	Guanacastle	inat
 gbif:2888195	Magnolias	inat
+gbif:9605163	Magnolia común	inat
 gbif:3153099	Champaca	inat
 gbif:3172244	Olivos	inat
 gbif:5415040	olivo	inat
@@ -511,6 +541,7 @@ gbif:2684184	Aaraar	inat
 gbif:5421195	Membrillo de Bengala	inat
 gbif:3190513	Cedro Macho	inat
 gbif:8091875	Palos de fierro o carpes lupulinos	inat
+gbif:5332289	Palo de fierro	inat
 gbif:5332305	Ostria	gbif
 gbif:6627713	huizaches	inat
 gbif:10687779	frijolillo	inat
@@ -569,6 +600,7 @@ gbif:3620391	Araracanga	gbif
 gbif:2984660	Ramón	inat
 gbif:8042591	Árbol Vaca	inat
 gbif:2984479	Almeces	inat
+gbif:2984481	Palo blanco	inat
 gbif:2984498	garabato	inat
 gbif:2984492	Almez del Mediterráneo	inat
 gbif:3189384	Mangles botoncillo	inat
@@ -586,6 +618,7 @@ gbif:2874982	Coigüe de Chiloé	inat
 gbif:4160095	Palo lanza	inat
 gbif:3152811	Sicómoros	inat
 gbif:3152820	Sicómoro Americano	inat
+gbif:8268789	aliso	inat
 gbif:3152816	platán	inat
 gbif:3172541	Primavera	inat
 gbif:8889452	Mistol	inat
@@ -602,6 +635,7 @@ gbif:2882796	Madroños	inat
 gbif:2882802	Madroño del Pacífico	inat
 gbif:2882803	madroño europeo	inat
 gbif:4170901	Madroño griego	inat
+gbif:4170826	Madroño de las islas Canarias	inat
 gbif:2705751	Bambús	inat
 gbif:7661971	Bambú asiático	inat
 gbif:2705752	bambú de la India	inat
@@ -621,6 +655,7 @@ gbif:3152194	guásimo y parientes	inat
 gbif:3152195	Bellota de cuaulote	inat
 gbif:5380015	Jabilla	inat
 gbif:10792217	Acebos	inat
+gbif:5414248	Acebo del Este	inat
 gbif:5414222	acebo	inat
 gbif:5533855	Areno	gbif
 gbif:3034015	Laurel de Castilla	inat
@@ -632,8 +667,10 @@ gbif:2965822	Soplillo	inat
 gbif:2965803	Tepehuaje	inat
 gbif:2874693	Albahacas	inat
 gbif:2941629	Anchico	inat
+gbif:3190585	Pistachero	inat
 gbif:3190583	Lentisco	inat
 gbif:3190580	Cornicabra	inat
+gbif:8677924	Clavo verde asiático	inat
 gbif:2986239	Pitosporo dulce	inat
 gbif:5379918	amatillo	inat
 gbif:5380609	Blanquillo	inat
@@ -744,6 +781,7 @@ gbif:3033893	mahonia	inat
 gbif:3033894	Agracejo	inat
 gbif:2874861	Coquitos	inat
 gbif:3152226	bombax	gbif
+gbif:7323035	Brachichito	inat
 gbif:8119595	Árbol de la llama	inat
 gbif:2970445	Árbol de la cruz	inat
 gbif:7271502	Cancharana	inat
@@ -775,6 +813,8 @@ gbif:2978184	Copaiba	gbif
 gbif:2766216	Arboles de col y parientes	inat
 gbif:3013215	Serbal	inat
 gbif:3082226	cornejos	inat
+gbif:3082240	Corona de San Pedro	inat
+gbif:3082242	Cornejo de Hojas Alternas	gbif
 gbif:3082263	cornejo macho	inat
 gbif:8365953	cornejo siberiano	inat
 gbif:3082234	sanguino	inat
@@ -833,6 +873,8 @@ gbif:4160336	Baya bandicoot	inat
 gbif:5358428	congrio	gbif
 gbif:5832783	Palo fierro	inat
 gbif:3172289	truenos o aligustres	inat
+gbif:3172297	Trueno chino	inat
+gbif:3172301	trueno japonés	inat
 gbif:3172300	Trueno euroasiático	inat
 gbif:3033976	Laureles del monte	inat
 gbif:2888645	Madreselvas	inat
@@ -847,6 +889,8 @@ gbif:2984583	Mora de clavo	inat
 gbif:2948882	Guarango	inat
 gbif:3001068	manzanos	inat
 gbif:3001244	manzana agria	inat
+gbif:3001362	Manzano silvestre de Siberia	inat
+gbif:3001166	Manzano silvestre americano	inat
 gbif:3001509	Manzana	inat
 gbif:8016408	ciruelillo y parientes	inat
 gbif:5668625	Tulipán del Nilo	inat
@@ -889,6 +933,7 @@ gbif:7273178	Plantas de Gloria	inat
 gbif:5415592	Ibaporoití	inat
 gbif:9158473	Pochote	inat
 gbif:5284386	podocarpos	inat
+gbif:5285930	podocarpo	inat
 gbif:5286126	Pino del cerro	inat
 gbif:2947791	Lapachillo	inat
 gbif:3031034	árboles de papel o quinuas	inat
@@ -896,6 +941,7 @@ gbif:5370540	Tabaquillo	inat
 gbif:3152211	Coquitos y clavelinas	inat
 gbif:4073645	Palo de Algodón	inat
 gbif:2986532	perales	inat
+gbif:5363119	Peral de flor	inat
 gbif:5362573	Peral	inat
 gbif:5362786	Peral asiático	inat
 gbif:5362560	peral amigdaliforme	gbif
@@ -966,6 +1012,17 @@ gbif:2653091	Melinjo y parientes	inat
 gbif:3191274	acerolas	inat
 gbif:2883026	Azaleas	inat
 gbif:3141273	alcanforeros africanos	inat
+gbif:3054287	jicorias o pacanas	inat
+gbif:3054289	Nogal de nuez lisa	inat
+gbif:2955919	Árboles del amor	inat
+gbif:5353590	Árbol del amor	inat
+gbif:3189424	Gaques y parientes	inat
+gbif:5421060	Mamey silvestre	inat
+gbif:3169083	Karaka de Nueva Zelanda	inat
+gbif:2986441	membrillo	inat
+gbif:5362215	Membrillo	inat
+gbif:3039269	árbol del paraíso	inat
+gbif:5383717	Tupelo	inat
 gbif:9623860	Hongos anacates	inat
 gbif:5249599	Anacate rojo	inat
 gbif:5249504	Rebozuelo	inat

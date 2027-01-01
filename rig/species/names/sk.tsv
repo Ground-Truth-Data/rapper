@@ -10,6 +10,7 @@ gbif:5285091	borovica virgínska	inat
 gbif:5285816	borovica močiarna	inat
 gbif:5285637	borovica lesná	inat
 gbif:5285533	borovica Banksova	inat
+gbif:5285501	borovica jednoihlicová	inat
 gbif:8892957	borovica Jeffreyho	inat
 gbif:5285621	borovica hôrna	inat
 gbif:5285183	borovica bielokmenná	inat
@@ -41,6 +42,7 @@ gbif:5285565	borovica prímorská	inat
 gbif:5284979	borovica kórejská	inat
 gbif:5285224	borovica duranžská	inat
 gbif:5285134	Borovica limbová	inat
+gbif:5285247	borovica Heldreichova	inat
 gbif:5285332	borovica zobáčikatá	inat
 gbif:5285359	borovica tabuľovitá	inat
 gbif:5285079	borovica balkánska	inat
@@ -140,6 +142,8 @@ gbif:2925648	tektona	inat
 gbif:2925649	tektona veľká	inat
 gbif:2978223	akácia	inat
 gbif:2979000	akácia čiernodrevá	inat
+gbif:2981303	akácia Baileyho	inat
+gbif:2979474	akácia zbelená	inat
 gbif:2978552	akácia vŕbovitá	inat
 gbif:2979775	akácia Mearnsova	inat
 gbif:2981159	akácia ozbrojená	inat
@@ -160,9 +164,12 @@ gbif:2877951	dub	inat
 gbif:2880539	dub červený	inat
 gbif:2879737	dub biely	inat
 gbif:2878213	dub veľkoplodý	inat
+gbif:2878092	dub virgínsky	inat
 gbif:8313153	dub močiarny	inat
+gbif:2878289	dub Sumardov	inat
 gbif:2878688	dub letný	inat
 gbif:2877959	dub ostrolistý	inat
+gbif:2877708	dub vavrínolistý	inat
 gbif:2879411	dub korkový	inat
 gbif:2879098	dub cezmínovitý	inat
 gbif:2880580	dub cerový	inat
@@ -179,6 +186,8 @@ gbif:2881480	dub bukovitý	inat
 gbif:2880808	dub alžírsky	inat
 gbif:2881010	dub hálkový	inat
 gbif:2878554	dub veľkokvetý	inat
+gbif:2879649	dub pílkovitý	inat
+gbif:2878564	dub myrzinolistý	inat
 gbif:8247889	gmelina stromovitá	inat
 gbif:2968261	falkatária	inat
 gbif:10691906	falkatária kosákovitá	inat
@@ -244,6 +253,7 @@ gbif:3170822	paulovnia	inat
 gbif:3170823	paulovnia plstnatá	inat
 gbif:2984510	brest	inat
 gbif:5361877	brest sibírsky	inat
+gbif:5361869	brest malolistý	inat
 gbif:5361865	brest hrabolistý	inat
 gbif:5361866	brest horský	inat
 gbif:7303616	brest väzový	inat
@@ -253,6 +263,7 @@ gbif:7673414	slanodrev perzský	inat
 gbif:3039284	rakytník	inat
 gbif:3039285	rakytník rešetliakovitý	inat
 gbif:3189634	kamélia	inat
+gbif:3189636	kamélia japonská	inat
 gbif:8307542	kamélia olejná	inat
 gbif:3723583	eukómia	inat
 gbif:3723584	eukómia brestovitá	inat
@@ -269,8 +280,10 @@ gbif:3189859	javor cukrodarný	inat
 gbif:3189846	javor mliečny	inat
 gbif:3189837	javor striebristý	inat
 gbif:3189835	javor veľkolistý	inat
+gbif:3189864	javor holý	inat
 gbif:3189870	javor horský	inat
 gbif:3189863	javor poľný	inat
+gbif:7100404	javor Bürgerov	inat
 gbif:3189843	javor tatársky	inat
 gbif:7262958	javor montpelliersky	inat
 gbif:7100278	javor kalinolistý	inat
@@ -287,21 +300,30 @@ gbif:7325877	jaseň úzkolistý	inat
 gbif:3172347	jaseň mannový	inat
 gbif:3054350	orech	inat
 gbif:3054357	orech čierny	inat
+gbif:3054352	orech popolavý	inat
 gbif:3054368	orech kráľovský	inat
+gbif:3054366	orech pajaseňolistý	inat
 gbif:3020559	slivka	inat
 gbif:3021850	čremcha neskorá	inat
+gbif:3022668	čremcha červená	inat
 gbif:3020791	čerešňa vtáčia	inat
 gbif:3021496	vavrínovec lekársky	inat
+gbif:8202030	višňa pensylvánska	inat
 gbif:8149923	broskyňa obyčajná	inat
 gbif:3021730	slivka čerešňoplodá	inat
+gbif:3021106	slivka americká	inat
+gbif:3021368	slivka úzkolistá	inat
 gbif:7931731	slivka domáca	inat
 gbif:3021037	čremcha strapcovitá	inat
 gbif:3020871	vavrínovec portugalský	inat
+gbif:7818643	marhuľa obyčajná	inat
+gbif:3021922	višňa obyčajná	inat
 gbif:3022789	mahalebka obyčajná	inat
 gbif:3021120	slivka vŕbová	inat
 gbif:3023221	slivka trnková	inat
 gbif:3022853	vavrínovec africký	inat
 gbif:3152041	lipa	inat
+gbif:3152042	lipa americká	inat
 gbif:3152047	lipa malolistá	inat
 gbif:4259350	lipa striebristá	inat
 gbif:3152048	lipa veľkolistá	inat
@@ -390,6 +412,7 @@ gbif:3082715	baringtónia	inat
 gbif:5357677	inga jedlá	inat
 gbif:2941719	krotalária	inat
 gbif:3190155	citrónovník	inat
+gbif:3831801	citrónovník japonský	inat
 gbif:3190172	citrónovník sieťkovaný	inat
 gbif:2957187	senna previsnutá	inat
 gbif:2956905	senna siamská	inat
@@ -477,11 +500,16 @@ gbif:2984545	moruša	inat
 gbif:5361886	moruša červená	inat
 gbif:2984588	figovník	inat
 gbif:5361909	figovník obyčajný	inat
+gbif:5361923	figovník zlatý	inat
 gbif:5361932	figovník lesklý	inat
 gbif:7835333	figovník kaučukový	inat
+gbif:7467639	figovník maloplodý	inat
 gbif:6358534	figovník nechutný	inat
+gbif:5361919	figovník bengálsky	inat
 gbif:5570636	figovník veľkolistý	inat
 gbif:5361935	figovník posvätný	inat
+gbif:5361929	figovník hrdzavý	inat
+gbif:5361907	figovník najvyšší	inat
 gbif:5361904	figovník klbkovitý	inat
 gbif:5361921	figovník starobylý	inat
 gbif:6358688	figovník natalský	inat
@@ -491,8 +519,13 @@ gbif:2950720	hymenea	inat
 gbif:2950750	hymenea ovocná	inat
 gbif:2950730	hymenea bradavičnatá	inat
 gbif:2684359	borievka	inat
+gbif:2684391	borievka virgínska	inat
 gbif:2684709	borievka obyčajná	inat
 gbif:2684773	borievka skalnatohorská	inat
+gbif:2684818	borievka utahská	inat
+gbif:2684633	borievka jednosemenná	inat
+gbif:2684615	borievka západná	inat
+gbif:2684363	borievka čínska	inat
 gbif:2684626	borievka vysoká	inat
 gbif:2684528	borievka kadidlová	inat
 gbif:2684451	borievka červenoplodá	inat
@@ -506,6 +539,7 @@ gbif:5357108	kasia rúrkovitá	inat
 gbif:5357125	kasia jávska	inat
 gbif:2948719	kopaínovec	inat
 gbif:2948733	kopaínovec Oliverov	inat
+gbif:3181977	aka ovocná	inat
 gbif:2884049	poutéria	inat
 gbif:2884788	poutéria ovocná	inat
 gbif:5349236	santalovec	inat
@@ -583,6 +617,8 @@ gbif:2986357	kombret	inat
 gbif:2961142	enterolóbium	inat
 gbif:2961150	enterolóbium kruhoplodé	inat
 gbif:2888195	magnólia	inat
+gbif:9605163	magnólia veľkokvetá	inat
+gbif:3153639	magnólia virgínska	inat
 gbif:3153099	magnólia liečivá	inat
 gbif:3172244	oliva	inat
 gbif:5415040	oliva európska	inat
@@ -614,6 +650,7 @@ gbif:2981767	paraberlínia metlinatá	inat
 gbif:2896883	neolamarkia	inat
 gbif:2896888	neolamarkia obyčajná	inat
 gbif:8091875	hrabovec	inat
+gbif:5332289	hrabovec virgínsky	inat
 gbif:5332305	hrabovec hrabolistý	inat
 gbif:3231415	pyknant	inat
 gbif:8025076	pyknant angolský	inat
@@ -642,6 +679,7 @@ gbif:2945453	papraďovník paraíbsky	inat
 gbif:3012146	jarabina	inat
 gbif:3012167	jarabina vtáčia	inat
 gbif:7779378	jarabina americká	inat
+gbif:3012350	jarabina ozdobná	inat
 gbif:2963568	soforovec	inat
 gbif:2874170	antidezma	inat
 gbif:8337384	gaštanček	inat
@@ -723,6 +761,7 @@ gbif:2984660	brozimum chlebové	inat
 gbif:8042591	brozimum mliekové	inat
 gbif:7160813	terentangovec	inat
 gbif:2984479	brestovec	inat
+gbif:2984481	brestovec západný	inat
 gbif:2984492	brestovec južný	inat
 gbif:3189384	kužeľovník	inat
 gbif:2968249	kordyla	inat
@@ -753,6 +792,7 @@ gbif:2945195	piptadéniovec	inat
 gbif:2945196	piptadéniovec africký	inat
 gbif:3152811	platan	inat
 gbif:3152820	platan západný	inat
+gbif:8268789	platan strapcovitý	inat
 gbif:3152816	platan východný	inat
 gbif:6401220	zlatovník	inat
 gbif:3172541	zlatovník Donell-Smithov	inat
@@ -785,6 +825,10 @@ gbif:2888822	kokoloba	inat
 gbif:2888831	kokoloba hroznovitá	inat
 gbif:3013395	hloh	inat
 gbif:9220780	hloh jednosemenný	inat
+gbif:3013580	hloh Douglasov	inat
+gbif:3013404	hloh kuria noha	inat
+gbif:8041842	hloh hruštičkovitý	inat
+gbif:3014089	hloh zelený	inat
 gbif:8252683	hloh obyčajný	inat
 gbif:3013739	hloh stredomorský	inat
 gbif:3190017	dodonea	inat
@@ -798,7 +842,10 @@ gbif:3152195	guazuma brestolistá	inat
 gbif:5669231	hopea voňavá	inat
 gbif:5380015	hura rachotivá	inat
 gbif:10792217	cezmína	inat
+gbif:5414248	cezmína tmavá	inat
+gbif:5414250	cezmína dávivá	inat
 gbif:5414222	cezmína ostrolistá	inat
+gbif:5414258	cezmína rohatá	inat
 gbif:2889755	anízovec	inat
 gbif:2988444	vavrín	inat
 gbif:3034015	vavrín vznešený	inat
@@ -808,9 +855,12 @@ gbif:2941626	guarukaja	inat
 gbif:3189948	paulínia	inat
 gbif:3190459	pistácia	inat
 gbif:3190581	pistácia atlaská	inat
+gbif:3190585	pistácia pravá	inat
 gbif:3190583	pistácia mastixová	inat
 gbif:3190580	pistácia terebintová	inat
 gbif:7363256	pitospóra	inat
+gbif:8677924	pitospóra japonská	inat
+gbif:2986285	pitospóra tučnolistá	inat
 gbif:7533170	ricínovec	inat
 gbif:3071632	ricínovec olejný	inat
 gbif:3189983	mydlovník	inat
@@ -829,7 +879,10 @@ gbif:3190493	trichília dávivá	inat
 gbif:3032536	perolistovka	inat
 gbif:3190515	tvrdoplod	inat
 gbif:3189801	pagaštan	inat
+gbif:3189807	pagaštan červenokvetý	inat
+gbif:3189806	pagaštan holý	inat
 gbif:3189815	pagaštan konský	inat
+gbif:3189824	pagaštan osemtyčinkový	inat
 gbif:8566446	pagaštan indický	inat
 gbif:7316387	kozomor	inat
 gbif:4195638	kozomor bodkovaný	inat
@@ -1028,6 +1081,9 @@ gbif:2925634	alojzia	inat
 gbif:2901120	amajua	inat
 gbif:2945821	amburana cearáska	inat
 gbif:3023817	muchovník	inat
+gbif:8168485	muchovník jelšolistý	inat
+gbif:3024052	muchovník stromovitý	inat
+gbif:3023832	muchovník hladký	inat
 gbif:3023833	muchovník kanadský	inat
 gbif:2955914	garapa	inat
 gbif:5353578	garapa hladkoplodá	inat
@@ -1047,6 +1103,7 @@ gbif:3033894	Dráč obyčajný	inat
 gbif:3152226	bombax vlnovcový	inat
 gbif:2733922	boras	inat
 gbif:3152191	baobabovec	inat
+gbif:7323035	baobabovec topoľový	inat
 gbif:8119595	baobabovec javorolistý	inat
 gbif:3079696	brejnia	inat
 gbif:2970433	šarlátovka	inat
@@ -1096,10 +1153,16 @@ gbif:2978123	kopainovník plstnatokvetý	inat
 gbif:2766216	kordylínka	inat
 gbif:3013215	jarabina oskorušová	inat
 gbif:3082226	drieň	inat
+gbif:3082240	svíb floridský	inat
+gbif:3082242	svíb striedavolistý	inat
+gbif:3082274	svíb japonský	inat
+gbif:3082264	svíb strapcovitý	inat
 gbif:8288790	svíb Nuttalov	inat
 gbif:3082263	drieň obyčajný	inat
 gbif:8365953	svíb biely	inat
 gbif:3082234	svíb krvavý	inat
+gbif:7161042	svíb jahodový	inat
+gbif:7846556	svíb sporný	inat
 gbif:7299049	šidlovec	inat
 gbif:4096722	šidlovec čiernodrevý	inat
 gbif:2893702	kutarea	inat
@@ -1205,6 +1268,8 @@ gbif:5348610	blanostrúčik	inat
 gbif:2944287	beľavník	inat
 gbif:2944288	beľavník nezdvorilý	inat
 gbif:3172289	zob	gbif
+gbif:3172297	vtáčí zob lesklý	inat
+gbif:3172301	vtáčí zob japonský	inat
 gbif:3172300	vtáčí zob	inat
 gbif:2888645	zemolez	inat
 gbif:5334259	zemolez obyčajný	inat
@@ -1231,6 +1296,9 @@ gbif:5378650	rotlera metlinatá	inat
 gbif:5378605	rotlera filipínska	inat
 gbif:3001068	jabloň	inat
 gbif:3001244	jabloň domáca	inat
+gbif:3001362	jabloň malvičkatá	inat
+gbif:3001080	jabloň hnedá	inat
+gbif:3001166	jabloň vencová	inat
 gbif:3001509	jabloň planá	inat
 gbif:8016408	bažantovka	inat
 gbif:7388505	trúbovec	inat
@@ -1291,7 +1359,9 @@ gbif:2977382	jednokrídlovec	inat
 gbif:2977383	jednokrídlovec úhľadný	inat
 gbif:3173680	plínia	inat
 gbif:5284386	nohovec	inat
+gbif:5285930	nohovec veľkolistý	inat
 gbif:5285951	nohovec širokolistý	inat
+gbif:5286079	nohovec novozélandský	inat
 gbif:5286126	nohovec Parlatoreho	inat
 gbif:2947783	pecilanta	inat
 gbif:2947791	pecilanta malokvetá	inat
@@ -1299,6 +1369,7 @@ gbif:3031034	šúpavec	inat
 gbif:3035574	aralkovec	inat
 gbif:3152211	pavlnovec	inat
 gbif:2986532	hruška	inat
+gbif:5363119	hruška Calleryova	inat
 gbif:5362573	hruška obyčajná	inat
 gbif:5362786	hruška hruškolistá	inat
 gbif:5362560	hruška tŕnitá	inat
@@ -1337,6 +1408,7 @@ gbif:7458904	saraka posvätná	inat
 gbif:3158673	vejárnatka	inat
 gbif:7309605	segiéria	inat
 gbif:2958901	sofora	inat
+gbif:2959082	sofora drobnolistá	inat
 gbif:8109416	metlovec	inat
 gbif:5355395	metlovec sitinový	inat
 gbif:2891788	úzkoplodec	inat
@@ -1407,6 +1479,24 @@ gbif:2939637	habarkovec	inat
 gbif:10777389	trekúlia	inat
 gbif:2889810	ximénia	inat
 gbif:3157015	xylópia	inat
+gbif:8144360	banksia pílkovitá	inat
+gbif:3054287	hikória	inat
+gbif:3054289	hikória illinoiská	inat
+gbif:2955919	judášovec	inat
+gbif:5353590	judášovec strukový	inat
+gbif:3189424	klúzia	inat
+gbif:5421060	klúzia ružová	inat
+gbif:3169082	karaka	inat
+gbif:2986441	dula	inat
+gbif:5362215	dula podlhovastá	inat
+gbif:2687812	nohovník	inat
+gbif:3039266	hlošina	inat
+gbif:3039269	hlošina úzkolistá	inat
+gbif:3082211	nysa	inat
+gbif:5383717	nysa lesná	inat
+gbif:3000268	fotínia	inat
+gbif:5364029	fotínia pílkovitolistá	inat
+gbif:3037458	paženšen	inat
 gbif:9623860	kuriatko	inat
 gbif:5249504	kuriatko jedlé	inat
 gbif:5249555	kuriatko jedlé ametystové	inat

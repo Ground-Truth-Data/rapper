@@ -11,6 +11,7 @@ gbif:5285816	Sumpf-Kiefer	inat
 gbif:5285777	Elliott-Kiefer	inat
 gbif:5285637	Waldkiefer	inat
 gbif:5285533	Banks-Kiefer	inat
+gbif:5285501	Einblättrige Kiefer	inat
 gbif:8892957	Jeffrey-Kiefer	inat
 gbif:5285621	Westliche Weymouth-Kiefer	inat
 gbif:5285183	Weißstämmige Kiefer	inat
@@ -34,6 +35,7 @@ gbif:5285074	Tränen-Kiefer	inat
 gbif:5285565	See-Kiefer	inat
 gbif:5284979	Korea-Kiefer	inat
 gbif:5285134	Zirbelkiefer	inat
+gbif:5285247	Schlangenhaut-Kiefer	inat
 gbif:5285332	Spirke	inat
 gbif:5285359	Chinesische Kiefer	inat
 gbif:5285079	Rumelische Kiefer	inat
@@ -127,6 +129,8 @@ gbif:3176566	Riesen-Eukalyptus	inat
 gbif:2925649	Teakbaum	inat
 gbif:2978223	Akazien	inat
 gbif:2979000	Schwarzholz-Akazie	inat
+gbif:2981303	Cootamundra-Akazie	inat
+gbif:2979474	Silberakazie	inat
 gbif:2978552	Weidenblatt-Akazie	inat
 gbif:2979775	Schwarze Akazie	gbif
 gbif:3071171	Amazonas-Parakautschukbaum	gbif
@@ -143,9 +147,14 @@ gbif:2882360	Orient-Buche	inat
 gbif:2877951	Eichen	inat
 gbif:2880539	Roteiche	inat
 gbif:2879737	Amerikanische Weiß-Eiche	inat
+gbif:2880791	Kalifornische Steineiche	inat
 gbif:2878213	Großfrüchtige Eiche	inat
+gbif:2878092	Virginia-Eiche	inat
 gbif:8313153	Sumpf-Eiche	inat
 gbif:2879260	Oregon-Eiche	inat
+gbif:2878373	Kalifornische Weiß-Eiche	inat
+gbif:2878268	Gambel-Eiche	inat
+gbif:2878289	Shumards Eiche	inat
 gbif:2878688	Stieleiche	inat
 gbif:2877959	Japanische Kastanien-Eiche	inat
 gbif:2879411	Korkeiche	inat
@@ -165,6 +174,7 @@ gbif:2880808	Algerische Eiche	inat
 gbif:2881010	Aleppo-Eiche	inat
 gbif:2878554	Persische Eiche	inat
 gbif:2876863	Immergrüne Japanische Eiche	inat
+gbif:2878564	Bambusblättrige Eiche	inat
 gbif:3190483	Mahagoni	gbif
 gbif:3190484	Amerikanischer Mahagoni	gbif
 gbif:3190474	Niembaum	inat
@@ -205,6 +215,7 @@ gbif:3170822	Blauglockenbaum	gbif
 gbif:3170823	Blauglockenbaum	inat
 gbif:2984510	Ulmen	inat
 gbif:5361877	Sibirische Ulme	inat
+gbif:5361869	Chinesische Ulme	inat
 gbif:5361865	Feldulme	inat
 gbif:5361866	Bergulme	inat
 gbif:7303616	Flatterulme	inat
@@ -226,8 +237,10 @@ gbif:3189859	Zucker-Ahorn	inat
 gbif:3189846	Spitzahorn	inat
 gbif:3189837	Silber-Ahorn	inat
 gbif:3189835	Oregon-Ahorn	inat
+gbif:3189864	Kahler Ahorn	inat
 gbif:3189870	Berg-Ahorn	inat
 gbif:3189863	Feldahorn	inat
+gbif:7100404	Dreispitz-Ahorn	inat
 gbif:3189843	Tatarischer Steppen-ahorn	inat
 gbif:7262958	Französischer Ahorn	inat
 gbif:7100278	Schneeball-Ahorn	inat
@@ -244,21 +257,30 @@ gbif:7325877	Schmalblättrige Esche	inat
 gbif:3172347	Manna-Esche	inat
 gbif:3054350	Walnüsse	inat
 gbif:3054357	Schwarznuss	inat
+gbif:3054352	Butternuss	inat
 gbif:3054368	Echte Walnuss	inat
+gbif:3054366	Japanische Walnuss	inat
 gbif:3020559	Kirsche	gbif
 gbif:3021850	Spätblühende Traubenkirsche	inat
+gbif:3022668	Virginische Traubenkirsche	inat
 gbif:3020791	Vogelkirsche	inat
 gbif:3021496	Lorbeerkirsche	inat
+gbif:8202030	Feuerkirsche	gbif
 gbif:8149923	Pfirsich	inat
 gbif:3021730	Kirschpflaume	inat
+gbif:3021106	Amerikanische Wildpflaume	inat
+gbif:3021368	Chicasapflaume	gbif
 gbif:7931731	Pflaume	inat
 gbif:3021037	Gewöhnliche Traubenkirsche	inat
 gbif:3020871	Portugiesische Lorbeerkirsche	inat
+gbif:7818643	Aprikose	inat
+gbif:3021922	Sauerkirsche	inat
 gbif:3022789	Felsenkirsche	inat
 gbif:3021120	Chinesische Pflaume	inat
 gbif:3023221	Schlehdorn	inat
 gbif:3022853	Rotes Stinkholz	inat
 gbif:3152041	Linden	inat
+gbif:3152042	Amerikanische Linde	inat
 gbif:3152047	Winterlinde	inat
 gbif:4259350	Silber-Linde	inat
 gbif:3152048	Sommerlinde	inat
@@ -329,6 +351,7 @@ gbif:3170557	Kielkronen	inat
 gbif:3579089	Kronenblume	inat
 gbif:3054181	Meerrettichbaum	inat
 gbif:3190155	Zitruspflanzen	inat
+gbif:3831801	Hongkong-Kumquat	gbif
 gbif:3190172	Mandarine	inat
 gbif:8077391	Bitterorangen	gbif
 gbif:3190164	Limette	gbif
@@ -391,15 +414,25 @@ gbif:2984588	Feigen	inat
 gbif:5361909	Echte Feige	inat
 gbif:5361932	Birkenfeige	inat
 gbif:7835333	Gummibaum	inat
+gbif:7467639	Chinesische Feige	inat
+gbif:5361919	Banyanbaum	inat
 gbif:5570636	großblättrige Feige	gbif
 gbif:5361935	Heilige Feige	inat
+gbif:5361929	Rost-Feige	gbif
+gbif:5361907	hohe Feige	gbif
 gbif:5361921	Eselsfeige	gbif
 gbif:6358688	Natal-Feige	gbif
 gbif:5569827	Besen-Feige	inat
 gbif:2950750	Heuschreckenbaum	gbif
 gbif:2684359	Wacholder	inat
+gbif:2684391	Virginischer Wacholder	inat
 gbif:2684709	Gemeiner Wacholder	inat
+gbif:2684487	Ashes Wacholder	inat
 gbif:2684773	Rocky-Mountain-Wacholder	inat
+gbif:2684818	Utah-Wacholder	inat
+gbif:2684633	Einsamiger Wacholder	inat
+gbif:2684615	Westamerikanischer Wacholder	inat
+gbif:2684363	Chinesischer Wacholder	inat
 gbif:2684626	Griechischer Wacholder	inat
 gbif:2684528	Spanischer Wacholder	inat
 gbif:2684451	Stech-Wacholder	inat
@@ -410,6 +443,7 @@ gbif:2736518	Betel-Palmen	inat
 gbif:2736531	Betelnuss-Palme	inat
 gbif:2963414	Kassien	inat
 gbif:5357108	Röhren-Kassie	inat
+gbif:3181977	Brasilianische Guave	inat
 gbif:5349333	Amerikanischer Drachenbaum	inat
 gbif:5349240	Dolfholz	inat
 gbif:5349317	afrikanischer Kinobaum	gbif
@@ -452,6 +486,7 @@ gbif:3190450	Amerikanischer Balsam	inat
 gbif:2961150	Ohrenfruchtbaum	inat
 gbif:3190477	Lansibäume	inat
 gbif:2888195	Magnolien	inat
+gbif:9605163	Immergrüne Magnolie	inat
 gbif:3153099	Champaca	gbif
 gbif:3172244	Ölbäume	inat
 gbif:5415040	Olivenbaum	inat
@@ -468,6 +503,7 @@ gbif:3190513	Läuseholz	gbif
 gbif:3152078	Sternbüsche	inat
 gbif:8042537	Zweifarbiger Rosinenstrauch	inat
 gbif:8091875	Hopfenbuchen	gbif
+gbif:5332289	Virginische Hopfenbuche	inat
 gbif:5332305	Europäische Hopfenbuche	inat
 gbif:3177662	Kirschmyrten	inat
 gbif:5416458	Surinam-Kirschmyrte	inat
@@ -507,6 +543,7 @@ gbif:7316860	Quebrachobaum	gbif
 gbif:2943830	Rhodesisches Teak	inat
 gbif:2984660	Brotnußbaum	gbif
 gbif:2984479	Zürgelbäume	inat
+gbif:2984481	Amerikanischer Zürgelbaum	inat
 gbif:2984492	Südlicher Zürgelbaum	inat
 gbif:5834428	Weisser Stinkholzbaum	inat
 gbif:3152542	Eibisch	inat
@@ -517,12 +554,14 @@ gbif:2874895	Coihue-Südbuche	inat
 gbif:2874982	Glänzende Südbuche	inat
 gbif:3152811	Platanen	inat
 gbif:3152820	Amerikanische Platane	inat
+gbif:8268789	Kalifornische Platane	gbif
 gbif:3152816	Morgenländische Platane	inat
 gbif:2886244	Arganbaum	inat
 gbif:2882796	Erdbeerbäume	inat
 gbif:2882802	Amerikanischer Erdbeerbaum	inat
 gbif:2882803	Westlicher Erdbeerbaum	inat
 gbif:4170901	Östlicher Erdbeerbaum	inat
+gbif:4170826	Kanarischer Erdbeerbaum	inat
 gbif:2705751	Bambus	inat
 gbif:7661971	gemeiner Bambus	gbif
 gbif:2705752	Bambus	gbif
@@ -531,29 +570,40 @@ gbif:2738880	Fischschwanzpalmen	inat
 gbif:2888831	Meertraubenbaum	gbif
 gbif:3013395	Weißdorne	inat
 gbif:9220780	Eingriffeliger Weißdorn	inat
+gbif:3013404	Hahnensporn-Weißdorn	gbif
 gbif:8252683	Zweigriffeliger Weißdorn	inat
 gbif:3851310	houtniquas Essen	inat
 gbif:7426040	Blauer Murmelbaum	inat
 gbif:3920287	Chilenische Scheinulme	inat
 gbif:5380015	Sandbüchsenbaum	inat
 gbif:10792217	Stechpalmen	inat
+gbif:5414248	Amerikanische Stechpalme	inat
 gbif:5414222	Europäische Stechpalme	inat
+gbif:5414258	Chinesische Stechpalme	inat
 gbif:2889755	Sternanis	gbif
 gbif:2988444	Lorbeer	gbif
 gbif:3034015	Echter Lorbeer	inat
 gbif:2874693	Basilikum	inat
 gbif:3190459	Pistazien	gbif
+gbif:3190585	Pistazie	inat
 gbif:3190583	Mastixstrauch	inat
 gbif:3190580	Terpentin-Pistazie	inat
 gbif:7363256	Klebsamen	inat
+gbif:8677924	Chinesischer Klebsame	inat
 gbif:2986239	Orangen-Klebsame	inat
+gbif:2986285	Karo-Klebsame	inat
+gbif:2986293	Schmalblättriger Klebsame	inat
+gbif:4161770	Zitronen-Klebsame	inat
 gbif:3071632	afrikanisches Mahagoni	gbif
 gbif:3189983	Waschnussbaum	gbif
 gbif:3189945	Macassaölbaum	gbif
 gbif:2984508	Taubenbaum	inat
 gbif:3851043	Wald-Mahagoni	inat
 gbif:3189801	Rosskastanien	inat
+gbif:3189807	Rote Rosskastanie	inat
+gbif:3189806	Ohio-Rosskastanie	inat
 gbif:3189815	Gewöhnliche Rosskastanie	inat
+gbif:3189824	Gelbe Rosskastanie	inat
 gbif:8566446	Indische Rosskastanie	inat
 gbif:3076142	Braunes Stinkholz	inat
 gbif:3054191	Kaper	gbif
@@ -596,6 +646,9 @@ gbif:2687616	Afrogelbhölzer	gbif
 gbif:2770879	Aloen	inat
 gbif:2925634	Zitronensträucher	inat
 gbif:3023817	Felsenbirnen	inat
+gbif:8168485	Erlenblättrige Felsenbirne	inat
+gbif:3024052	Baum-Felsenbirne	inat
+gbif:3023832	Kahle Felsenbirne	inat
 gbif:3023833	Kanadische Felsenbirne	inat
 gbif:3233900	Adlerholzbäume	gbif
 gbif:2732609	Alexandrapalme	gbif
@@ -608,6 +661,7 @@ gbif:3152226	Asiatischer Kapokbaum	inat
 gbif:2733922	Palmyrapalmen	inat
 gbif:2733925	Äthiopische Palmyrapalme	inat
 gbif:3152191	Flaschenbäume	inat
+gbif:7323035	Kurrajong-Flaschenbaum	gbif
 gbif:2958443	Caesalpinien	gbif
 gbif:3173353	Trauer-Zylinderputzer	gbif
 gbif:3172611	Trompetenbäume	inat
@@ -624,6 +678,10 @@ gbif:7844167	Gelber Blasenstrauch	inat
 gbif:2978171	Copaiva	gbif
 gbif:3013215	Spierling	inat
 gbif:3082226	Hartriegel	inat
+gbif:3082240	Blüten-Hartriegel	inat
+gbif:3082242	wechselblättriger Hartriegel	gbif
+gbif:3082274	Japanischer Blüten-Hartriegel	inat
+gbif:3082264	Rispen-Hartriegel	gbif
 gbif:8288790	Nuttalls Blumen-Hartriegel	gbif
 gbif:3082263	Kornelkirsche	inat
 gbif:8365953	Weißer Hartriegel	inat
@@ -655,6 +713,7 @@ gbif:5356345	Gemeiner Goldregen	inat
 gbif:2927302	Lavendel	inat
 gbif:2927303	Schopflavendel	inat
 gbif:3172289	Liguster	inat
+gbif:3172297	Glänzender Liguster	inat
 gbif:3172300	Gewöhnlicher Liguster	inat
 gbif:2888645	Geißblätter	inat
 gbif:5334259	Rote Heckenkirsche	inat
@@ -664,6 +723,9 @@ gbif:2984579	Milchorangenbaum	gbif
 gbif:2984583	Färbermaulbeerbaum	gbif
 gbif:3001068	Äpfel	inat
 gbif:3001244	Kulturapfel	inat
+gbif:3001362	Kirsch-Apfel	inat
+gbif:3001080	Oregon-Wildapfel	inat
+gbif:3001166	Süßer Wildapfel	inat
 gbif:3001509	Holzapfel	inat
 gbif:5668625	Gelber Trompetenbaum	gbif
 gbif:5294777	Morichepalme	gbif
@@ -686,8 +748,11 @@ gbif:2927450	Brandkraut	gbif
 gbif:3075433	Pfeffer	inat
 gbif:3086357	Pfefferstrauch	inat
 gbif:5284386	Steineiben	inat
+gbif:5285930	Großblättrige Steineibe	inat
 gbif:5285951	Breitblättrige Steineibe	inat
+gbif:5286079	Totara	inat
 gbif:2986532	Birnen	inat
+gbif:5363119	Chinesische Wild-Birne	inat
 gbif:5362573	Kultur-Birne	inat
 gbif:5362786	Nashi-Birne	inat
 gbif:5362560	Mandelblättrige Birne	inat
@@ -750,6 +815,21 @@ gbif:5294589	Kalifornische Washingtonpalme	inat
 gbif:2984531	Zelkoven	inat
 gbif:3054237	Hirtenbäume	gbif
 gbif:2883026	Rhododendren	inat
+gbif:3054287	Hickory	inat
+gbif:3054289	Pekannussbaum	inat
+gbif:2955919	Judasbäume	inat
+gbif:5353590	Gewöhnlicher Judasbaum	inat
+gbif:5421060	Balsamapfel	inat
+gbif:3169082	Keulenfrüchte	inat
+gbif:2986441	Quitte	gbif
+gbif:5362215	Quitte	inat
+gbif:2687812	Warzeneiben	inat
+gbif:2687859	Neuseeländische Warzeneibe	inat
+gbif:3039266	Ölweiden	inat
+gbif:3039269	Schmalblättrige Ölweide	inat
+gbif:3082211	Tupelobäume	gbif
+gbif:3000268	Glanzmispeln	inat
+gbif:5364029	kahle Glanzmispel	gbif
 gbif:9623860	Pfifferlinge	inat
 gbif:5249504	Echter Pfifferling	inat
 gbif:5249555	Violettschuppiger Pfifferling	inat
