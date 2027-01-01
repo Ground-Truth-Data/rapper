@@ -85,6 +85,11 @@ export const ICONS = {
 		body: `<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>`,
 		sw: 2,
 	},
+	star: {
+		body: `<path d="M12 2.5L14.9 8.6L21.5 9.5L16.7 14.1L17.9 20.7L12 17.5L6.1 20.7L7.3 14.1L2.5 9.5L9.1 8.6Z"/>`,
+		sw: 1.7,
+	},
+	sandbox: { mask: "/mobileAssets/sandbox_black.webp", sw: 2 },
 	trash: {
 		body: `<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>`,
 		sw: 2,
