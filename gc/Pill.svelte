@@ -735,6 +735,11 @@ html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
 :where([data-pill-frame][data-mvc-pill]) .side-art { --species-art: var(--side-art, 64px); flex: none; align-self: center; margin-block: -2px; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .side-art) { align-content: center; }
 :where([data-pill-frame][data-mvc-pill]) .side-art:has(+ .end) { --species-art: 48px; }
+/* In a side drawer the name and the number need the picture's room, and the room of an arrow that isn't there. */
+@container (max-width: 340px) {
+    [data-pill-frame][data-mvc-pill][data-pill-major]:has(> .side-art + .end):not(:has(> :is(.chev.fold, .left-slot))) { --pill-leading-space: .75em; }
+    :where([data-pill-frame][data-mvc-pill]) .side-art:has(+ .end) { display: none; }
+}
 :where([data-pill-frame][data-mvc-pill]) .slot-copy.timed + .side-art:not(:has(+ .end)) { margin-inline-end: var(--pill-time-room); }
 :where([data-pill-frame][data-mvc-pill]) .slot-art {
     --filter-art: var(--pill-icon-size);

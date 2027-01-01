@@ -655,6 +655,7 @@ u {
 			.rt-row__cell,
 			.rt-shared,
 			.na-toggle,
+			[role="switch"],
 			.cloud-save,
 			.rw,
 			.fault-card,
