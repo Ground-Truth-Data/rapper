@@ -136,23 +136,31 @@ holdChips();
 		font-family: var(--rt-font-display), sans-serif;
 	}
 
-	/* It grows round what is in it and keeps its own room on every side of its grey face, so the bottom adds the lip.
-	   !important, so no caller can take that away: one asks for more with --steel-h, --steel-x and --steel-y. */
+	/* Its height and its room are set here and nowhere else, so !important. Side by side they stretch to the tallest, and one
+	   grows round what is in it. The room is on every side of its grey face, so the bottom adds the lip. */
+	.plaque-trigger:has(> .plaque--steel) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-self: stretch;
+	}
 	.plaque--steel {
-		--steel-room: 4px;
 		height: auto !important;
-		min-height: var(--steel-h, 40px) !important;
+		min-height: var(--steel-h) !important;
 		gap: 8px;
-		padding: max(var(--steel-room), var(--steel-y, 0px)) max(var(--steel-room), var(--steel-x, 14px)) calc(var(--rt-btn-lip) + max(var(--steel-room), var(--steel-y, 0px))) !important;
+		padding: 4px 8px calc(var(--rt-btn-lip) + 4px) !important;
 		border-radius: var(--rt-r);
 		color: var(--rt-fg);
-		font: 18px var(--rt-font-display), sans-serif;
+		font: 18px/1.3 var(--rt-font-display), sans-serif;
 		white-space: nowrap;
+	}
+	/* A table's cell is narrow. */
+	.plaque-trigger[data-cell] > .plaque--steel {
+		padding-inline: 4px !important;
 	}
 	/* Words alone, or in a span beside an icon, end in "…". A number is a piece or a table's cell, so it is never cut. */
 	.plaque--steel:not(:has(*)) {
 		display: block;
-		line-height: calc(var(--steel-h, 40px) - 2 * var(--steel-room) - var(--rt-btn-lip));
+		align-content: center;
 		text-align: center;
 	}
 	.plaque--steel:not(:has(*)),
@@ -170,7 +178,6 @@ holdChips();
 
 	/* A name's plaque, as Chris's drawer boards draw it. */
 	.plaque--name-tag {
-		--steel-x: 16px;
 		border-radius: var(--rt-r);
 		justify-content: flex-start;
 		box-shadow: var(--rt-shadow-btn);
