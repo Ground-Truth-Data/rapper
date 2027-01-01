@@ -750,11 +750,11 @@ html:lang(fr) [data-pill-frame] { --pill-time-room: 3.8em; }
 :where([data-pill-frame][data-mvc-pill]) .second-title { position: absolute; inset-block: 0; inset-inline: calc(50% + 12px) var(--pill-time-room); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 /* Line art is a mask in the text colour: in a pill it wears the pill's own. */
 :where([data-pill-frame]:not(.fill--solid)) :is(.slot-art, .artwork) { color: var(--c); }
-:where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: none; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
+:where([data-pill-frame][data-mvc-pill]) .end { margin-inline-start: auto; flex: 0 1 auto; min-inline-size: 0; display: flex; align-items: center; gap: var(--pill-meta-gap); --pill-trail-height: var(--pill-icon-size); --tree-count-title-size: calc(1em * 5 / 3); --tree-count-title-font: var(--rt-font-display); }
 /* An area or a place: a steel count's size, ending where its number ends, and cut before it reaches the label. */
-:where([data-pill-frame][data-mvc-pill]) .end:has(> :is([data-area], .one-line)) { --tree-count-title-size: 18px; flex: 0 1 auto; min-inline-size: 0; margin-inline-end: calc(var(--pill-placard-gap) / 2 + 14px - var(--pill-title-right)); }
+:where([data-pill-frame][data-mvc-pill]) .end:has(> :is([data-area], .one-line)) { --tree-count-title-size: 18px; margin-inline-end: calc(var(--pill-placard-gap) / 2 + 14px - var(--pill-title-right)); }
 /* Several people take as many lines as they need, beside a title that keeps its own room. */
-:where([data-pill-frame][data-mvc-pill]) .end:has(> .id-pill ~ .id-pill) { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+:where([data-pill-frame][data-mvc-pill]) .end:has(> .id-pill ~ .id-pill) { flex-wrap: wrap; justify-content: flex-end; }
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .id-pill ~ .id-pill) { flex: none; }
 /* What a fact is called stays whole; its long value is what gets cut. */
 :where([data-pill-frame][data-mvc-pill]) .slot-copy:has(+ .end > .one-line.hero) { flex: none; }
