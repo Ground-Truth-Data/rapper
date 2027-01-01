@@ -165,16 +165,14 @@ function peekCell(col: string, row: Row) {
 	const v = fmt(row[col]);
 	// fmt writes "—" for NULL, which answers nothing in a dialog.
 	if (v === "" || v === "—") return;
-	peek = { col, pk: rowKey(row), text: v };
+	peek = { col, pk: fmt(Object.values(row)[0]), text: v };
 }
 
-// Identity comes from the row, never `columns`: they are filled one await
-// apart, and a stale `columns[0]` makes every key "undefined". `SELECT *` puts
-// the primary key at property 0.
-const rowKey = (r: Row) => {
-	const [first] = Object.keys(r);
-	return first === undefined ? JSON.stringify(r) : String(r[first]);
-};
+// A row goes by its place in the read, which no sort, filter or page turn moves.
+// No column will do: a table's key can be two of them, and a dropped file's table
+// can have none.
+const places = $derived(new Map(rows.map((r, i) => [r, String(i)])));
+const rowKey = (r: Row) => places.get(r)!;
 
 const fmt = (v: unknown): string => {
 	if (v === null || v === undefined) return "—";
