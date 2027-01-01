@@ -93,6 +93,11 @@ export const ICONS = {
 		body: `<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>`,
 		sw: 2,
 	},
+	// A paper tag on its string, as it hangs off a box.
+	tag: {
+		body: `<path d="M9.2 7.6l5-.3 7.2 7.2a1.4 1.4 0 0 1 0 2l-4.9 4.9a1.4 1.4 0 0 1-2 0L7.3 14.2l.3-5z"/><circle cx="10.4" cy="10.4" r="1"/><path d="M9.7 9.7C8 11.3 3.6 9.3 2.4 6.7 1.3 4.2 3.4 2.300 5.800 3.200 7.900 4 9.200 6.500 8.800 8.200"/><path d="M12.600 15.800l3.200-3.200M14.500 17.700l3.200-3.200M16.400 19.600l3.200-3.200"/>`,
+		sw: 1.6,
+	},
 	// Distinct drawing from `trash` — lidded can.
 	"trash-2": {
 		body: `<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>`,
