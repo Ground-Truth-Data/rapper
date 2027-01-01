@@ -104,6 +104,24 @@
 	--rt-sage: #838963;
 	/* The fifth nesting depth, after sage. */
 	--rt-dusk-plum: #6b5670;
+	/* Shades that more than one screen wears. */
+	--rt-learn-gold: #f3c61e; /* the menus' and the score signs' gold */
+	--rt-learn-shade: #6f5304; /* its letters' shadow */
+	--rt-warm-line: #3a3520; /* the link drawer's edge */
+	--rt-warm-well: #0e0e0c; /* and the box inside it */
+	--rt-bar: #111; /* the bars top and bottom */
+	--rt-badge-ink: #0b0b0b; /* ink and ground of the small banners */
+	--rt-steel-hi: #232323; /* a dark steel row, lit */
+	--rt-steel-lo: #1c1c1c; /* and shaded */
+	--rt-refused: #ff6b6b; /* a number that won't be taken */
+	--rt-q704-text: #cfd2c2; /* a survey's plain words */
+	--rt-q704-text-strong: #d7dac6; /* and its louder ones */
+	--rt-q704-good: #8fd35f; /* a plot's good count: its digits */
+	--rt-q704-good-line: #7fae5a; /* its edge */
+	--rt-q704-good-hi: #5a8a3a; /* its key, lit */
+	--rt-q704-good-lo: #406828; /* and shaded */
+	--rt-q704-bad: #ec6a3a; /* a plot's missed count */
+	--rt-q704-pass-ink: #1f7a34; /* a pass, in the paper form's green */
 	/* Inputs (search bar) and section edges (the bags drawer's tally list), never a nesting depth. */
 	--rt-bronze: #cd7f32;
 	/* The thin line a list is cut off at. */
