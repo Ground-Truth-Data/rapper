@@ -177,7 +177,7 @@
 		items
 			.filter((v) => v.value != null && typeof v.value !== 'object')
 			.map((v) => (persons.has(v.q.name) ? nameOf(v.value) : typeof v.value === 'number' ? `${v.title} ${v.value}` : String(v.value)))
-			.join(' · ') || 'empty';
+			.join(' · ') || t.gc_form_empty();
 
 	const valid = (p: Page) => p.items.filter((v) => v.visible).map((v) => v.q.validate(true)).every(Boolean);
 	async function go(e: SubmitEvent) {
@@ -220,6 +220,8 @@
 			{:else if v.type === 'text'}
 				<input aria-label={v.title} type={v.input === 'number' || v.input === 'date' ? v.input : 'text'} value={v.value ?? ''}
 					onchange={(e) => set(v.q, v.input === 'number' && e.currentTarget.value !== '' ? Number(e.currentTarget.value) : e.currentTarget.value)} />
+			{:else if v.type === 'comment'}
+				<textarea aria-label={v.title} rows="4" value={String(v.value ?? '')} onchange={(e) => set(v.q, e.currentTarget.value)}></textarea>
 			{:else if v.type === 'dropdown'}
 				<select aria-label={v.title} value={v.value ?? ''} onchange={(e) => set(v.q, e.currentTarget.value)}>
 					<option value=""></option>
@@ -272,7 +274,7 @@
 						{#if shown}
 							<div class="inside">
 								{#each entry.items as item (item.q.id)}{@render field(item)}{/each}
-								<button type="button" class="remove" onclick={() => v.q.removePanel(entry.p)} data-remove>Remove {name}</button>
+								<button type="button" class="remove" onclick={() => v.q.removePanel(entry.p)} data-remove>{t.gc_form_remove({ name })}</button>
 							</div>
 						{/if}
 					</div>
@@ -339,9 +341,10 @@
 	.entry .label { color: var(--rt-sage); font-size: 1rem; }
 	.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
 	.choices label { display: flex; align-items: center; gap: 0.25rem; }
-	.field :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select) {
+	.field :is(input:not([type="radio"], [type="checkbox"], [type="file"]), select, textarea) {
 		min-height: 3rem; border: var(--rule-row); border-radius: 0.75rem; background: var(--rt-panel); color: inherit; padding: 0 0.875rem; font-size: 1.05rem;
 	}
+	.field textarea { padding-block: 0.75rem; }
 	.big {
 		display: flex; align-items: center; justify-content: center; border: 2px solid var(--rt-yellow);
 		border-radius: 0.75rem; color: var(--rt-yellow); cursor: pointer;

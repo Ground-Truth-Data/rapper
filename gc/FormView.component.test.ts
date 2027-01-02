@@ -307,3 +307,13 @@ it("speaks the planter's language: a French form reads and refuses in French", a
 		langs.mockRestore();
 	}
 });
+
+it("a long answer is typed in its own box and saved as text", async () => {
+	const onsubmit = vi.fn();
+	const def: Definition = { title: "Note", elements: [{ type: "comment", name: "note", title: "Description" }] };
+	const { container, findByLabelText } = render(FormView, { definition: def, onsubmit });
+	await fireEvent.change(await findByLabelText("Description"), { target: { value: "Wet bark.\nNo injury." } });
+	await fireEvent.click(press(container, "[data-next]"));
+	await waitFor(() => expect(onsubmit).toHaveBeenCalledOnce());
+	expect(split(def, onsubmit.mock.calls[0][0]).data).toEqual({ note: "Wet bark.\nNo injury." });
+});

@@ -41,6 +41,8 @@
 	"gc_form_photo_where": "Where this photo is kept",
 	"gc_form_photo_note": "Only on this phone until you send it.",
 	"gc_form_opening": "Opening the form…",
+	"gc_form_remove": "Remove {name}",
+	"gc_form_empty": "empty",
 	"gc_plugin_not_published": "not published",
 	"gc_plugin_replaced_by": "Replaced by {title}",
 	"gc_plugin_created": "Created {date}",
