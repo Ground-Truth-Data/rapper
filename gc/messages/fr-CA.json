@@ -29,7 +29,7 @@
 	"gc_close": "Fermer",
 	"gc_mapbox_popup_close": "Fermer la fenêtre",
 	"gc_location_confirmed": "Position confirmée",
-	"gc_delivery_done": "Livré, maintenant planté ou retiré",
+	"gc_delivery_done": "Mis en cache, maintenant planté ou retiré",
 	"gc_form_save": "Enregistrer",
 	"gc_form_next": "Suivant",
 	"gc_form_back": "Retour",

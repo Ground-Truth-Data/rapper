@@ -29,7 +29,7 @@
 	"gc_close": "Close",
 	"gc_mapbox_popup_close": "Close popup",
 	"gc_location_confirmed": "Location confirmed",
-	"gc_delivery_done": "Delivered, now planted or removed",
+	"gc_delivery_done": "Cached, now planted or removed",
 	"gc_form_save": "Save",
 	"gc_form_next": "Next",
 	"gc_form_back": "Back",
