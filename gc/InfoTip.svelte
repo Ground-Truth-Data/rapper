@@ -1,12 +1,12 @@
 <!-- ⓘ beside a heading: a tap opens a short note under it, a tap anywhere else shuts it.
   `text` is paragraphs; *word* is gold, [label](href) a link. The note spans the
   nearest positioned ancestor, so this wrapper stays unpositioned. With `href` it is a link instead.
-  `body` is a note drawn by its owner, under any `text`. `children` are the button's own face in place of the ⓘ, dressed by `class`.
-  With `at` its owner opened it there, by a hold: it has no button, and says when a tap shuts it. -->
+  `body` is a note drawn by its owner, under any `text`.
+  With `at` its owner opened it there, by a hold or a tap of its own: it has no button, and says when a tap shuts it. -->
 <script lang="ts">
 import type { Snippet } from "svelte";
 
-let { label, text = [], href, body, children, class: face, at: put, onclose }: { label: string; text?: string[]; href?: string; body?: Snippet; children?: Snippet; class?: string; at?: { top: number; arrow: number }; onclose?: () => void } = $props();
+let { label, text = [], href, body, at: put, onclose }: { label: string; text?: string[]; href?: string; body?: Snippet; at?: { top: number; arrow: number }; onclose?: () => void } = $props();
 
 let tapped = $state(false);
 let btn = $state<HTMLButtonElement>();
@@ -19,7 +19,7 @@ function toggle() {
 	if (btn) under = { top: btn.offsetTop + btn.offsetHeight + 4, arrow: btn.offsetLeft + btn.offsetWidth / 2 - 7 };
 	tapped = !tapped;
 }
-/** One opened by a hold may start below the fold. */
+/** One its owner opened may start below the fold. */
 const whole = (note: HTMLElement) => { if (put !== undefined) note.scrollIntoView({ block: "nearest" }); };
 function shut() {
 	tapped = false;
@@ -31,7 +31,7 @@ function shut() {
 
 {#snippet i()}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6" /><circle cx="12" cy="7.5" r="0.6" fill="currentColor" /></svg>{/snippet}
 {#if href}<a class="info-btn" {href} aria-label={label}>{@render i()}</a>
-{:else if put === undefined}<button bind:this={btn} type="button" class={children ? ["face", face] : "info-btn"} aria-label={label} aria-expanded={open} onclick={toggle}>{@render (children ?? i)()}</button>{/if}
+{:else if put === undefined}<button bind:this={btn} type="button" class="info-btn" aria-label={label} aria-expanded={open} onclick={toggle}>{@render i()}</button>{/if}
 {#if open}
 	<div class="info-tip" role="dialog" aria-label={label} style:top="{at.top}px" style:--arrow="{at.arrow}px" {@attach whole}>
 		{#each text as p, i (i)}
@@ -55,7 +55,6 @@ function shut() {
 		justify-content: center;
 		color: var(--rt-sage);
 	}
-	.face { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 	.info-tip {
 		position: absolute;
 		left: 16px;
