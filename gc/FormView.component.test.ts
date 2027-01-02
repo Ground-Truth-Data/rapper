@@ -317,3 +317,17 @@ it("a long answer is typed in its own box and saved as text", async () => {
 	await waitFor(() => expect(onsubmit).toHaveBeenCalledOnce());
 	expect(split(def, onsubmit.mock.calls[0][0]).data).toEqual({ note: "Wet bark.\nNo injury." });
 });
+
+it("an answered required question keeps its error's room until the next Save, so the next tap lands", async () => {
+	const onsubmit = vi.fn();
+	const { container, findByLabelText } = render(FormView, { definition: { title: "T", elements: [{ type: "text", name: "what", title: "What", isRequired: true }] }, onsubmit });
+	const what = await findByLabelText("What");
+	await fireEvent.click(press(container, "[data-next]"));
+	await waitFor(() => expect(container.querySelectorAll("[data-error]")).toHaveLength(1));
+	await fireEvent.change(what, { target: { value: "Slipped" } });
+	await waitFor(() => expect(container.querySelectorAll("[data-error]")).toHaveLength(0));
+	expect(container.querySelectorAll("[data-mended]")).toHaveLength(1);
+	await fireEvent.click(press(container, "[data-next]"));
+	await waitFor(() => expect(onsubmit).toHaveBeenCalledOnce());
+	expect(container.querySelectorAll("[data-mended]")).toHaveLength(0);
+});

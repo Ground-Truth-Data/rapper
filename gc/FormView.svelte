@@ -82,12 +82,20 @@
 		if (JSON.stringify(d) !== opened) untrack(() => onchange?.(d));
 	});
 
-	type View = { q: Question; type: string; input: string; title: string; description: string; required: boolean; visible: boolean; value: unknown; errors: string[];
+	type View = { q: Question; type: string; input: string; title: string; description: string; required: boolean; visible: boolean; value: unknown; errors: string[]; mended: string[];
 		choices: { value: unknown; text: string }[]; panels: { p: PanelModel; items: View[]; stamped: boolean }[] };
+	// A mended error keeps its room until the next Save: the row under a finger would move up and the tap miss it.
+	let said: Record<string, string[]> = {};
+	const mendedOf = (q: Question) => {
+		if (!q.errors.length) return said[q.id] ?? [];
+		said[q.id] = q.errors.map((e) => e.getText());
+		return [];
+	};
 	const view = (q: Question): View => ({
 		q, type: q.getType(), input: q.inputType, title: q.title, description: q.description,
 		required: q.isRequired, visible: q.isVisible, value: q.value,
 		errors: q.errors.map((e) => e.getText()),
+		mended: mendedOf(q),
 		choices: (q.visibleChoices ?? []).map((c: { value: unknown; text: string }) => ({ value: c.value, text: c.text })),
 		panels: (q.panels ?? []).map((p: PanelModel) => ({ p, items: p.questions.map(view), stamped: !!fixOf(p) })),
 	});
@@ -182,6 +190,7 @@
 	const valid = (p: Page) => p.items.filter((v) => v.visible).map((v) => v.q.validate(true)).every(Boolean);
 	async function go(e: SubmitEvent) {
 		e.preventDefault();
+		said = {};
 		if (!last) {
 			if (valid(page)) path = [...path, next];
 		} else {
@@ -282,6 +291,7 @@
 				<button type="button" class="add font-display" onclick={() => add(v.q)} data-add><span class="plus"><Icon name="plus" size={16} stroke={3} /></span>{addText(v.q).replace(/^\+\s*/, '')}</button>
 			{/if}
 			{#each v.errors as e (e)}<span class="error" data-error>{e}</span>{/each}
+			{#each v.mended as e (e)}<span class="error mended" aria-hidden="true" data-mended>{e}</span>{/each}
 		</div>
 	{/if}
 {/snippet}
@@ -379,6 +389,7 @@
 	.person.on { border-color: var(--rt-yellow); }
 	.req { margin-left: 0.3em; color: #ff4d55; font-size: 1.2em; font-weight: 800; line-height: 0; vertical-align: -0.15em; }
 	.error { color: #ff4d55; font-size: 0.875rem; }
+	.mended { visibility: hidden; }
 	.nav { display: flex; gap: 0.6rem; padding-top: 0.5rem; }
 	.nav button { min-height: 3.4rem; border-radius: 1rem; font-size: 1.1rem; }
 	.back { padding: 0 1.4rem; border: 2px solid var(--rt-fg-muted); }
